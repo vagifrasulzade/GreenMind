@@ -1,0 +1,40 @@
+const express = require("express");
+const { protect, adminOnly } = require("../../middlewares/auth.middleware");
+const controller = require("./admin.controller");
+
+const router = express.Router();
+router.use(protect, adminOnly);
+
+router.get("/dashboard", controller.dashboard);
+router.get("/dashboard/summary", controller.dashboardSummary);
+router.get("/dashboard/orders-overview", controller.ordersOverview);
+router.get("/dashboard/action-items", controller.dashboardActionItems);
+router.get("/analytics", controller.analytics);
+router.get("/analytics/sales", controller.analyticsSales);
+router.get("/analytics/sales-trend", controller.analyticsSalesTrend);
+router.get("/analytics/performance", controller.analyticsPerformance);
+router.get("/analytics/top-categories", controller.analyticsTopCategories);
+router.get("/analytics/top-products", controller.analyticsTopProducts);
+router.get("/analytics/orders", controller.analyticsOrders);
+router.get("/analytics/customers", controller.analyticsCustomers);
+router.get("/analytics/products", controller.analyticsProducts);
+router.get("/inventory/low-stock", controller.inventoryLowStock);
+router.get("/operations/pending-actions", controller.operationsPendingActions);
+router.get("/users/recent", controller.recentUsers);
+router.get("/activity/recent", controller.recentActivity);
+router.get("/users", controller.users);
+router.get("/users/:id", controller.userById);
+router.patch("/users/:id", controller.updateUser);
+router.get("/orders", controller.orders);
+router.delete("/orders", controller.deleteOrders);
+router.get("/products", controller.products);
+router.get("/categories", controller.categories);
+router.get("/notifications", controller.notifications);
+router.patch("/notifications/read-all", controller.markAllNotificationsRead);
+router.patch("/notifications/:id/read", controller.markNotificationRead);
+router.delete("/notifications/:id", controller.deleteNotification);
+router.get("/reviews", controller.reviews);
+router.patch("/reviews/:id/status", controller.updateReviewStatus);
+router.delete("/reviews/:id", controller.deleteReview);
+
+module.exports = router;

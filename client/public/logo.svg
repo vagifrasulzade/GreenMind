@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" fill="none">
+  <rect width="180" height="48" rx="10" fill="#DCEFEA"/>
+  <path d="M30 30c6 0 10-4 10-10-4 0-10 4-10 10Z" fill="#2C6E49"/>
+  <path d="M18 30c0-8 6-12 12-12-1 6-5 12-12 12Z" fill="#3E8F5F"/>
+  <text x="52" y="30" fill="#111" font-size="18" font-family="Arial, sans-serif" font-weight="700">GREENSHOP</text>
+</svg>

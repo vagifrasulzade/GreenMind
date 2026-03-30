@@ -1,0 +1,1636 @@
+{
+  "common": {
+    "appName": "GREENMIND",
+    "home": "Ana sayfa",
+    "products": "Urunler",
+    "contact": "Iletisim",
+    "blog": "Blog",
+    "language": "Dil",
+    "loading": "Yukleniyor...",
+    "save": "Kaydet",
+    "cancel": "Iptal",
+    "delete": "Sil",
+    "create": "Olustur",
+    "edit": "Duzenle",
+    "search": "Ara",
+    "clearFilters": "Filtreleri temizle"
+  },
+  "navbar": {
+    "home": "Ana sayfa",
+    "products": "Urunler",
+    "contact": "Iletisim",
+    "login": "Giris",
+    "register": "Kayit ol",
+    "cartAria": "Sepeti ac",
+    "currency": "Para birimi",
+    "currencySelector": "Para birimi secici",
+    "signedOut": "Basariyla cikis yapildi",
+    "currencyChanged": "Para birimi {currency} olarak degistirildi"
+  },
+  "footer": {
+    "tagline": "Hayalinizdeki bitkiyi bulmaniza yardim ediyoruz.",
+    "rights": "Tum haklari saklidir GREENMIND.",
+    "terms": "Kosullar",
+    "privacy": "Gizlilik",
+    "information": "Bilgi",
+    "company": "Sirket",
+    "support": "Destek",
+    "about": "Hakkimizda",
+    "product": "Urun",
+    "community": "Topluluk",
+    "careers": "Kariyer",
+    "ourStory": "Hikayemiz",
+    "gettingStarted": "Baslangic",
+    "resources": "Kaynaklar"
+  },
+  "home": {
+    "heroTitle": "Hayalinizdeki bitkileri satin alin",
+    "plantSpecies": "Bitki turu",
+    "customers": "Musteri",
+    "searchPlaceholder": "Ne ariyorsunuz?",
+    "searchAria": "Ara"
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "GreenMind Hakkinda",
+      "title": "Evinizi dogayla canli hissettiriyoruz",
+      "subtitle": "GreenMind modern alanlara huzur, renk ve karakter katan premium bitki ve lifestyle urunleri sunar.",
+      "imageAlt": "Tropik yapraklarla dolu yesil bahce",
+      "thumbAlt": "Taze yesil yapraklar yakin cekim"
+    },
+    "story": {
+      "eyebrow": "Hikayemiz",
+      "title": "Kucuk bir balkon projesinden sevilen bir plant lifestyle markasina",
+      "subtitle": "GreenMind, arkadaslarin kompakt evlerini bitkilerle stilize etmesine yardim eden kucuk bir studo olarak basladi. Bugun amacimiz guzel bitki yasamini herkes icin kolay, keyifli ve erisilebilir hale getirmek.",
+      "body": "Her siparisin ozenli hissedilmesi icin botanik bilgisi, ic mekan stili ve dusunceli yonlendirmeyi birlestiriyoruz. Ekibimiz saglikli bitkiler, zarif dekorasyon ve uzun vadeli musteri destegi konusunda tutkulu.",
+      "imageAlt": "Yogun bitkilerle dolu bahce yolu",
+      "highlights": {
+        "quality": "Premium kalite secimi",
+        "design": "Tasarim odakli bitki kurasyonu",
+        "lifestyle": "Yasam tarzi ve iyi olus odakli"
+      }
+    },
+    "stats": {
+      "varieties": "Bitki Cesidi",
+      "customers": "Mutlu Musteri",
+      "delivery": "Teslimat",
+      "support": "Destek"
+    },
+    "whyChoose": {
+      "eyebrow": "Neden Biz",
+      "title": "Modern evler icin tasarlandi, bitki uzmanligina dayanir",
+      "subtitle": "Bitki sagligindan kutu acma deneyimine kadar her adim guven ve memnuniyet icin tasarlanir.",
+      "items": {
+        "healthy": {
+          "title": "Saglikli Bitkiler",
+          "text": "Her bitki, gonderimden once canlilik icin tek tek kontrol edilir."
+        },
+        "packaging": {
+          "title": "Guvenli Paketleme",
+          "text": "Koruyucu premium paketleme bitkileri tasima sirasinda guvende tutar."
+        },
+        "guidance": {
+          "title": "Uzman Rehberligi",
+          "text": "Bitki uzmanlarindan bakim onerileri ve stil destegi."
+        },
+        "eco": {
+          "title": "Cevre Dostu Degerler",
+          "text": "Surdurulebilir tedarik ve bilincli malzeme secimi."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "Ekibimiz",
+      "title": "Bitkilerin arkasindaki insanlar",
+      "subtitle": "Botanik, stil ve musteri deneyimini birlestiren kucuk bir multidisipliner ekip.",
+      "members": {
+        "maya": {
+          "role": "Kurucu ve Kreatif Direktor",
+          "bio": "GreenMind'in estetik yonunu ve bitki odakli marka vizyonunu sekillendirir."
+        },
+        "noah": {
+          "role": "Bitki Bakimi Lideri",
+          "bio": "Kalite kontrolleri ve musteri bakim egitimine liderlik eder."
+        },
+        "lena": {
+          "role": "Musteri Deneyimi Lideri",
+          "bio": "Her siparis surecinin premium ve kisisel hissedilmesini saglar."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "Marka Degerleri",
+      "title": "Neyi savunuyoruz",
+      "subtitle": "Degerlerimiz her urunu, her paketi ve her musteri etkilesimini sekillendirir.",
+      "items": {
+        "quality": {
+          "title": "Once Kalite",
+          "text": "Dayanikli bitkiler secer ve sevkiyattan once siki kalite standartlari uygulariz."
+        },
+        "sustainability": {
+          "title": "Surdurulebilirlik",
+          "text": "Sorumlu tedarik, daha az atikli paketleme ve uzun omurlu tasarim tercihleri."
+        },
+        "care": {
+          "title": "Musteri Bakimi",
+          "text": "Satin almadan bitkinin buyumesine kadar kisisel destek ve proaktif takip."
+        },
+        "education": {
+          "title": "Bitki Egitimi",
+          "text": "Her bitkide guven olusturan sade ve pratik yonlendirmeler."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Alaniniz ciceklensin",
+      "title": "Kendi GreenMind kosenizi olusturmaya hazir misiniz?",
+      "subtitle": "Secili koleksiyonlari kesfedin, uzman tavsiyesi alin ve evinizi premium yesillikle stilize edin.",
+      "shopNow": "Hemen Al",
+      "contactUs": "Bize Ulasin"
+    }
+  },
+  "auth": {
+    "loginQuote": "Yesil alanlar evi daha iyi hale getirir. Yesil yasami kolaylastiriyoruz.",
+    "loginTagline": "Sakin ve guzel bir yasam icin secilmis bitkiler.",
+    "loginTitle": "Tekrar hos geldiniz",
+    "loginSubtitle": "Kisisel onerilerle devam etmek icin giris yapin.",
+    "registerQuote": "Her gun biraz yesillik evinizi canlandirir.",
+    "registerTagline": "Dogayi yasam alaniniza yaklastirin.",
+    "registerTitle": "Hesabinizi olusturun",
+    "registerSubtitle": "GREENMIND'e katilin ve mekaniniza daha fazla doga katin.",
+    "forgotQuote": "Guvenli hesap planlarinizi, siparislerinizi ve favorilerinizi korur.",
+    "forgotTagline": "Her siparis ve teslimatta huzur.",
+    "forgotTitle": "Sifremi unuttum",
+    "forgotSubtitle": "Guvenli sifre yenileme baglantisi gonderecegiz.",
+    "resetQuote": "Saglikli aliskanliklar guvenli erisimle baslar.",
+    "resetTagline": "Alaniniz ve bitkileriniz guvende.",
+    "resetTitle": "Sifreyi sifirla",
+    "resetSubtitle": "Hesabiniz icin yeni guvenli sifre belirleyin.",
+    "invalidReset": "Sifirlama baglantiniz gecersiz veya suresi dolmus. Yeni baglanti isteyin."
+  },
+  "forms": {
+    "email": "E-posta",
+    "emailAddress": "E-posta adresi",
+    "password": "Sifre",
+    "newPassword": "Yeni sifre",
+    "confirmPassword": "Yeni sifreyi onayla",
+    "fullName": "Ad soyad",
+    "phoneNumber": "Telefon numarasi",
+    "rememberMe": "Beni hatirla",
+    "forgotPassword": "Sifrenizi mi unuttunuz?",
+    "signIn": "Giris yap",
+    "signingIn": "Giris yapiliyor...",
+    "createAccount": "Hesap olustur",
+    "creatingAccount": "Hesap olusturuluyor...",
+    "sendResetLink": "Sifirlama baglantisi gonder",
+    "sending": "Gonderiliyor...",
+    "updatePassword": "Sifreyi guncelle",
+    "updating": "Guncelleniyor...",
+    "backToLogin": "Girise don",
+    "returnToLogin": "Don",
+    "termsAgreePrefix": "Kabul ediyorum:",
+    "terms": "Kosullar",
+    "privacyPolicy": "Gizlilik politikasi",
+    "alreadyHave": "Zaten hesabin var mi?",
+    "newTo": "GREENMIND'e yeni misin?",
+    "createAnAccount": "Hesap olustur",
+    "signInLink": "Giris yap",
+    "rememberedPassword": "Sifrenizi hatirladiniz mi?",
+    "passwordHint": "En az 8 karakter, buyuk-kucuk harf ve rakam kullanin.",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "Sifrenizi girin",
+    "placeholderFullName": "Tam adiniz",
+    "placeholderPhone": "50 123 45 67",
+    "placeholderStrongPassword": "Guclu bir sifre olusturun",
+    "placeholderRepeatPassword": "Sifrenizi tekrar girin",
+    "placeholderAccountEmail": "Hesap e-postanizi girin",
+    "placeholderNewPassword": "Yeni sifrenizi girin",
+    "placeholderConfirmNewPassword": "Yeni sifrenizi tekrar girin"
+  },
+  "validation": {
+    "forgotUnable": "Sifirlama talimati gonderilemedi. Lutfen tekrar deneyin.",
+    "forgotSuccess": "E-posta mevcutsa sifirlama talimati gonderildi.",
+    "resetUnable": "Sifre sifirlanamadi. Lutfen tekrar deneyin.",
+    "resetSuccess": "Sifre basariyla guncellendi. Simdi giris yapabilirsiniz."
+  },
+  "products": {
+    "breadcrumbShop": "Magaza",
+    "title": "Magaza",
+    "subtitle": "Her oda icin saglikli ve secilmis bitkileri kesfedin.",
+    "plantsFound": "{count} bitki bulundu",
+    "loadError": "Urunler yuklenemedi.",
+    "filtersApplied": "Filtreler uygulandi",
+    "applyFilters": "Filtreleri uygula",
+    "filtersTitle": "Urun filtreleri",
+    "searchPlaceholder": "Bitkileri ada gore ara",
+    "filters": "Filtreler",
+    "sort": "Sirala",
+    "emptyTitle": "Bu filtrelere uygun bitki yok",
+    "emptyDescription": "Fiyat araligini genisletin veya filtreleri temizleyin.",
+    "backToHome": "Ana sayfaya don"
+  },
+  "productDetails": {
+    "size": "Boyut",
+    "stock": "Stok",
+    "sku": "SKU",
+    "reviews": "Yorumlar",
+    "shippingCare": "Kargo ve bakim",
+    "relatedProducts": "Benzer urunler",
+    "buyNow": "Hemen al",
+    "addToCart": "Sepete ekle"
+  },
+  "cart": {
+    "title": "Sepet",
+    "subtitle": "Urunlerinizi inceleyin, adetleri duzenleyin ve guvenli odemeye gecin.",
+    "empty": "Sepetiniz bos",
+    "emptyDescription": "Henuz urun eklemediniz. Koleksiyonumuzu kesfedin ve favorilerinizi secin.",
+    "continueShopping": "Alisverise devam et",
+    "itemsInCart": "Sepette {count} urun var",
+    "orderSummary": "Siparis ozeti",
+    "couponCode": "Kupon kodu",
+    "apply": "Uygula",
+    "applying": "Uygulaniyor...",
+    "subtotal": "Ara toplam",
+    "shipping": "Kargo",
+    "discount": "Indirim",
+    "total": "Toplam",
+    "proceedToCheckout": "Odemeye gec",
+    "secureCheckoutNote": "Odeme islemi sifrelenmis guvenli altyapi ile korunur.",
+    "serverCartLoadError": "Sunucu sepeti yuklenemedi. Misafir sepeti ile devam edebilirsiniz.",
+    "syncGuestCartFailed": "Misafir sepeti hesabinizla eslestirilemedi",
+    "updateQuantityFailed": "Adet guncellenemedi",
+    "itemRemoved": "Urun sepetten kaldirildi",
+    "removeItemFailed": "Urun kaldirilamadi",
+    "invalidCoupon": "Gecersiz kupon kodu",
+    "couponApplied": "Kupon uygulandi",
+    "couponRemoved": "Kupon kaldirildi",
+    "applyCouponFailed": "Kupon uygulanamadi",
+    "wishlistSoon": "Favorilere tasima ozelligi yakinda",
+    "moveToWishlist": "Favorilere tasi",
+    "remove": "Kaldir",
+    "size": "Boyut",
+    "unit": "Birim",
+    "decreaseQuantity": "Adedi azalt",
+    "increaseQuantity": "Adedi artir"
+  },
+  "checkout": {
+    "title": "Odeme",
+    "subtitle": "Guvenli ve hizli siparis tamamlama deneyimi.",
+    "back": "Geri",
+    "orderSummary": "Siparis ozeti",
+    "payment": "Odeme",
+    "address": "Adres",
+    "shipping": "Teslimat",
+    "billing": "Fatura",
+    "review": "Kontrol",
+    "dash": "-",
+    "default": "Varsayilan",
+    "shippingAddress": "Teslimat adresi",
+    "shippingAddressDescription": "Bitkilerin nereye teslim edilecegini secin.",
+    "continueToBilling": "Fatura adimina devam et",
+    "billingAddress": "Fatura adresi",
+    "billingAddressDescription": "Teslimat ve fatura icin ayni adresi kullan.",
+    "sameAsShipping": "Teslimat ile ayni",
+    "differentBilling": "Farkli fatura",
+    "billingAddressSelectDescription": "Fatura icin adres secin.",
+    "billingMatchesShipping": "Fatura adresi teslimatla ayni",
+    "usingAddress": "Kullanilan: {label}",
+    "selectShippingFirst": "Once teslimat adresi secin.",
+    "backToShipping": "Teslimata don",
+    "continueToPayment": "Odeme adimina devam et",
+    "backToBilling": "Faturaya don",
+    "continueToReview": "Kontrole devam et",
+    "confirmDetails": "Bilgileri onayla",
+    "confirmDetailsDescription": "Siparisi vermeden once adres ve odeme bilgilerini kontrol edin.",
+    "selectAddress": "Adres secin",
+    "sameAsShippingWithLabel": "Teslimatla ayni ({label})",
+    "selectBillingAddress": "Fatura adresi secin",
+    "selectPaymentMethod": "Odeme yontemi secin.",
+    "encryptedPayments": "Sifrelenmis odemeler",
+    "orderPlaced": "Siparis basariyla olusturuldu",
+    "couponApplied": "Kupon uygulandi",
+    "couponRemoved": "Kupon kaldirildi",
+    "stepsAriaLabel": "Odeme adimlari",
+    "steps": {
+      "contact": { "title": "Iletisim", "subtitle": "Hesap ve email" },
+      "shipping": { "title": "Teslimat", "subtitle": "Adres secimi" },
+      "billing": { "title": "Fatura", "subtitle": "Kart ve adres" },
+      "payment": { "title": "Odeme", "subtitle": "Yontem secimi" },
+      "review": { "title": "Kontrol", "subtitle": "Onayla ve siparis ver" }
+    },
+    "contact": {
+      "title": "Iletisim ve hesap",
+      "description": "Siparisinizi onaylamak icin bilgilerinizi girin.",
+      "fullName": "Ad Soyad",
+      "email": "Email",
+      "phone": "Telefon",
+      "placeholderFullName": "Ad Soyad",
+      "placeholderEmail": "you@email.com",
+      "placeholderPhone": "50 123 45 67",
+      "continueToShipping": "Teslimata devam et",
+      "validation": {
+        "fullNameRequired": "Ad Soyad zorunlu",
+        "validEmail": "Gecerli bir email girin",
+        "countryRequired": "Ulke secin",
+        "phoneRequired": "Telefon zorunlu",
+        "minPhoneDigits": "En az 6 rakam girin"
+      }
+    },
+    "addressStep": {
+      "removed": "Adres kaldirildi",
+      "deleteFailed": "Adres silinemedi",
+      "addNew": "Yeni adres ekle",
+      "noSavedShipping": "Kayitli teslimat adresi yok",
+      "noSavedBilling": "Kayitli fatura adresi yok",
+      "addToContinue": "Odemeye devam etmek icin adres ekleyin.",
+      "default": "Varsayilan",
+      "useThis": "Bu adresi kullan",
+      "edit": "Adresi duzenle",
+      "delete": "Adresi sil",
+      "new": "Yeni adres",
+      "editAddress": "Adresi duzenle"
+    },
+    "paymentStep": {
+      "title": "Odeme yontemi",
+      "description": "Nasil odeyeceginizi secin. Karti sonraki siparisler icin kaydedebilirsiniz.",
+      "methodReady": "Odeme yontemi hazir",
+      "couldNotSaveCard": "Kart kaydedilemedi",
+      "cashOnDelivery": "Kapida odeme",
+      "payOnDelivery": "Siparisi teslim alirken odeyin",
+      "cardPayment": "Kartla odeme",
+      "cardPaymentHint": "Kayitli veya yeni kartla guvenli odeme",
+      "savedCards": "Kayitli kartlar",
+      "savedCardsHint": "Kayitli kart secin veya yeni kart ekleyin.",
+      "addNewCard": "Yeni kart ekle",
+      "noSavedCardsHint": "Daha hizli odeme icin kart ekleyin.",
+      "addCard": "Kart ekle",
+      "default": "Varsayilan",
+      "exp": "SKT {value}",
+      "useAddNewCard": "Kart bilgilerini girmek icin Yeni kart ekleyi kullanin.",
+      "cardholderName": "Kart sahibi adi",
+      "placeholderCardholder": "Ad Soyad",
+      "cardNumber16": "Kart numarasi (16 hane)",
+      "placeholderCardNumber": "1234 5678 9012 3456",
+      "expiryMonth": "Son kullanma ayi",
+      "month": "Ay",
+      "expiryYear": "Son kullanma yili",
+      "year": "Yil",
+      "cvv": "CVV",
+      "placeholderCvv": "123",
+      "saveThisCard": "Bu karti kaydet",
+      "saveThisCardHint": "Maskeli olarak saklanir (son 4 + SKT).",
+      "setAsDefault": "Varsayilan yap",
+      "setAsDefaultHint": "Sonraki odemelerde otomatik kullanilir.",
+      "saving": "Kaydediliyor...",
+      "useThisCard": "Bu karti kullan",
+      "note": "Not: Bu demoda daha hizli odeme icin maskeli kart bilgileri saklanir."
+    },
+    "summary": {
+      "orderSummary": "Siparis ozeti",
+      "itemsInCart": "Sepette {count} urun var",
+      "shipping": "Kargo",
+      "subtotal": "Ara toplam",
+      "discount": "Indirim",
+      "total": "Toplam",
+      "continueInCheckout": "Odemede devam et",
+      "placeOrder": "Siparisi ver",
+      "free": "Ucretsiz",
+      "secureCheckoutNote": "Odeme islemi sifrelenmis guvenli altyapi ile korunur.",
+      "completeStepsHint": "Siparis verebilmek icin adimlari tamamlayin.",
+      "size": "Boyut",
+      "standard": "Standart",
+      "qty": "Adet",
+      "moreItems": "+ {count} ek urun"
+    },
+    "paymentLabel": {
+      "cod": "Kapida odeme",
+      "codSubtitle": "Siparisi teslim alirken odeyin.",
+      "cardPayment": "Kartla odeme",
+      "selectedCardNotFound": "Secilen kart bulunamadi.",
+      "expDateMissing": "Son kullanma tarihi girilmedi"
+    },
+    "errors": {
+      "couldNotContinue": "Devam edilemedi",
+      "couldNotLoadAddresses": "Adresler yuklenemedi",
+      "couldNotLoadSavedCards": "Kayitli kartlar yuklenemedi",
+      "couldNotLoadCart": "Sepet yuklenemedi",
+      "couldNotLoadCartRetry": "Sepet yuklenemedi. Lutfen tekrar deneyin.",
+      "couldNotApplyCoupon": "Kupon uygulanamadi",
+      "selectShippingAddress": "Teslimat adresi secin.",
+      "selectPaymentMethod": "Odeme yontemi secin.",
+      "enterCompleteCardDetails": "Siparisi vermek icin kart bilgilerini eksiksiz girin.",
+      "completeContactDetails": "Iletisim bilgilerinizi tamamlayin.",
+      "orderFailed": "Siparis basarisiz"
+    }
+  },
+  "orderSuccess": {
+    "paymentConfirmed": "Odeme onaylandi",
+    "title": "Siparis basariyla olusturuldu",
+    "subtitle": "GreenMind'den alisveris yaptiginiz icin tesekkurler.",
+    "orderNumber": "Siparis numarasi",
+    "orderDate": "Siparis tarihi",
+    "totalAmount": "Toplam tutar",
+    "paymentStatus": "Odeme durumu",
+    "compactSummary": "Kisa siparis ozeti",
+    "shippingDestination": "Teslimat adresi",
+    "trackingNumber": "Takip numarasi",
+    "trackOrder": "Siparisi takip et",
+    "viewOrder": "Siparisi gor",
+    "continueShopping": "Alisverise devam et",
+    "backHome": "Ana sayfaya don",
+    "orderIdLabel": "Siparis ID",
+    "itemsLabel": "Urun adedi",
+    "estimatedDelivery": "Tahmini teslimat",
+    "nextTitle": "Sonraki adim",
+    "nextStep1": "Siparisiniz dogrulanir ve paketleme hazirlanir.",
+    "nextStep2": "Teslimat guncellemelerini siparis detayinda gorursunuz.",
+    "nextStep3": "Teslimat genelde 3-6 is gunu surer.",
+    "orderReferenceMissing": "Siparis referansi eksik.",
+    "orderDetailsUnavailable": "Siparis detaylari mevcut degil.",
+    "couldNotLoadOrderDetails": "Siparis detaylari yuklenemedi",
+    "paid": "Odendi",
+    "pending": "Beklemede",
+    "notAvailable": "Mevcut degil",
+    "paymentMethodCod": "Kapida odeme",
+    "paymentMethodCard": "Kartla odeme"
+  },
+  "contact": {
+    "title": "Iletisim",
+    "send": "Gonder",
+    "success": "Mesajiniz basariyla gonderildi",
+    "hero": {
+      "eyebrow": "GreenMind ile iletisim",
+      "title": "Bizimle iletisime gecin",
+      "subtitle": "Siparisler, bitki bakimi onerileri ve urun secimi konusunda yardim icin buradayiz. Evinizi daha yesil ve huzurlu hale getirelim.",
+      "imageAlt": "Guzel yesil bahce yolu",
+      "responseLabel": "Yanit suresi",
+      "responseValue": "24 saat icinde"
+    },
+    "main": {
+      "details": {
+        "phoneLabel": "Telefon Numarasi",
+        "phoneValue": "+994 50 123 45 67",
+        "emailLabel": "E-posta Adresi",
+        "emailValue": "hello@greenmind.com",
+        "locationLabel": "Magaza Konumu",
+        "locationValue": "28 Mayis Caddesi, Baku, Azerbaycan",
+        "hoursLabel": "Calisma Saatleri",
+        "hoursValue": "Pzt - Cmt, 09:00 - 19:00",
+        "followUs": "Bizi takip edin"
+      },
+      "form": {
+        "title": "Bize mesaj gonderin",
+        "subtitle": "Sizden haber almayi cok isteriz. Formu doldurun, ekibimiz kisa surede size donsun.",
+        "fullNameLabel": "Ad Soyad",
+        "fullNamePlaceholder": "Aylin Mammadova",
+        "emailLabel": "E-posta Adresi",
+        "emailPlaceholder": "you@example.com",
+        "companyLabel": "Sirket (istege bagli)",
+        "companyPlaceholder": "GreenMind Studio",
+        "phoneLabel": "Telefon Numarasi (istege bagli)",
+        "phonePlaceholder": "50 123 45 67",
+        "phoneCountryAria": "Ulke secin",
+        "phoneSearchPlaceholder": "Ulke veya kod ara",
+        "phoneCountryListAria": "Ulke listesi",
+        "phoneNoCountries": "Ulke bulunamadi.",
+        "subjectLabel": "Konu",
+        "subjectPlaceholder": "Siparis sorusu",
+        "messageLabel": "Mesaj",
+        "messagePlaceholder": "Size nasil yardim edebilecegimizi yazin...",
+        "send": "Mesaj Gonder",
+        "sending": "Gonderiliyor..."
+      },
+      "feedback": {
+        "failed": "Mesajiniz gonderilemedi",
+        "success": "Mesajiniz basariyla gonderildi."
+      },
+      "validation": {
+        "fullNameRequired": "Ad soyad gerekli",
+        "fullNameTooLong": "Ad soyad cok uzun",
+        "emailRequired": "Gecerli e-posta gerekli",
+        "emailTooLong": "E-posta cok uzun",
+        "subjectRequired": "Konu gerekli",
+        "subjectTooLong": "Konu cok uzun",
+        "messageMin": "Mesaj en az 8 karakter olmali",
+        "messageTooLong": "Mesaj cok uzun",
+        "phoneTooLong": "Telefon numarasi cok uzun",
+        "companyTooLong": "Sirket adi cok uzun"
+      }
+    },
+    "faq": {
+      "badge": "SSS",
+      "title": "Sikca sorulan sorular",
+      "items": [
+        {
+          "q": "Teslimat ne kadar surer?",
+          "a": "Siparislerin cogu konuma ve urun turune bagli olarak 2-4 is gunu icinde teslim edilir."
+        },
+        {
+          "q": "Musteri destegi her gun var mi?",
+          "a": "Ekibimiz Pazartesi-Cumartesi hizmet verir ve acil taleplere her gun yanit verir."
+        },
+        {
+          "q": "Hasarli gelen bitkiyi iade edebilir miyim?",
+          "a": "Evet. Bitkiniz hasarli geldiyse, hizli degisim destegi icin 24 saat icinde foto ile bize ulasin."
+        },
+        {
+          "q": "Siparisimi nasil takip edebilirim?",
+          "a": "Siparisinizi hesabinizdan veya takip numaranizla takip sayfamizdan izleyebilirsiniz."
+        }
+      ]
+    },
+    "map": {
+      "iframeTitle": "GreenMind konum haritasi",
+      "addressLabel": "Magaza Adresi",
+      "addressValue": "GreenMind Studio, 28 Mayis Caddesi, Baku, Azerbaycan",
+      "visitNote": "Yuz yuze danismanlik ve bitki stil destegi icin bizi ziyaret edin."
+    },
+    "cta": {
+      "eyebrow": "Ilham mi ariyorsunuz?",
+      "title": "Premium bitki koleksiyonlarimizi kesfedin",
+      "subtitle": "Yasam tarziniza uyan yesilligi bulun ve alaninizi kolayca donusturun.",
+      "shopNow": "Hemen Al",
+      "contactSupport": "Destek ile Iletisim"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Devamini oku",
+    "journal": "GreenMind Gunlugu",
+    "heading": "Blog Yazilarimiz",
+    "subtitle": "GreenMind ekibinden bitki bakimi, tasarim fikirleri ve mevsimsel ilham.",
+    "noPosts": "Henuz yayinlanmis blog yazisi yok. Lutfen daha sonra tekrar kontrol edin.",
+    "fallbackCategory": "Genel",
+    "fallbackExcerpt": "Tam rehberlik ve pratik ipuclari icin bu yaziyi okuyun.",
+    "backToBlog": "Bloga don",
+    "postNotFound": "Blog yazisi bulunamadi",
+    "fallbackAuthor": "GreenMind Ekibi",
+    "byAuthor": "Yazar: {author}"
+  },
+  "ordersPage": {
+    "title": "Siparislerim",
+    "orderPrefix": "Siparis #{id}",
+    "status": "Durum: {status}",
+    "empty": "Henuz siparisiniz yok."
+  },
+  "trackingPage": {
+    "loading": "Takip yukleniyor...",
+    "title": "Takip {trackingNumber}",
+    "empty": "Henuz takip guncellemesi yok."
+  },
+  "notificationsPage": {
+    "markAsRead": "Okundu olarak isaretle",
+    "empty": "Henuz bildirim yok."
+  },
+  "dashboard": {
+    "account": "Hesap",
+    "editProfile": "Profili duzenle",
+    "editProfileDescription": "Fotografinizi, iletisim bilgilerinizi ve kisa biyografinizi cihazlar arasinda senkron kalacak sekilde guncelleyin.",
+    "orders": "Siparisler",
+    "wishlist": "Favoriler",
+    "notifications": "Bildirimler",
+    "addresses": "Adresler",
+    "settings": "Ayarlar",
+    "payment": "Odeme",
+    "security": "Guvenlik",
+    "addAddress": "Adres ekle",
+    "newAddress": "Yeni adres",
+    "editAddress": "Adresi duzenle",
+    "addCard": "Kart ekle",
+    "addPaymentCard": "Odeme karti ekle",
+    "changePassword": "Sifreyi degistir",
+    "twoFactorAuth": "Iki asamali kimlik dogrulama",
+      "recentActivity": "Son etkinlikler",
+      "liveUpdates": "Canlı güncellemeler",
+      "noRecentActivity": "Henüz etkinlik yok.",
+      "pendingActions": "Bekleyen işlemler",
+      "pendingActionsDesc": "Önümüzdeki günler için bekleyen işlemler",
+      "noPendingActions": "Bekleyen işlem yok",
+      "viewAll": "Tumunu gor",
+      "shared": {
+        "search": "Ara",
+        "filter": "Filtre",
+        "filterByStatus": "Duruma gore filtrele",
+        "allStatuses": "Tum durumlar",
+        "save": "Kaydet",
+        "saveChanges": "Degisiklikleri kaydet",
+        "saving": "Kaydediliyor...",
+        "cancel": "Iptal",
+        "delete": "Sil",
+        "deleting": "Siliniyor...",
+        "edit": "Duzenle",
+        "update": "Guncelle",
+        "updating": "Guncelleniyor...",
+        "updated": "Guncellendi",
+        "create": "Olustur",
+        "creating": "Olusturuluyor...",
+        "submit": "Gonder",
+        "view": "Goruntule",
+        "viewAll": "Tumunu gor",
+        "retry": "Tekrar dene",
+        "back": "Geri",
+        "open": "Ac",
+        "status": "Durum",
+        "action": "Islem",
+        "category": "Kategori",
+        "sku": "SKU",
+        "size": "Boyut",
+        "stock": "Stok",
+        "customer": "Musteri",
+        "product": "Urun",
+        "general": "Genel",
+        "yes": "Evet",
+        "no": "Hayir",
+        "now": "simdi",
+        "archive": "Arsivle",
+        "vsPreviousPeriod": "onceki doneme gore"
+      },
+      "statuses": {
+        "active": "Aktif",
+        "inactive": "Pasif",
+        "pending": "Beklemede",
+        "delivered": "Teslim edildi",
+        "processing": "Isleniyor",
+        "cancelled": "Iptal edildi",
+        "draft": "Taslak",
+        "published": "Yayinda",
+        "inStock": "Stokta",
+        "lowStock": "Dusuk stok",
+        "outOfStock": "Stokta yok",
+        "new": "Yeni",
+        "read": "Okundu",
+        "replied": "Yanıtlandı",
+        "archived": "Arsivlendi",
+        "featured": "One Cikan"
+      },
+      "dashboardHeader": {
+        "title": "Panel",
+        "subtitle": "Geliri, siparis sagligini, musteri buyumesini ve stok uyarilarini tek merkezde takip edin.",
+        "last30Days": "Son 30 gun"
+      },
+      "ordersPage": {
+        "title": "Siparisler",
+        "subtitle": "Tum musteri siparislerini izleyin, filtreleyin ve guncelleyin.",
+        "searchPlaceholder": "Siparis no / musteri ara",
+        "deleteAll": "Tum siparisleri sil",
+        "loading": "Siparisler yukleniyor...",
+        "empty": "Siparis bulunamadi.",
+        "filters": {
+          "all": "Tum",
+          "pending": "Beklemede",
+          "processing": "Isleniyor",
+          "delivered": "Teslim edildi",
+          "cancelled": "Iptal edildi"
+        }
+      },
+      "customersPage": {
+        "badge": "Musteri Icerikleri",
+        "title": "Musteriler",
+        "subtitle": "Hesap buyumesi, musteri kayitlari ve etkilesim durumunu izleyin.",
+        "searchPlaceholder": "Musteri ara",
+        "columns": {
+          "customer": "Musteri",
+          "email": "Email",
+          "joined": "Katilma",
+          "status": "Durum",
+          "actions": "Islemler"
+        }
+      },
+      "inventoryPage": {
+        "title": "Envanter",
+        "subtitle": "Tum urun katalogu genelinde gercek zamanli stok seviyelerini yonetin.",
+        "searchPlaceholder": "Urun adi veya SKU ile ara",
+        "totalProducts": "Toplam urun",
+        "tableTitle": "Envanter tablosu",
+        "updateStock": "Stok guncelle",
+        "columns": {
+          "image": "Gorsel",
+          "productName": "Urun adi",
+          "sku": "SKU",
+          "category": "Kategori",
+          "totalStock": "Toplam stok",
+          "variantStock": "Varyant stok / boyutlar",
+          "lowStockThreshold": "Dusuk stok esigi",
+          "status": "Durum",
+          "actions": "Islemler"
+        }
+      },
+      "messagesPage": {
+        "inbox": "Gelen kutusu",
+        "title": "Iletisim Mesajlari",
+        "subtitle": "Gelen mesajlari inceleyin ve destek akisini duzenli tutun.",
+        "searchPlaceholder": "Gonderen, email, konu ara",
+        "total": "Toplam",
+        "loading": "Mesajlar yukleniyor...",
+        "empty": "Iletisim mesaji bulunamadi.",
+        "markRead": "Okundu isaretle",
+        "reply": "Yanitla",
+        "columns": {
+          "sender": "Gonderen",
+          "email": "Email",
+          "subject": "Konu",
+          "date": "Tarih",
+          "status": "Durum",
+          "actions": "Islemler"
+        }
+      },
+      "reviewsPage": {
+        "badge": "Musteri Gorusleri",
+        "title": "Yorumlar",
+        "subtitle": "Herkese acik geri bildirimleri yonetin ve urun kalitesini koruyun.",
+        "filters": {
+          "all": "Tum yorumlar",
+          "pending": "Beklemede",
+          "approved": "Onaylandi",
+          "rejected": "Reddedildi"
+        },
+        "actions": {
+          "approve": "Onayla",
+          "reject": "Reddet",
+          "pending": "Beklemede",
+          "delete": "Sil"
+        }
+      },
+      "analyticsPage": {
+        "title": "Analitik Merkezi",
+        "subtitle": "Gelir performansi, donusum kalitesi ve katalog buyumesi icgorüleri.",
+        "performanceComparison": "Performans Karsilastirmasi",
+        "monthOverMonth": "Aydan aya",
+        "revenue": "Gelir",
+        "conversion": "Donusum",
+        "catalogGrowth": "Katalog Buyumesi",
+        "customerBase": "Musteri Tabani",
+        "bestSellingCategories": "En Cok Satan Kategoriler",
+        "bestSellingCategoriesSubtitle": "Kategori ivmesi ve katkisi",
+        "comparativeSnapshot": "Karsilastirmali Gorunum",
+        "crossMetricView": "Capraz metrik gorunumu"
+      },
+      "dashboardPage": {
+        "orderMomentum": "Siparis Ivmesi",
+        "orderMomentumSubtitle": "Teslim edilen ve aktif siparislere gore trend",
+        "pendingActionsSubtitle": "Canli veriden operasyon kuyrugu",
+        "lowStockAlerts": "Dusuk Stok Uyarilari",
+        "inventoryHealthy": "Stok seviyeleri saglikli.",
+        "noRecentOrders": "Henuz son siparis yok."
+      },
+    "logout": "Cikis",
+    "backHome": "Ana sayfaya don",
+    "openMenu": "Hesap menusu",
+    "settingsPageDescription": "Hesap tercihlerini, cikis islemlerini ve guvenlik hassasiyetli eylemleri yonetin.",
+    "preferencesTitle": "Tercihler",
+    "accountActionsTitle": "Hesap islemleri",
+    "accountActionsDescription": "Bu cihazdan cikis yapin ve gerekirse hesap oturumunu yenileyin.",
+    "dangerZoneTitle": "Tehlikeli bolge",
+    "dangerZoneDescription": "Hassas islemler korunur. Hesap seviyesi degisiklikler icin destekle iletisime gecin.",
+    "ordersPageDescription": "Alisverislerinizi takip edin, durumlari izleyin ve siparis detaylarini goruntuleyin.",
+    "wishlistPageDescription": "Favori urunlerinizi tek yerde tutun ve saniyeler icinde sepete tasiyin.",
+    "notificationsPageDescription": "Onemli guncellemeleri goruntuleyin ve okunma durumlarini hizlica yonetin.",
+    "addressesPage": {
+      "description": "Daha hizli odeme icin teslimat adreslerini kaydedin ve yonetin.",
+      "loading": "Adresler yukleniyor...",
+      "addressRemoved": "Adres silindi",
+      "deleteFailed": "Adres silinemedi",
+      "tipsTitle": "Adres ipuclari",
+      "tipsDescription": "Odeme adimini hizlandirmak ve hatalari azaltmak icin varsayilan adres belirleyin."
+    },
+    "paymentPage": {
+      "description": "Kartlarinizi guvenli sekilde kaydedin ve tercih edilen odeme yontemini secin.",
+      "addCardHint": "Kart verileriniz guvenli sekilde islenir ve sadece maskelenmis bilgiler goruntulenir.",
+      "cardholderName": "Kart sahibinin adi",
+      "cardNumber16": "Kart numarasi (16 hane)",
+      "expiryMonth": "Son kullanma ayi",
+      "expiryYear": "Son kullanma yili",
+      "month": "Ay",
+      "year": "Yil",
+      "cvv": "CVV",
+      "setAsDefault": "Varsayilan yap",
+      "useFirstAtCheckout": "Odeme sirasinda bu kart ilk secim olur.",
+      "saving": "Kaydediliyor...",
+      "saveCard": "Karti kaydet",
+      "loading": "Odeme yontemleri yukleniyor...",
+      "oauthOnlyNotice": "Sosyal giris yaptiniz mi? Daha hizli odeme icin yine de kart ekleyebilirsiniz.",
+      "noSavedCards": "Kayitli kart yok",
+      "addCardToSpeed": "Gelecek odemeleri hizlandirmak icin simdi kart ekleyin.",
+      "defaultLabel": "Varsayilan",
+      "setDefault": "Varsayilan yap",
+      "remove": "Kaldir",
+      "securityTitle": "Odeme guvenligi",
+      "securityDescription": "Kart bilgileri tokenlense de korunur. Kayitli yontemleri istediginiz zaman silebilirsiniz.",
+      "cardSaved": "Kart kaydedildi",
+      "cardSaveFailed": "Kart kaydedilemedi",
+      "defaultUpdated": "Varsayilan odeme yontemi guncellendi",
+      "updateFailed": "Odeme yontemi guncellenemedi",
+      "cardRemoved": "Kart kaldirildi",
+      "removeFailed": "Kart kaldirilamadi",
+      "loadFailed": "Odeme yontemleri yuklenemedi"
+    },
+    "addressForm": {
+      "label": "Etiket",
+      "placeholderLabel": "Ev, Is vb.",
+      "defaultLabelHome": "Ev",
+      "fullName": "Ad soyad",
+      "phone": "Telefon",
+      "phonePlaceholder": "50 123 45 67",
+      "country": "Ulke",
+      "stateRegion": "Il/Bolge",
+      "city": "Sehir",
+      "addressLine1": "Adres satiri 1",
+      "addressLine2Optional": "Adres satiri 2 (opsiyonel)",
+      "zipPostalCode": "Posta kodu",
+      "setDefaultShipping": "Varsayilan teslimat adresi yap",
+      "saving": "Kaydediliyor...",
+      "saveAddress": "Adresi kaydet",
+      "addAddress": "Adres ekle",
+      "addressUpdated": "Adres guncellendi",
+      "addressAdded": "Adres eklendi",
+      "saveFailed": "Adres kaydedilemedi"
+    },
+    "preferences": {
+      "appearance": "Gorunum",
+      "theme": "Tema",
+      "themeLight": "Acik",
+      "themeDark": "Koyu",
+      "themeSystem": "Sistem",
+      "currency": "Para birimi",
+      "currencyUSD": "ABD Dolari",
+      "currencyTRY": "Turk Lirasi",
+      "currencyAZN": "Azerbaycan Manati",
+      "currencyRUB": "Rus Rublesi",
+      "notifications": "Bildirimler",
+      "emailNotifications": "Email bildirimleri",
+      "emailNotificationsHint": "Hesap ve etkinlik guncellemelerini email ile alin.",
+      "marketingEmails": "Pazarlama emailleri",
+      "marketingEmailsHint": "Kampanya, teklif ve urun duyurularini alin.",
+      "orderUpdates": "Siparis guncellemeleri",
+      "orderUpdatesHint": "Siparis durumu degistiginde bildirim alin.",
+      "saving": "Kaydediliyor...",
+      "savePreferences": "Tercihleri kaydet",
+      "saved": "Tercihler kaydedildi",
+      "saveFailed": "Tercihler kaydedilemedi"
+    },
+    "addressList": {
+      "emptyTitle": "Henuz adres yok",
+      "emptySubtitle": "Odeme adimini hizlandirmak icin ilk teslimat adresinizi ekleyin.",
+      "defaultBadge": "Varsayilan",
+      "edit": "Duzenle",
+      "delete": "Sil"
+    },
+    "ordersList": {
+      "loading": "Siparisler yukleniyor...",
+      "emptyTitle": "Henuz siparis yok",
+      "emptySubtitle": "Henuz siparis vermediniz. Baslamak icin katalogu kesfedin.",
+      "browsePlants": "Urunleri kesfet",
+      "orderPrefix": "Siparis #{id}",
+      "unknown": "Bilinmiyor",
+      "shipped": "Kargoya verildi",
+      "itemsSingle": "{count} urun",
+      "itemsPlural": "{count} urun",
+      "viewDetails": "Detaylari gor"
+    },
+    "wishlistSection": {
+      "removedSuccess": "Favorilerden kaldirildi",
+      "updateFailed": "Favoriler guncellenemedi",
+      "addedToCart": "Sepete tasindi",
+      "addToCartFailed": "Sepete eklenemedi",
+      "emptyTitle": "Favori listeniz bos",
+      "emptySubtitle": "Begendiginiz urunleri kaydedin ve istediginiz zaman geri donun.",
+      "exploreProducts": "Urunleri kesfet",
+      "noImage": "Gorsel yok",
+      "inStock": "Stokta ({count})",
+      "outOfStock": "Stokta yok",
+      "moveToCart": "Sepete tasi",
+      "remove": "Kaldir"
+    },
+    "notificationList": {
+      "emptyTitle": "Bildirim yok",
+      "emptySubtitle": "Tum bildirimleri yakaladiniz.",
+      "markAllRead": "Tumunu okundu yap",
+      "delete": "Bildirimi sil"
+    },
+    "signedOut": "Basariyla cikis yapildi"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "unread": "{count} okunmamis",
+    "refresh": "Yenile",
+    "readAll": "Tumunu oku",
+    "loading": "Bildirimler yukleniyor...",
+    "empty": "Henuz bildirim yok.",
+    "unreadLabel": "Okunmamis",
+    "readLabel": "Okundu",
+    "markRead": "Okundu olarak isle",
+    "delete": "Bildirimi sil",
+    "viewAll": "Tum bildirimler",
+    "failedLoad": "Bildirimler yuklenemedi",
+    "now": "simdi"
+  },
+  "admin": {
+    "brand": "GreenMind",
+    "system": "Commerce OS",
+    "panel": "GreenMind Admin",
+    "controlBadge": "GreenMind Control",
+    "signInTitle": "Yönetici Girişi",
+    "secureAuthenticate": "Operasyonlara, envanter kontrolüne ve performans analizine erişmek için güvenli kimlik doğrulama.",
+    "email": "Email",
+    "password": "Parola",
+    "rememberMe": "Beni hatırla",
+    "forgotPassword": "Parolayı mı unuttun?",
+    "incorrectCredentials": "Yanlış kimlik bilgileri. Lütfen tekrar deneyin.",
+    "signIn": "Giriş",
+    "signingIn": "Giriş yapılıyor...",
+    "searchPlaceholder": "Urun, siparis, musteri ara...",
+    "manageProducts": "Urunleri yonet",
+    "dashboard": "Panel",
+    "overview": "Genel bakis",
+    "products": "Urunler",
+    "orders": "Siparisler",
+    "customers": "Musteriler",
+    "inventory": "Envanter",
+    "contact": "Iletisim mesajlari",
+    "blog": "Blog",
+    "categories": "Kategoriler",
+    "reviews": "Yorumlar",
+    "settings": "Ayarlar",
+    "analytics": "Analitik",
+    "messages": "Mesajlar",
+    "orderDetail": "Siparis detayi",
+    "createProduct": "Urun olustur",
+    "createBlogPost": "Blog yazisi olustur",
+    "editBlogPost": "Blog yazisini duzenle",
+    "recentActivity": "Son etkinlikler",
+    "liveUpdates": "Canlı güncellemeler",
+    "noRecentActivity": "Henüz etkinlik yok.",
+    "pendingActions": "Bekleyen işlemler",
+    "pendingActionsDesc": "Önümüzdeki günler için bekleyen işlemler",
+    "noPendingActions": "Bekleyen işlem yok",
+    "viewAll": "Tümünü gör",
+    "productsPage": {
+      "badge": "Katalog Yoneticisi",
+      "title": "Urunler",
+      "subtitle": "Stok, gorunurluk ve urun yasam dongusu islemlerini tablo bazli yonetin.",
+      "newProduct": "Yeni urun",
+      "searchPlaceholder": "Urun ara",
+      "category": "Kategori",
+      "allCategories": "Tum kategoriler",
+      "status": "Durum",
+      "allStatuses": "Tum durumlar",
+      "active": "Aktif",
+      "draft": "Taslak",
+      "lowStock": "Dusuk stok",
+      "image": "Gorsel",
+      "name": "Ad",
+      "price": "Fiyat",
+      "stock": "Stok",
+      "actions": "Islemler",
+      "loading": "Urunler yukleniyor...",
+      "empty": "Urun bulunamadi.",
+      "general": "Genel",
+      "confirmDelete": "Bu urun silinsin mi?",
+      "deleted": "Urun silindi",
+      "errors": {
+        "load": "Urunler yuklenemedi",
+        "delete": "Urun silinemedi"
+      },
+      "createTitle": "Urun olustur",
+      "createDescription": "Medya, fiyat ve yayin kontrolleriyle yeni bir urun kaydi olusturun.",
+      "editTitle": "Urunu duzenle",
+      "editDescription": "Urun medyasini, varyantlari, fiyatlari ve yayin kontrollerini guncelleyin.",
+      "saveProduct": "Urunu kaydet",
+      "saveChanges": "Degisiklikleri kaydet",
+      "errorsEdit": {
+        "load": "Urun verileri yuklenemedi",
+        "details": "Urun detaylari yuklenemedi",
+        "invalidId": "Gecersiz urun ID"
+      }
+    },
+    "productForm": {
+      "badge": "Urun Olusturma Studyosu",
+      "back": "Geri",
+      "name": "Urun adi",
+      "namePlaceholder": "Monstera Deliciosa",
+      "slug": "Slug",
+      "slugPlaceholder": "monstera-deliciosa",
+      "generate": "Uret",
+      "category": "Kategori",
+      "chooseCategory": "Kategori sec",
+      "noCategories": "Kategori bulunamadi",
+      "shortDescription": "Kisa aciklama",
+      "shortDescriptionPlaceholder": "Kisa giris",
+      "description": "Tam aciklama",
+      "descriptionPlaceholder": "Urun aciklamasi yazin...",
+      "tags": "Etiketler",
+      "tagsPlaceholder": "Indoor, Home, Plants",
+      "tagsHint": "Filtreleme ve merchandizing icin virgul ile ayrilan etiketler.",
+      "updated": "Urun basariyla guncellendi",
+      "created": "Urun basariyla olusturuldu",
+      "uploadedCount": "{count} gorsel yuklendi",
+      "uploadedCountPlural": "{count} gorsel yuklendi",
+      "errors": {
+        "update": "Urun guncellenemedi",
+        "create": "Urun olusturulamadi",
+        "upload": "Gorsel yukleme basarisiz"
+      },
+      "unsaved": "Kaydedilmemis degisiklikleriniz var.",
+      "noUnsaved": "Kaydedilmemis degisiklik yok.",
+      "variants": {
+        "title": "Boyutlar ve varyantlar",
+        "subtitle": "Boyuta gore fiyat, stok, SKU ve erisilebilirligi ayarlayin.",
+        "add": "Varyant ekle",
+        "variant": "Varyant {index}",
+        "size": "Boyut",
+        "sizeOptions": {
+          "s": "Kucuk (S)",
+          "m": "Orta (M)",
+          "l": "Buyuk (L)",
+          "xl": "Ekstra buyuk (XL)"
+        },
+        "selectSize": "Boyut sec",
+        "price": "Fiyat",
+        "discount": "Indirim",
+        "stock": "Stok",
+        "sku": "SKU",
+        "auto": "Otomatik",
+        "state": "Durum",
+        "default": "Varsayilan",
+        "active": "Aktif"
+      },
+      "images": {
+        "title": "Urun gorselleri",
+        "subtitle": "En fazla 4 gorsel yukleyin ve ana gorseli secin.",
+        "uploadTitle": "Urun gorsellerini yukle",
+        "uploadHint": "PNG, JPG, WebP, GIF - her biri 10MB'a kadar (max 4 gorsel)",
+        "upload": "Gorsel yukle",
+        "uploading": "Yukleniyor...",
+        "primaryImage": "Ana gorsel URL",
+        "primary": "Ana: {url}",
+        "previewTitle": "Gorsel onizleme",
+        "previewAlt": "Onizleme",
+        "productImageAlt": "Urun gorseli {index}"
+      },
+      "sidebar": {
+        "status": "Durum",
+        "selectStatus": "Durum sec",
+        "active": "Aktif",
+        "draft": "Taslak",
+        "archived": "Arsiv",
+        "bestSeller": "Cok satan",
+        "bestSellerHint": "Bu urunu ana sayfada cok satanlar bolumunde goster.",
+        "featured": "One cikan urun",
+        "featuredHint": "Ana sayfa bolumlerinde vurgula.",
+        "saving": "Kaydediliyor...",
+        "loading": "Yukleniyor..."
+      }
+    },
+    "settingsPage": {
+      "title": "Ayarlar",
+      "subtitle": "Profil, bildirimler, guvenlik ve panel tercihlerini yonetin.",
+      "profileTitle": "Profil ayarlari",
+      "fullName": "Ad Soyad",
+      "email": "Email",
+      "notificationsTitle": "Bildirim ayarlari",
+      "orderUpdates": "Siparis guncellemeleri",
+      "orderUpdatesHint": "Yeni ve degisen siparisler icin bildirim alin.",
+      "stockAlerts": "Stok uyarilari",
+      "stockAlertsHint": "Dusuk stok icin bildirim alin.",
+      "themeTitle": "Tema ayarlari",
+      "themeHint": "GreenMind Admin'in panel, analitik ve ayarlarda nasil gorunecegini secin.",
+      "themeLight": "Acik",
+      "themeSystem": "Sistem",
+      "themeDark": "Koyu",
+      "themeSystemHelp": "Sistem modu isletim sistemi/tarayici tercihini takip eder ve yeniden yuklemede senkron kalir.",
+      "displayCurrency": "Goruntuleme para birimi",
+      "securityTitle": "Guvenlik ayarlari",
+      "currentPassword": "Mevcut sifre",
+      "newPassword": "Yeni sifre",
+      "updatePassword": "Sifreyi guncelle",
+      "savePreferences": "Tercihleri kaydet",
+      "saving": "Kaydediliyor...",
+      "errors": {
+        "saveFailed": "Ayarlar kaydedilemedi",
+        "passwordFailed": "Sifre guncellenemedi"
+      },
+      "passwordUpdated": "Sifre guncellendi"
+    },
+    "shared": {
+      "search": "Ara",
+      "filter": "Filtre",
+      "filterByStatus": "Duruma gore filtrele",
+      "allStatuses": "Tum durumlar",
+      "save": "Kaydet",
+      "saveChanges": "Degisiklikleri kaydet",
+      "saving": "Kaydediliyor...",
+      "cancel": "Iptal",
+      "delete": "Sil",
+      "deleting": "Siliniyor...",
+      "edit": "Duzenle",
+      "update": "Guncelle",
+      "updating": "Guncelleniyor...",
+      "updated": "Guncellendi",
+      "create": "Olustur",
+      "creating": "Olusturuluyor...",
+      "submit": "Gonder",
+      "view": "Goruntule",
+      "viewAll": "Tumunu gor",
+      "viewDetails": "Detaylari gor",
+      "loading": "Yukleniyor...",
+      "retry": "Tekrar dene",
+      "back": "Geri",
+      "open": "Ac",
+      "status": "Durum",
+      "action": "Islem",
+      "category": "Kategori",
+      "sku": "SKU",
+      "size": "Boyut",
+      "stock": "Stok",
+      "customer": "Musteri",
+      "product": "Urun",
+      "general": "Genel",
+      "yes": "Evet",
+      "no": "Hayir",
+      "now": "simdi",
+      "archive": "Arsivle",
+      "vsPreviousPeriod": "onceki doneme gore",
+      "requestFailed": "Istek basarisiz",
+      "somethingWrong": "Bir seyler ters gitti",
+      "noData": "Veri bulunamadi"
+    },
+    "statuses": {
+      "active": "Aktif",
+      "inactive": "Pasif",
+      "pending": "Beklemede",
+      "delivered": "Teslim edildi",
+      "processing": "Isleniyor",
+      "cancelled": "Iptal edildi",
+      "draft": "Taslak",
+      "published": "Yayinda",
+      "inStock": "Stokta",
+      "lowStock": "Dusuk stok",
+      "outOfStock": "Stokta yok",
+      "new": "Yeni",
+      "read": "Okundu",
+      "replied": "Yanitlandi",
+      "archived": "Arsivlendi",
+      "featured": "One Cikan"
+    },
+    "dashboardHeader": {
+      "title": "Panel",
+      "subtitle": "Geliri, siparis sagligini, musteri buyumesini ve stok uyarilarini tek merkezde takip edin.",
+      "last30Days": "Son 30 gun"
+    },
+    "revenueChart": {
+      "title": "Satis ve Gelir Trendi",
+      "subtitle": "Gercek siparislerden gunluk performans ve ivme",
+      "range7d": "7G",
+      "range30d": "30G",
+      "revenue": "Gelir",
+      "orders": "Siparisler",
+      "empty": "Bu aralikta henuz odenmis, islenen, kargolanan veya teslim edilen siparis yok."
+    },
+    "weeklyPerformance": {
+      "title": "Haftalik Istatistikler",
+      "subtitle": "Bu hafta operasyonel performans",
+      "strongerThanLastWeek": "Gecen haftadan daha guclu"
+    },
+    "categoryDistribution": {
+      "title": "Kategori Dagilimi",
+      "subtitle": "Katalog payi ve satis karmasi",
+      "empty": "Henuz kategori verisi yok."
+    },
+    "ordersTable": {
+      "title": "Son Siparisler",
+      "subtitle": "En son islemler ve hizli aksiyonlar",
+      "quickPreview": "Siparis detay onizlemesi ve hizli durum baglami.",
+      "updateStatus": "Durumu guncelle",
+      "chooseStatus": "Durum sec",
+      "shipped": "Kargolandi",
+      "deleteOrder": "Siparisi sil",
+      "columns": {
+        "orderId": "Siparis ID",
+        "customer": "Musteri",
+        "status": "Durum",
+        "total": "Toplam",
+        "date": "Tarih",
+        "actions": "Islemler"
+      }
+    },
+    "categoriesPage": {
+      "title": "Kategoriler",
+      "subtitle": "Urunleri taksonomiye gore duzenleyin ve katalogu daha net yonetin.",
+      "createCategory": "Kategori olustur",
+      "createDescription": "Daha iyi katalog organizasyonu icin yeni kategori profili olusturun.",
+      "searchPlaceholder": "Ad, slug, aciklama ara",
+      "clearEmpty": "Boslari temizle",
+      "noDescription": "Aciklama yok",
+      "hidden": "Gizli",
+      "created": "Kategori olusturuldu",
+      "deleted": "Kategori silindi",
+      "visible": "Kategori gorunur yapildi",
+      "featuredOn": "Kategori one cikan olarak isaretlendi",
+      "featuredOff": "Kategori one cikanlardan kaldirildi",
+      "confirmDelete": "Bu kategori silinsin mi?",
+      "confirmDeleteEmpty": "Bos kategoriler (urunsuz) silinsin mi?",
+      "deletedEmpty": "{count} bos kategori silindi",
+      "noEmpty": "Silinecek bos kategori yok",
+      "skippedWithProducts": "{count} kategori, urun baglantisi oldugu icin atlandi",
+      "loading": "Kategoriler yukleniyor...",
+      "emptyTitle": "Henuz kategori yok",
+      "emptySubtitle": "Urunleri duzenlemek icin ilk kategorinizi olusturun.",
+      "columns": {
+        "category": "Kategori",
+        "status": "Durum",
+        "featured": "One Cikan",
+        "products": "Urunler",
+        "updated": "Guncellendi",
+        "actions": "Islemler"
+      },
+      "form": {
+        "name": "Kategori adi",
+        "namePlaceholder": "Indoor Plants",
+        "slug": "Slug",
+        "slugPlaceholder": "indoor-plants",
+        "icon": "Ikon / Emoji",
+        "status": "Durum",
+        "selectStatus": "Durum sec",
+        "description": "Aciklama",
+        "descriptionPlaceholder": "Bu kategori icin kisa aciklama.",
+        "image": "Kucuk gorsel URL (opsiyonel)",
+        "featured": "One Cikan Kategori",
+        "featuredHint": "Bu kategoriyi onemli gorunumlerde vurgulayin."
+      },
+      "errors": {
+        "load": "Kategoriler yuklenemedi",
+        "create": "Kategori olusturulamadi",
+        "delete": "Kategori silinemedi",
+        "cleanEmpty": "Bos kategoriler temizlenemedi",
+        "update": "Kategori guncellenemedi"
+      }
+    },
+    "analyticsPage": {
+      "title": "Analitik Merkezi",
+      "subtitle": "Gelir performansi, donusum kalitesi ve katalog buyumesi icgoruleri.",
+      "liveSync": "Canli senkron",
+      "cards": {
+        "delivered": "Teslim edildi",
+        "cancelled": "Iptal edildi",
+        "catalogSize": "Katalog boyutu",
+        "lowStockTrend": "{count} dusuk stok"
+      },
+      "ordersValue": "{count} siparis",
+      "orderStatusAnalytics": "Siparis Durum Analitigi",
+      "orderStatusSubtitle": "Karsilama asamalarina gore dagilim",
+      "performanceComparison": "Performans Karsilastirmasi",
+      "monthOverMonth": "Aydan aya",
+      "revenue": "Gelir",
+      "revenueGrowth": "%{value} buyume",
+      "conversion": "Donusum",
+      "conversionPts": "{value} puan",
+      "catalogGrowth": "Katalog Buyumesi",
+      "newListings": "%{value} yeni liste",
+      "customerBase": "Musteri Tabani",
+      "bestSellingCategories": "En Cok Satan Kategoriler",
+      "bestSellingCategoriesSubtitle": "Kategori ivmesi ve katkisi",
+      "comparativeSnapshot": "Karsilastirmali Gorunum",
+      "crossMetricView": "Capraz metrik gorunumu",
+      "snapshot": {
+        "totalRevenue": "Toplam Gelir",
+        "totalOrders": "Toplam Siparis",
+        "newUsers30d": "Yeni Kullanicilar (30g)",
+        "lowStock": "Dusuk Stok",
+        "needsAttention": "Dikkat gerektiriyor",
+        "healthy": "Saglikli"
+      },
+      "errors": {
+        "load": "Analitik yuklenemedi"
+      }
+    },
+    "topProducts": "En Cok Satan Urunler",
+    "thisWeek": "Bu hafta",
+    "salesShort": "satis",
+    "noTopProducts": "Henuz top urun yok.",
+    "recentUsers": "Son Kullanicilar",
+    "newestFirst": "En yeniler once",
+    "noRecentUsers": "Son kullanici yok",
+    "dashboardPage": {
+      "kpis": {
+        "totalSales": "Toplam Satis",
+        "orders": "Siparisler",
+        "revenue": "Gelir",
+        "users": "Kullanicilar",
+        "products": "Urunler",
+        "conversion": "Donusum",
+        "usersTrend": "{count} yeni (30g)",
+        "productsTrend": "{count} dusuk stok",
+        "conversionTrend": "{value} puan"
+      },
+      "pendingOpen": "{count} acik",
+      "orderMomentum": "Siparis Ivmesi",
+      "orderMomentumSubtitle": "Teslim edilen ve aktif siparislere gore trend",
+      "orderMomentumValue": "{count} teslim edildi",
+      "fulfillment": "%{value} karsilama",
+      "pendingActionsSubtitle": "Canli veriden operasyon kuyrugu",
+      "lowStockAlerts": "Dusuk Stok Uyarilari",
+      "flagged": "{count} isaretli",
+      "stockLeft": "{count} kaldi",
+      "inventoryHealthy": "Stok seviyeleri saglikli.",
+      "noRecentOrders": "Henuz son siparis yok.",
+      "errors": {
+        "load": "Panel verileri yuklenemedi"
+      }
+    },
+    "logout": "Cikis"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "saveChanges": "Degisiklikleri kaydet"
+  },
+  "termsPage": {
+    "badge": "Yasal",
+    "title": "Kullanim Kosullari",
+    "subtitle": "Bu kosullar GreenMind hizmetlerinin nasil kullanilacagini aciklar. Politikamizi musterilerimizi ve marka toplulugumuzu korumak icin acik ve adil tutuyoruz.",
+    "sections": [
+      {
+        "title": "1. Kosullarin kabulü",
+        "text": "GreenMind hizmetlerini kullanarak bu kosullari ve ilgili politikalari kabul etmis olursunuz. Kabul etmiyorsaniz lutfen platformu kullanmayin."
+      },
+      {
+        "title": "2. Siparisler ve odemeler",
+        "text": "Tum siparisler stok durumuna ve onaya baglidir. Fiyatlar onceden haber verilmeksizin degisebilir, ancak onaylanan siparisler odeme adiminda gorulen fiyati korur."
+      },
+      {
+        "title": "3. Kargo ve teslimat",
+        "text": "Teslimat sureleri tahminidir ve konum, hava kosullari ve lojistik operasyonlara gore degisebilir. Aktif gonderiler icin takip guncellemeleri sunariz."
+      },
+      {
+        "title": "4. Iade ve destek",
+        "text": "Urunle ilgili bir sorun varsa siparis detaylariyla destek ekibine ulasin. Talepleri adil sekilde degerlendirir ve iade politikamiza gore uygun cozum sunariz."
+      },
+      {
+        "title": "5. Kullanici davranisi",
+        "text": "Kullanicilar dogru bilgi vermeli ve GreenMind platformlarinda kotuye kullanim, dolandiricilik veya zarar verici davranislardan kacinmalidir."
+      },
+      {
+        "title": "6. Fikri mulkiyet",
+        "text": "GreenMind'deki tum marka varliklari, urun medyalari ve icerikler fikri mulkiyet yasalariyla korunur ve izinsiz yeniden kullanilamaz."
+      }
+    ]
+  },
+  "dashboardHome": {
+    "signedOut": "Basariyla cikis yapildi",
+    "loading": "Paneliniz yukleniyor...",
+    "userFallbackName": "Kullanici",
+    "roleAdmin": "Yonetici",
+    "roleMember": "Uye",
+    "quickActions": {
+      "heading": "Hizli islemler",
+      "ordersTitle": "Siparislerim",
+      "ordersDescription": "Kargolari ve siparis gecmisini takip edin.",
+      "wishlistTitle": "Favoriler",
+      "wishlistDescription": "Begendiginiz urunleri daha sonra icin saklayin.",
+      "notificationsTitle": "Bildirimler",
+      "notificationsDescription": "Teslimat guncellemeleri ve uye bildirimleri.",
+      "settingsTitle": "Ayarlar",
+      "settingsDescription": "Profil, tercihler ve e-posta.",
+      "addressesTitle": "Adresler",
+      "addressesDescription": "Teslimat ve fatura adresleri.",
+      "paymentTitle": "Odeme",
+      "paymentDescription": "Daha hizli odeme icin kayitli kartlar.",
+      "securityTitle": "Guvenlik",
+      "securityDescription": "Sifre ve giris guvenligi."
+    },
+    "accountSessionTitle": "Hesap ve oturum",
+    "accountSessionText": "Giris seklinizi, teslimat adreslerinizi ve iletisim tercihlerinizi yonetin. Cikis yapmak bu cihazdaki oturumu sonlandirir.",
+    "notificationSettings": "Bildirim ayarlari",
+    "logout": "Cikis",
+    "errors": {
+      "couldNotLoadDashboard": "Dashboard verileri yuklenemedi"
+    },
+    "header": {
+      "yourSpace": "Alaniniz",
+      "welcome": "Tekrar hos geldin, {name}",
+      "description": "Siparisleri, kaydedilen secimleri ve hesap ayarlarini tek bir sakin panelde yonetin.",
+      "status": "Durum",
+      "activeMember": "Aktif uye"
+    },
+    "profile": {
+      "memberSince": "Uyelik baslangici: {date}",
+      "accountLabel": "GREENMIND hesabi",
+      "editProfile": "Profili duzenle"
+    },
+    "stats": {
+      "totalOrders": "Toplam siparis",
+      "activeOrders": "Aktif siparis",
+      "savedItems": "Kayitli urun",
+      "notifications": "Bildirimler"
+    },
+    "orders": {
+      "title": "Son siparisler",
+      "viewAll": "Tumunu gor",
+      "columns": {
+        "order": "Siparis",
+        "status": "Durum",
+        "total": "Tutar",
+        "date": "Tarih"
+      },
+      "loading": "Son siparisler yukleniyor...",
+      "error": "Son siparisler yuklenemedi.",
+      "empty": "Henuz siparis yok.",
+      "details": "Detay"
+    },
+    "notifications": {
+      "title": "Guncellemeler",
+      "openInbox": "Gelen kutusunu ac",
+      "loading": "Guncellemeler yukleniyor...",
+      "error": "Guncellemeler yuklenemedi.",
+      "empty": "Yeni guncelleme yok."
+    },
+    "profileCompletion": {
+      "title": "Profil tamamlama",
+      "ariaLabel": "Profil tamamlama",
+      "helperText": "Hesap deneyiminizi iyilestirmek icin profilinizi tamamlayin.",
+      "stepsLeftSingle": "Profilinizi tamamlamak icin {count} adim kaldi",
+      "stepsLeftPlural": "Profilinizi tamamlamak icin {count} adim kaldi",
+      "complete": "Profil tamamlandi",
+      "fields": {
+        "profilePhoto": "Profil fotografi ekle",
+        "fullName": "Ad soyad ekle",
+        "email": "Email ekle",
+        "phoneNumber": "Telefon numarasi ekle",
+        "dateOfBirth": "Dogum tarihi ekle",
+        "country": "Ulke ekle",
+        "city": "Sehir ekle",
+        "address": "Adres ekle"
+      }
+    },
+    "profileForm": {
+      "updated": "Profil guncellendi",
+      "saving": "Kaydediliyor...",
+      "saveChanges": "Degisiklikleri kaydet",
+      "errors": {
+        "save": "Kaydedilemedi"
+      },
+      "fields": {
+        "fullName": "Ad soyad",
+        "email": "Email",
+        "phone": "Telefon",
+        "dateOfBirth": "Dogum tarihi",
+        "country": "Ulke",
+        "city": "Sehir",
+        "address": "Adres",
+        "bio": "Biyografi (opsiyonel)"
+      },
+      "placeholders": {
+        "birthDate": "Dogum tarihinizi secin",
+        "city": "Sehir",
+        "address": "Sokak adresi",
+        "bio": "Bitki yolculugunuz hakkinda kisa bir not..."
+      }
+    }
+  },
+  "communityPage": {
+    "hero": { "badge": "Topluluk", "title": "Grow together with GreenMind community", "subtitle": "Connect with plant lovers, share your progress, and discover fresh ideas for greener homes.", "imageAlt": "People sharing plant care and home decor ideas" },
+    "about": { "title": "A community built around calm living", "text": "GreenMind community brings together beginners and experts who believe plants make daily life healthier and more beautiful.", "imageAlt": "Community members discussing indoor plants" },
+    "highlights": [
+      { "title": "Plant Care Discussions", "text": "Get practical care help from people who grow plants every day." },
+      { "title": "Home Decor Inspiration", "text": "Discover elegant ways to style greenery in modern homes." },
+      { "title": "Member Spotlights", "text": "Celebrate community members and their beautiful plant spaces." },
+      { "title": "Seasonal Tips", "text": "Stay ready with timely care ideas for each season." }
+    ],
+    "engagementTitle": "How we engage",
+    "engagement": [
+      { "title": "Instagram Inspiration", "text": "Daily visuals, reels, and styling ideas from GreenMind." },
+      { "title": "Community Posts", "text": "Share your progress and ask questions from other members." },
+      { "title": "Customer Stories", "text": "Real stories from people transforming their homes with plants." },
+      { "title": "Plant Care Tips", "text": "Quick practical guidance for beginners and plant lovers." }
+    ],
+    "storiesTitle": "Member stories",
+    "stories": [
+      { "name": "Ayla M.", "quote": "The community helped me turn my small balcony into a calm green corner.", "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" },
+      { "name": "Kamal R.", "quote": "I learned how to care for my first Monstera with simple tips from members.", "image": "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=300&q=80" },
+      { "name": "Leyla T.", "quote": "GreenMind feels like a warm club for people who love beautiful spaces.", "image": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop&w=300&q=80" }
+    ],
+    "cta": { "title": "Join the GreenMind experience", "exploreProducts": "Explore products", "contactUs": "Contact us" }
+  },
+  "careersPage": {
+    "hero": { "badge": "Kariyer", "title": "Build your career with GreenMind", "subtitle": "Join a team that blends design, nature, and customer experience to create meaningful products.", "imageAlt": "GreenMind team collaborating in an office" },
+    "whyWorkTitle": "Why work with us",
+    "whyWork": [
+      { "title": "Creative Environment", "text": "Work on elegant ideas blending lifestyle, design, and plants." },
+      { "title": "Growth Opportunities", "text": "Learn new skills, take ownership, and grow with a scaling brand." },
+      { "title": "Supportive Team", "text": "Collaborative culture where every voice and contribution matters." },
+      { "title": "Meaningful Work", "text": "Help people build healthier and happier spaces with nature." }
+    ],
+    "culture": { "title": "A culture of ownership and care", "text": "We value initiative, craftsmanship, and empathy. At GreenMind, every role contributes to a thoughtful customer journey." },
+    "openPositionsTitle": "Open positions",
+    "roles": [
+      { "title": "Customer Support Specialist", "department": "Support", "location": "Baku", "type": "Full-time" },
+      { "title": "E-commerce Manager", "department": "Growth", "location": "Baku", "type": "Full-time" },
+      { "title": "Content Creator", "department": "Marketing", "location": "Hybrid", "type": "Full-time" },
+      { "title": "Logistics Coordinator", "department": "Operations", "location": "Baku", "type": "Full-time" }
+    ],
+    "applyNow": "Apply now",
+    "processTitle": "Hiring process",
+    "step": "Step",
+    "process": ["Apply", "Interview", "Meet the Team", "Join GreenMind"],
+    "faqTitle": "Career FAQ",
+    "faq": [
+      { "q": "Do you offer remote roles?", "a": "Some roles are hybrid, while others require on-site collaboration depending on the team." },
+      { "q": "How long does the hiring process take?", "a": "Most candidates receive an update within one to two weeks after applying." },
+      { "q": "Can I apply for multiple roles?", "a": "Yes, if your profile fits multiple positions, you are welcome to apply to more than one opening." }
+    ],
+    "cta": { "title": "Ready to grow with us?", "viewOpenRoles": "View open roles" }
+  },
+  "ourStoryPage": {
+    "hero": { "badge": "Hikayemiz", "title": "How GreenMind began", "subtitle": "From a small balcony concept to a trusted lifestyle brand for modern plant lovers.", "imageAlt": "GreenMind origin story with plants" },
+    "timelineTitle": "Our journey",
+    "timeline": [
+      { "year": "2019", "title": "The idea started", "text": "A small dream to bring nature into modern apartments." },
+      { "year": "2020", "title": "First curated collection", "text": "Launched our first hand-picked collection of lifestyle plants." },
+      { "year": "2021", "title": "First happy customers", "text": "Built trust through quality products and personal support." },
+      { "year": "2023", "title": "Expanding the brand", "text": "Scaled products, care guides, and premium customer experience." }
+    ],
+    "mission": { "title": "Our mission", "text": "Make beautiful plant living simple, accessible, and inspiring for every home." },
+    "vision": { "title": "Our vision", "text": "Become the most trusted plant lifestyle brand in the region through quality and care." },
+    "valuesTitle": "Our values",
+    "values": ["Quality", "Sustainability", "Care", "Simplicity"],
+    "galleryAlt": ["Indoor plant styling", "Bright home with plants", "Healthy plant collection"],
+    "stats": [
+      { "label": "Plant varieties", "value": "100+" },
+      { "label": "Happy customers", "value": "10k+" },
+      { "label": "Fast delivery", "value": "24-48h" },
+      { "label": "Trusted support", "value": "7 days" }
+    ],
+    "cta": { "title": "Continue the GreenMind story with us", "shopNow": "Shop now", "contactUs": "Contact us" }
+  },
+  "gettingStartedPage": {
+    "hero": { "badge": "Baslangic", "title": "Start your GreenMind journey", "subtitle": "A simple guide to choosing your first plants, placing orders, and caring with confidence." },
+    "stepsTitle": "How it works",
+    "step": "Step",
+    "steps": ["Browse Plants", "Choose Your Favorites", "Place Your Order", "Enjoy Your Green Space"],
+    "howItWorks": { "title": "Simple from start to finish", "text": "Explore categories, compare options, and order in minutes with clear guidance at each step." },
+    "beginnerFriendly": { "title": "Beginner friendly", "text": "New to plants? We include practical tips and care instructions so your first experience is smooth." },
+    "tipsTitle": "Helpful tips",
+    "tips": [
+      { "title": "Choose the right plant", "text": "Start with resilient plants that match your space and routine." },
+      { "title": "Understand lighting needs", "text": "Check natural light before selecting a plant variety." },
+      { "title": "Water correctly", "text": "Follow a simple schedule and avoid overwatering." },
+      { "title": "Start simple", "text": "Begin with easy-care plants and build confidence over time." }
+    ],
+    "supportTitle": "Support when you need it",
+    "support": [
+      { "title": "Delivery help", "text": "Get fast answers about shipping and timelines." },
+      { "title": "Order tracking", "text": "Track your package with clear status updates." },
+      { "title": "Contact support", "text": "Talk with our team for product and order guidance." },
+      { "title": "FAQs", "text": "Find quick answers to common questions." }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      { "q": "How do I place my first order?", "a": "Create an account, add products to cart, and complete checkout with your address and payment details." },
+      { "q": "How can I track my order?", "a": "Use your order page or tracking number to follow shipment updates in real time." },
+      { "q": "Are these plants suitable for beginners?", "a": "Yes, many products are beginner-friendly and include easy care recommendations." }
+    ],
+    "cta": { "title": "Ready to begin?", "exploreProducts": "Explore products", "contactSupport": "Contact support" }
+  },
+  "resourcesPage": {
+    "hero": { "badge": "Kaynaklar", "title": "Learn with GreenMind resources", "subtitle": "Browse practical guides, beginner lessons, and support articles for better plant living." },
+    "categoriesTitle": "Resource categories",
+    "categories": ["Plant Care Guides", "Beginner Tips", "Indoor Styling Ideas", "Shipping & Orders", "FAQs", "Product Help"],
+    "featuredTitle": "Featured reads",
+    "featured": [
+      { "title": "How to choose your first indoor plant", "description": "A simple guide for beginners to start confidently.", "category": "Beginner Tips" },
+      { "title": "Watering schedules that actually work", "description": "Learn practical watering routines by plant type.", "category": "Plant Care Guides" },
+      { "title": "Styling plants in small apartments", "description": "Modern placement ideas for compact spaces.", "category": "Indoor Styling Ideas" }
+    ],
+    "readMore": "Read more",
+    "linksTitle": "Quick links",
+    "links": ["Order Tracking", "Contact Support", "Care Instructions", "Plant Selection Help"],
+    "faqTitle": "Resources FAQ",
+    "faq": [
+      { "q": "Where can I find care instructions?", "a": "Visit our product pages and blog resources for step-by-step care guides." },
+      { "q": "How do I check shipment status?", "a": "Use the tracking page with your order tracking number." },
+      { "q": "Can I ask for personalized advice?", "a": "Yes, contact support and our team will help with plant and order questions." }
+    ],
+    "cta": { "title": "Need direct help?", "contactUs": "Contact us", "exploreProducts": "Explore products" }
+  },
+  "statuses": {
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "pending": "Beklemede",
+    "delivered": "Teslim edildi",
+    "processing": "Isleniyor",
+    "cancelled": "Iptal edildi",
+    "paid": "Odendi",
+    "unpaid": "Odenmedi",
+    "draft": "Taslak",
+    "published": "Yayinda",
+    "inStock": "Stokta",
+    "lowStock": "Dusuk stok",
+    "outOfStock": "Stokta yok",
+    "new": "Yeni",
+    "read": "Okundu",
+    "replied": "Yanitlandi",
+    "archived": "Arsivlendi",
+    "default": "Varsayilan",
+    "featured": "One Cikan",
+    "bestSeller": "Cok Satan"
+  }
+}

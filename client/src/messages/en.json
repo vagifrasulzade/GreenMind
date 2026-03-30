@@ -1,0 +1,2144 @@
+{
+  "common": {
+    "appName": "GREENMIND",
+    "home": "Home",
+    "products": "Products",
+    "contact": "Contact",
+    "blog": "Blog",
+    "language": "Language",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "create": "Create",
+    "edit": "Edit",
+    "search": "Search",
+    "clearFilters": "Clear filters"
+  },
+  "navbar": {
+    "home": "Home",
+    "products": "Products",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "cartAria": "Open cart",
+    "currency": "Currency",
+    "currencySelector": "Currency selector",
+    "signedOut": "Signed out successfully",
+    "currencyChanged": "Currency changed to {currency}"
+  },
+  "footer": {
+    "tagline": "We help you find your dream plant.",
+    "rights": "All rights reserved GREENMIND.",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "information": "Information",
+    "company": "Company",
+    "support": "Support",
+    "about": "About",
+    "product": "Product",
+    "community": "Community",
+    "careers": "Careers",
+    "ourStory": "Our Story",
+    "gettingStarted": "Getting Started",
+    "resources": "Resources"
+  },
+  "home": {
+    "heroTitle": "Buy your dream plants",
+    "plantSpecies": "Plant Species",
+    "customers": "Customers",
+    "searchPlaceholder": "What are you looking for?",
+    "searchAria": "Search"
+    ,
+    "bestSelling": {
+      "title": "Best Selling Plants",
+      "subtitle": "Easiest way to healthy life by buying your favorite plants.",
+      "seeMore": "See more",
+      "emptyTitle": "No best sellers yet",
+      "emptyDescription": "Mark products as Best Seller from admin panel to feature them here."
+    },
+    "categories": {
+      "title": "Categories",
+      "subtitle": "Find what you are looking for",
+      "explore": "Explore",
+      "items": ["Natural Plants", "Plant Accessories", "Artificial Plants"]
+    },
+    "testimonials": {
+      "title": "What customers say about GREENMIND?",
+      "goToSlide": "Go to testimonial slide {slide}"
+    },
+    "blog": {
+      "title": "Our Blog Posts",
+      "subtitle": "Plant tips, styling ideas, and care guides for every home.",
+      "empty": "No published blog posts yet.",
+      "fallbackExcerpt": "Read this article for full plant care guidance.",
+      "readMore": "Read More",
+      "browseAll": "Browse all posts"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About GreenMind",
+      "title": "We make your home feel alive with nature",
+      "subtitle": "GreenMind curates premium plants and lifestyle pieces that bring calm, color, and character to modern spaces.",
+      "imageAlt": "Green garden filled with tropical leaves",
+      "thumbAlt": "Fresh green leaves close-up"
+    },
+    "story": {
+      "eyebrow": "Our Story",
+      "title": "From a tiny balcony project to a beloved plant lifestyle brand",
+      "subtitle": "GreenMind started as a small studio helping friends style compact homes with plants. Today, our mission is to make beautiful plant living simple, joyful, and accessible for everyone.",
+      "body": "We blend horticulture, interior styling, and thoughtful guidance so every order feels intentional. Our team is passionate about healthy plants, elegant decoration, and long-term customer care.",
+      "imageAlt": "Green garden pathway with abundant plants",
+      "highlights": {
+        "quality": "Premium quality sourcing",
+        "design": "Design-first plant curation",
+        "lifestyle": "Lifestyle and wellness focus"
+      }
+    },
+    "stats": {
+      "varieties": "Plant Varieties",
+      "customers": "Happy Customers",
+      "delivery": "Delivery",
+      "support": "Support"
+    },
+    "whyChoose": {
+      "eyebrow": "Why Choose Us",
+      "title": "Designed for modern homes, rooted in plant expertise",
+      "subtitle": "From plant health to unboxing experience, every step is crafted for confidence and delight.",
+      "items": {
+        "healthy": {
+          "title": "Healthy Plants",
+          "text": "Every plant is hand-checked for vitality before shipment."
+        },
+        "packaging": {
+          "title": "Secure Packaging",
+          "text": "Protective premium packaging keeps plants safe in transit."
+        },
+        "guidance": {
+          "title": "Expert Guidance",
+          "text": "Care tips and styling support from plant specialists."
+        },
+        "eco": {
+          "title": "Eco-Friendly Values",
+          "text": "Sustainable sourcing and conscious material choices."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "Our Team",
+      "title": "People behind the plants",
+      "subtitle": "A small multidisciplinary team combining botany, styling, and customer care.",
+      "members": {
+        "maya": {
+          "role": "Founder & Creative Director",
+          "bio": "Shapes GreenMind's aesthetic and plant-first brand vision."
+        },
+        "noah": {
+          "role": "Head of Plant Care",
+          "bio": "Leads quality checks and care education for customers."
+        },
+        "lena": {
+          "role": "Customer Experience Lead",
+          "bio": "Ensures every order journey feels premium and personal."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "Brand Values",
+      "title": "What we stand for",
+      "subtitle": "Our values shape every product, package, and customer interaction.",
+      "items": {
+        "quality": {
+          "title": "Quality First",
+          "text": "We source resilient plants and maintain strict quality standards before dispatch."
+        },
+        "sustainability": {
+          "title": "Sustainability",
+          "text": "Responsible sourcing, lower-waste packaging, and long-lasting design choices."
+        },
+        "care": {
+          "title": "Customer Care",
+          "text": "Personal support and proactive follow-up from purchase to plant growth."
+        },
+        "education": {
+          "title": "Plant Education",
+          "text": "Simple practical guidance to help customers build confidence with every plant."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Let your space bloom",
+      "title": "Ready to create your own GreenMind corner?",
+      "subtitle": "Explore curated collections, get expert advice, and style your home with premium greenery.",
+      "shopNow": "Shop Now",
+      "contactUs": "Contact Us"
+    }
+  },
+  "auth": {
+    "loginQuote": "Green spaces make better homes. We make green living effortless.",
+    "loginTagline": "Curated plants for calm, beautiful living.",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to continue your green journey with personalized recommendations.",
+    "registerQuote": "A little greenery every day makes your home feel alive.",
+    "registerTagline": "Bring nature closer to your everyday space.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Join GREENMIND and bring more nature into your space.",
+    "forgotQuote": "A secure account keeps your garden plans, orders and favorites safe.",
+    "forgotTagline": "Peace of mind for every order and delivery.",
+    "forgotTitle": "Forgot password",
+    "forgotSubtitle": "We will email you a secure reset link.",
+    "resetQuote": "Healthy habits begin with secure access.",
+    "resetTagline": "Your space, your plants, protected.",
+    "resetTitle": "Reset password",
+    "resetSubtitle": "Set a new secure password for your account.",
+    "invalidReset": "Your reset link is invalid or expired. Request a new link."
+  },
+  "forms": {
+    "email": "Email",
+    "emailAddress": "Email Address",
+    "password": "Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "fullName": "Full name",
+    "phoneNumber": "Phone number",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign In",
+    "signingIn": "Signing in...",
+    "createAccount": "Create Account",
+    "creatingAccount": "Creating account...",
+    "sendResetLink": "Send reset link",
+    "sending": "Sending...",
+    "updatePassword": "Update password",
+    "updating": "Updating...",
+    "backToLogin": "Back to login",
+    "returnToLogin": "Return to",
+    "termsAgreePrefix": "I agree to the",
+    "terms": "Terms",
+    "privacyPolicy": "Privacy Policy",
+    "alreadyHave": "Already have an account?",
+    "newTo": "New to GREENMIND?",
+    "createAnAccount": "Create an account",
+    "signInLink": "Sign in",
+    "rememberedPassword": "Remembered your password?",
+    "passwordHint": "Use at least 8 characters with uppercase, lowercase and a number.",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "Enter your password",
+    "placeholderFullName": "Your full name",
+    "placeholderPhone": "50 123 45 67",
+    "placeholderStrongPassword": "Create a strong password",
+    "placeholderRepeatPassword": "Repeat your password",
+    "placeholderAccountEmail": "Enter your account email",
+    "placeholderNewPassword": "Enter your new password",
+    "placeholderConfirmNewPassword": "Re-enter your new password"
+  },
+  "validation": {
+    "forgotUnable": "Unable to send reset instructions. Please try again.",
+    "forgotSuccess": "If your email exists, reset instructions were sent.",
+    "resetUnable": "Unable to reset password. Please try again.",
+    "resetSuccess": "Password reset successful. You can now login."
+  },
+  "products": {
+    "breadcrumbShop": "Shop",
+    "title": "Shop",
+    "subtitle": "Discover healthy, hand-picked plants for every room. Curated varieties with premium care and fast delivery.",
+    "plantsFound": "{count} plants found",
+    "loadError": "Could not load products.",
+    "filtersApplied": "Filters applied",
+    "applyFilters": "Apply filters",
+    "filtersTitle": "Product filters",
+    "searchPlaceholder": "Search plants by name",
+    "filters": "Filters",
+    "sort": "Sort",
+    "emptyTitle": "No plants match these filters",
+    "emptyDescription": "Try widening your price range, changing size, or clearing filters to see more plants.",
+    "backToHome": "Back to home"
+  },
+  "productDetails": {
+    "size": "Size",
+    "stock": "Stock",
+    "sku": "SKU",
+    "reviews": "Reviews",
+    "shippingCare": "Shipping & care",
+    "relatedProducts": "Related products",
+    "buyNow": "Buy now",
+    "addToCart": "Add to cart"
+  },
+  "cart": {
+    "title": "Cart",
+    "subtitle": "Review your items, adjust quantity, and continue to secure checkout.",
+    "empty": "Your cart is empty",
+    "emptyDescription": "Looks like you have not added any plants yet. Discover our curated collection and bring fresh green energy into your space.",
+    "continueShopping": "Continue shopping",
+    "itemsInCart": "{count} item(s) in your cart",
+    "orderSummary": "Order summary",
+    "couponCode": "Coupon code",
+    "apply": "Apply",
+    "applying": "Applying...",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "discount": "Discount",
+    "total": "Total",
+    "proceedToCheckout": "Proceed to checkout",
+    "secureCheckoutNote": "Secure checkout protected with encrypted payment processing.",
+    "serverCartLoadError": "Could not load your server cart right now. You can still use guest cart.",
+    "syncGuestCartFailed": "Could not sync guest cart with your account",
+    "updateQuantityFailed": "Could not update quantity",
+    "itemRemoved": "Item removed from cart",
+    "removeItemFailed": "Could not remove item",
+    "invalidCoupon": "Invalid coupon code",
+    "couponApplied": "Coupon applied",
+    "couponRemoved": "Coupon removed",
+    "applyCouponFailed": "Could not apply coupon",
+    "wishlistSoon": "Wishlist move will be available soon",
+    "moveToWishlist": "Move to wishlist",
+    "remove": "Remove",
+    "size": "Size",
+    "unit": "Unit",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Secure, structured, and fast checkout for premium plant orders.",
+    "back": "Back",
+    "orderSummary": "Order summary",
+    "payment": "Payment",
+    "address": "Address",
+    "shipping": "Shipping",
+    "billing": "Billing",
+    "review": "Review",
+    "dash": "-",
+    "default": "Default",
+    "shippingAddress": "Shipping address",
+    "shippingAddressDescription": "Choose where we should deliver your plants.",
+    "continueToBilling": "Continue to billing",
+    "billingAddress": "Billing address",
+    "billingAddressDescription": "Use the same address for delivery and billing.",
+    "sameAsShipping": "Same as shipping",
+    "differentBilling": "Different billing",
+    "billingAddressSelectDescription": "Select a billing destination for your receipt.",
+    "billingMatchesShipping": "Billing matches shipping",
+    "usingAddress": "Using: {label}",
+    "selectShippingFirst": "Select a shipping address first.",
+    "backToShipping": "Back to shipping",
+    "continueToPayment": "Continue to payment",
+    "backToBilling": "Back to billing",
+    "continueToReview": "Continue to review",
+    "confirmDetails": "Confirm your details",
+    "confirmDetailsDescription": "Check shipping address and payment method before placing your order.",
+    "selectAddress": "Select an address",
+    "sameAsShippingWithLabel": "Same as shipping ({label})",
+    "selectBillingAddress": "Select a billing address",
+    "selectPaymentMethod": "Select a payment method.",
+    "encryptedPayments": "Encrypted payments",
+    "orderPlaced": "Order placed successfully",
+    "couponApplied": "Coupon applied",
+    "couponRemoved": "Coupon removed",
+    "stepsAriaLabel": "Checkout steps",
+    "steps": {
+      "contact": { "title": "Contact", "subtitle": "Account & email" },
+      "shipping": { "title": "Shipping", "subtitle": "Choose destination" },
+      "billing": { "title": "Billing", "subtitle": "Card & address" },
+      "payment": { "title": "Payment", "subtitle": "Method selection" },
+      "review": { "title": "Review", "subtitle": "Confirm & place order" }
+    },
+    "contact": {
+      "title": "Contact & account",
+      "description": "Enter your details so we can confirm your order.",
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "placeholderFullName": "John Smith",
+      "placeholderEmail": "john@email.com",
+      "placeholderPhone": "50 123 45 67",
+      "continueToShipping": "Continue to shipping",
+      "validation": {
+        "fullNameRequired": "Full name is required",
+        "validEmail": "Enter a valid email",
+        "countryRequired": "Country is required",
+        "phoneRequired": "Phone is required",
+        "minPhoneDigits": "Enter at least 6 digits"
+      }
+    },
+    "addressStep": {
+      "removed": "Address removed",
+      "deleteFailed": "Could not delete address",
+      "addNew": "Add new address",
+      "noSavedShipping": "No saved shipping addresses",
+      "noSavedBilling": "No saved billing addresses",
+      "addToContinue": "Add an address to continue checkout.",
+      "default": "Default",
+      "useThis": "Use this address",
+      "edit": "Edit address",
+      "delete": "Delete address",
+      "new": "New address",
+      "editAddress": "Edit address"
+    },
+    "paymentStep": {
+      "title": "Payment method",
+      "description": "Choose how you want to pay. You can save card details for next time.",
+      "methodReady": "Payment method ready",
+      "couldNotSaveCard": "Could not save card",
+      "cashOnDelivery": "Cash on delivery",
+      "payOnDelivery": "Pay when you receive the order",
+      "cardPayment": "Card payment",
+      "cardPaymentHint": "Secure checkout with saved or new card",
+      "savedCards": "Saved cards",
+      "savedCardsHint": "Select a saved card or add a new one.",
+      "addNewCard": "Add new card",
+      "noSavedCardsHint": "Add a card to make checkout faster next time.",
+      "addCard": "Add card",
+      "default": "Default",
+      "exp": "Exp {value}",
+      "useAddNewCard": "Use Add new card to enter your card details.",
+      "cardholderName": "Cardholder name",
+      "placeholderCardholder": "Jane Doe",
+      "cardNumber16": "Card number (16 digits)",
+      "placeholderCardNumber": "1234 5678 9012 3456",
+      "expiryMonth": "Expiry month",
+      "month": "Month",
+      "expiryYear": "Expiry year",
+      "year": "Year",
+      "cvv": "CVV",
+      "placeholderCvv": "123",
+      "saveThisCard": "Save this card",
+      "saveThisCardHint": "Stored as masked details (last 4 + expiry).",
+      "setAsDefault": "Set as default",
+      "setAsDefaultHint": "Used automatically for future checkouts.",
+      "saving": "Saving...",
+      "useThisCard": "Use this card",
+      "note": "Note: This demo stores masked card details for faster checkout. Payment processing is provider-ready."
+    },
+    "summary": {
+      "orderSummary": "Order summary",
+      "itemsInCart": "{count} item(s) in your cart",
+      "shipping": "Shipping",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "total": "Total",
+      "continueInCheckout": "Continue in checkout",
+      "placeOrder": "Place order",
+      "free": "Free",
+      "secureCheckoutNote": "Secure checkout protected with encrypted payment processing.",
+      "completeStepsHint": "Complete the steps above to enable Place order.",
+      "size": "Size",
+      "standard": "Standard",
+      "qty": "Qty",
+      "moreItems": "+ {count} more item(s)"
+    },
+    "paymentLabel": {
+      "cod": "Cash on delivery",
+      "codSubtitle": "Pay when you receive your order.",
+      "cardPayment": "Card payment",
+      "selectedCardNotFound": "Selected card not found.",
+      "expDateMissing": "Exp date not provided yet"
+    },
+    "errors": {
+      "couldNotContinue": "Could not continue",
+      "couldNotLoadAddresses": "Could not load addresses",
+      "couldNotLoadSavedCards": "Could not load saved cards",
+      "couldNotLoadCart": "Could not load cart",
+      "couldNotLoadCartRetry": "Could not load cart. Please try again.",
+      "couldNotApplyCoupon": "Could not apply coupon",
+      "selectShippingAddress": "Select a shipping address.",
+      "selectPaymentMethod": "Select a payment method.",
+      "enterCompleteCardDetails": "Enter complete card details to place order.",
+      "completeContactDetails": "Complete your contact details.",
+      "orderFailed": "Order failed"
+    }
+  },
+  "orderSuccess": {
+    "paymentConfirmed": "Payment Confirmed",
+    "title": "Order placed successfully",
+    "subtitle": "Thank you for shopping with GreenMind. Your order has been received and we are preparing your plants for shipment.",
+    "orderNumber": "Order Number",
+    "orderDate": "Order Date",
+    "totalAmount": "Total Amount",
+    "paymentStatus": "Payment Status",
+    "compactSummary": "Compact Order Summary",
+    "shippingDestination": "Shipping destination",
+    "trackingNumber": "Tracking number",
+    "trackOrder": "Track order",
+    "viewOrder": "View order",
+    "continueShopping": "Continue shopping",
+    "backHome": "Back to homepage",
+    "orderIdLabel": "Order ID",
+    "itemsLabel": "Items",
+    "estimatedDelivery": "Est. delivery",
+    "nextTitle": "What happens next",
+    "nextStep1": "We verify your order and prepare packaging.",
+    "nextStep2": "You receive shipment progress updates in your order detail.",
+    "nextStep3": "Delivery usually arrives within 3-6 business days.",
+    "orderReferenceMissing": "Order reference is missing.",
+    "orderDetailsUnavailable": "Order details are not available.",
+    "couldNotLoadOrderDetails": "Could not load order details",
+    "paid": "Paid",
+    "pending": "Pending",
+    "notAvailable": "Not available",
+    "paymentMethodCod": "Cash on delivery",
+    "paymentMethodCard": "Card payment"
+  },
+  "contact": {
+    "title": "Contact",
+    "send": "Send",
+    "success": "Your message was sent successfully",
+    "hero": {
+      "eyebrow": "Contact GreenMind",
+      "title": "Get in touch with us",
+      "subtitle": "We are here to help with orders, plant care advice, and product recommendations. Let us make your home greener and calmer.",
+      "imageAlt": "Beautiful green garden path",
+      "responseLabel": "Response Time",
+      "responseValue": "Within 24 hours"
+    },
+    "main": {
+      "details": {
+        "phoneLabel": "Phone Number",
+        "phoneValue": "+994 50 123 45 67",
+        "emailLabel": "Email Address",
+        "emailValue": "hello@greenmind.com",
+        "locationLabel": "Store Location",
+        "locationValue": "28 May Street, Baku, Azerbaijan",
+        "hoursLabel": "Working Hours",
+        "hoursValue": "Mon - Sat, 09:00 - 19:00",
+        "followUs": "Follow us"
+      },
+      "form": {
+        "title": "Send us a message",
+        "subtitle": "We would love to hear from you. Fill out the form and our team will reply shortly.",
+        "fullNameLabel": "Full Name",
+        "fullNamePlaceholder": "Aylin Mammadova",
+        "emailLabel": "Email Address",
+        "emailPlaceholder": "you@example.com",
+        "companyLabel": "Company (optional)",
+        "companyPlaceholder": "GreenMind Studio",
+        "phoneLabel": "Phone Number (optional)",
+        "phonePlaceholder": "50 123 45 67",
+        "phoneCountryAria": "Select country",
+        "phoneSearchPlaceholder": "Search country or code",
+        "phoneCountryListAria": "Country list",
+        "phoneNoCountries": "No countries found.",
+        "subjectLabel": "Subject",
+        "subjectPlaceholder": "Order inquiry",
+        "messageLabel": "Message",
+        "messagePlaceholder": "Tell us how we can help you...",
+        "send": "Send Message",
+        "sending": "Sending..."
+      },
+      "feedback": {
+        "failed": "Failed to send your message",
+        "success": "Your message has been sent successfully."
+      },
+      "validation": {
+        "fullNameRequired": "Full name is required",
+        "fullNameTooLong": "Full name is too long",
+        "emailRequired": "Valid email is required",
+        "emailTooLong": "Email is too long",
+        "subjectRequired": "Subject is required",
+        "subjectTooLong": "Subject is too long",
+        "messageMin": "Message must be at least 8 characters",
+        "messageTooLong": "Message is too long",
+        "phoneTooLong": "Phone number is too long",
+        "companyTooLong": "Company name is too long"
+      }
+    },
+    "faq": {
+      "badge": "FAQ",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "How long does delivery take?",
+          "a": "Most orders are delivered within 2-4 business days depending on location and product type."
+        },
+        {
+          "q": "Do you offer customer support every day?",
+          "a": "Our team is available Monday to Saturday, and we respond to urgent support requests daily."
+        },
+        {
+          "q": "Can I return a damaged plant?",
+          "a": "Yes. If your plant arrives damaged, contact us within 24 hours with photos for fast replacement support."
+        },
+        {
+          "q": "How can I track my order?",
+          "a": "You can track your order from your account or with your tracking number on our tracking page."
+        }
+      ]
+    },
+    "map": {
+      "iframeTitle": "GreenMind location map",
+      "addressLabel": "Store Address",
+      "addressValue": "GreenMind Studio, 28 May Street, Baku, Azerbaijan",
+      "visitNote": "Visit us for in-person consultations and plant styling support."
+    },
+    "cta": {
+      "eyebrow": "Need inspiration?",
+      "title": "Explore our premium plant collections",
+      "subtitle": "Find greenery that matches your lifestyle and transform your space effortlessly.",
+      "shopNow": "Shop Now",
+      "contactSupport": "Contact Support"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Read more",
+    "journal": "GreenMind Journal",
+    "heading": "Our Blog Posts",
+    "subtitle": "Fresh plant care guidance, design ideas, and seasonal inspiration from the GreenMind team.",
+    "noPosts": "No published blog posts yet. Please check back soon.",
+    "fallbackCategory": "General",
+    "fallbackExcerpt": "Read this article for complete guidance and practical tips.",
+    "backToBlog": "Back to blog",
+    "postNotFound": "Blog post not found",
+    "fallbackAuthor": "GreenMind Team",
+    "byAuthor": "By {author}"
+  },
+  "ordersPage": {
+    "title": "My orders",
+    "orderPrefix": "Order #{id}",
+    "status": "Status: {status}",
+    "empty": "You do not have any orders yet."
+  },
+  "trackingPage": {
+    "loading": "Loading tracking...",
+    "title": "Tracking {trackingNumber}",
+    "empty": "No tracking updates yet."
+  },
+  "notificationsPage": {
+    "markAsRead": "Mark as read",
+    "empty": "No notifications yet."
+  },
+  "dashboard": {
+    "account": "Account",
+    "editProfile": "Edit profile",
+    "editProfileDescription": "Update your photo, contact details, and a short bio kept in sync across devices.",
+    "orders": "Orders",
+    "wishlist": "Wishlist",
+    "notifications": "Notifications",
+    "addresses": "Addresses",
+    "settings": "Settings",
+    "payment": "Payment",
+    "security": "Security",
+    "addAddress": "Add address",
+    "newAddress": "New address",
+    "editAddress": "Edit address",
+    "addCard": "Add card",
+    "addPaymentCard": "Add payment card",
+    "changePassword": "Change password",
+    "twoFactorAuth": "Two-factor authentication",
+    "recentActivity": "Recent activity",
+    "logout": "Logout",
+    "backHome": "Back to home",
+    "openMenu": "Open account menu",
+    "settingsPageDescription": "Manage your account preferences, sign-out options, and security-sensitive actions.",
+    "preferencesTitle": "Preferences",
+    "accountActionsTitle": "Account actions",
+    "accountActionsDescription": "Sign out from this device and refresh your account session if needed.",
+    "dangerZoneTitle": "Danger zone",
+    "dangerZoneDescription": "Sensitive actions are protected. Contact support if you need account-level changes.",
+    "ordersPageDescription": "Track your purchases, monitor statuses, and review order details anytime.",
+    "wishlistPageDescription": "Keep your favorite products in one place and move them to cart in seconds.",
+    "notificationsPageDescription": "Review important updates and quickly manage read states.",
+    "addressesPage": {
+      "description": "Save and manage shipping addresses for faster checkout.",
+      "loading": "Loading addresses...",
+      "addressRemoved": "Address removed",
+      "deleteFailed": "Failed to delete address",
+      "tipsTitle": "Address tips",
+      "tipsDescription": "Set a default shipping address to make checkout faster and avoid mistakes."
+    },
+    "paymentPage": {
+      "description": "Securely store your cards and set a preferred payment method.",
+      "addCardHint": "Your card data is handled securely and only masked details are shown.",
+      "cardholderName": "Cardholder name",
+      "cardNumber16": "Card number (16 digits)",
+      "expiryMonth": "Expiry month",
+      "expiryYear": "Expiry year",
+      "month": "Month",
+      "year": "Year",
+      "cvv": "CVV",
+      "setAsDefault": "Set as default",
+      "useFirstAtCheckout": "This card will be selected first during checkout.",
+      "saving": "Saving...",
+      "saveCard": "Save card",
+      "loading": "Loading payment methods...",
+      "oauthOnlyNotice": "Signed in with social login? You can still add cards for faster checkout.",
+      "noSavedCards": "No saved cards yet",
+      "addCardToSpeed": "Add a card now to speed up future payments.",
+      "defaultLabel": "Default",
+      "setDefault": "Set default",
+      "remove": "Remove",
+      "securityTitle": "Payment security",
+      "securityDescription": "Card details are tokenized and protected. You can remove saved methods at any time.",
+      "cardSaved": "Card saved",
+      "cardSaveFailed": "Failed to save card",
+      "defaultUpdated": "Default payment method updated",
+      "updateFailed": "Failed to update payment method",
+      "cardRemoved": "Card removed",
+      "removeFailed": "Failed to remove card",
+      "loadFailed": "Failed to load payment methods"
+    },
+    "addressForm": {
+      "label": "Label",
+      "placeholderLabel": "Home, Work, etc.",
+      "defaultLabelHome": "Home",
+      "fullName": "Full name",
+      "phone": "Phone",
+      "phonePlaceholder": "50 123 45 67",
+      "country": "Country",
+      "stateRegion": "State/Region",
+      "city": "City",
+      "addressLine1": "Address line 1",
+      "addressLine2Optional": "Address line 2 (optional)",
+      "zipPostalCode": "ZIP / Postal code",
+      "setDefaultShipping": "Set as default shipping address",
+      "saving": "Saving...",
+      "saveAddress": "Save address",
+      "addAddress": "Add address",
+      "addressUpdated": "Address updated",
+      "addressAdded": "Address added",
+      "saveFailed": "Failed to save address"
+    },
+    "preferences": {
+      "appearance": "Appearance",
+      "theme": "Theme",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "System",
+      "currency": "Currency",
+      "currencyUSD": "US Dollar",
+      "currencyTRY": "Turkish Lira",
+      "currencyAZN": "Azerbaijani Manat",
+      "currencyRUB": "Russian Ruble",
+      "notifications": "Notifications",
+      "emailNotifications": "Email notifications",
+      "emailNotificationsHint": "Receive account and activity updates by email.",
+      "marketingEmails": "Marketing emails",
+      "marketingEmailsHint": "Receive offers, campaigns, and product announcements.",
+      "orderUpdates": "Order updates",
+      "orderUpdatesHint": "Get notified when order status changes.",
+      "saving": "Saving...",
+      "savePreferences": "Save preferences",
+      "saved": "Preferences saved",
+      "saveFailed": "Failed to save preferences"
+    },
+    "addressList": {
+      "emptyTitle": "No addresses yet",
+      "emptySubtitle": "Add your first shipping address to speed up checkout.",
+      "defaultBadge": "Default",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "ordersList": {
+      "loading": "Loading orders...",
+      "emptyTitle": "No orders yet",
+      "emptySubtitle": "You have not placed any orders yet. Explore the catalog to get started.",
+      "browsePlants": "Browse plants",
+      "orderPrefix": "Order #{id}",
+      "unknown": "Unknown",
+      "shipped": "Shipped",
+      "itemsSingle": "{count} item",
+      "itemsPlural": "{count} items",
+      "viewDetails": "View details"
+    },
+    "wishlistSection": {
+      "removedSuccess": "Removed from wishlist",
+      "updateFailed": "Failed to update wishlist",
+      "addedToCart": "Moved to cart",
+      "addToCartFailed": "Failed to add item to cart",
+      "emptyTitle": "Your wishlist is empty",
+      "emptySubtitle": "Save products you love and come back to them anytime.",
+      "exploreProducts": "Explore products",
+      "noImage": "No image",
+      "inStock": "In stock ({count})",
+      "outOfStock": "Out of stock",
+      "moveToCart": "Move to cart",
+      "remove": "Remove"
+    },
+    "notificationList": {
+      "emptyTitle": "No notifications",
+      "emptySubtitle": "You are all caught up.",
+      "markAllRead": "Mark all as read",
+      "delete": "Delete notification"
+    },
+    "signedOut": "Signed out successfully"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "unread": "{count} unread",
+    "refresh": "Refresh",
+    "readAll": "Read all",
+    "loading": "Loading notifications...",
+    "empty": "No notifications yet.",
+    "unreadLabel": "Unread",
+    "readLabel": "Read",
+    "markRead": "Mark read",
+    "delete": "Delete notification",
+    "viewAll": "View all notifications",
+    "failedLoad": "Failed to load notifications",
+    "now": "now"
+  },
+  "admin": {
+    "brand": "GreenMind",
+    "system": "Commerce OS",
+    "panel": "GreenMind Admin",
+    "controlBadge": "GreenMind Control",
+    "signInTitle": "Admin Sign In",
+    "secureAuthenticate": "Securely authenticate to access operations, inventory control, and performance analytics.",
+    "email": "Email",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "incorrectCredentials": "Incorrect credentials. Please try again.",
+    "signIn": "Sign In",
+    "signingIn": "Signing in...",
+    "searchPlaceholder": "Search products, orders, customers...",
+    "manageProducts": "Manage Products",
+    "dashboard": "Dashboard",
+    "overview": "Overview",
+    "products": "Products",
+    "orders": "Orders",
+    "customers": "Customers",
+    "inventory": "Inventory",
+    "contact": "Contact Messages",
+    "blog": "Blog",
+    "categories": "Categories",
+    "reviews": "Reviews",
+    "settings": "Settings",
+    "analytics": "Analytics",
+    "messages": "Messages",
+    "orderDetail": "Order Detail",
+    "createProduct": "Create Product",
+    "createBlogPost": "Create Blog Post",
+    "editBlogPost": "Edit Blog Post",
+    "logout": "Logout"
+    ,
+    "recentActivity": "Recent activity",
+    "liveUpdates": "Live updates",
+    "noRecentActivity": "No recent activity yet.",
+    "pendingActions": "Pending actions",
+    "pendingActionsDesc": "Pending actions for the coming days",
+    "noPendingActions": "No pending actions",
+    "viewAll": "View all",
+    "settingsPage": {
+      "title": "Settings",
+      "subtitle": "Manage profile, notifications, security and dashboard preferences.",
+      "profileTitle": "Profile Settings",
+      "fullName": "Full Name",
+      "email": "Email",
+      "notificationsTitle": "Notification Settings",
+      "orderUpdates": "Order updates",
+      "orderUpdatesHint": "Receive updates for new and changed orders.",
+      "stockAlerts": "Stock alerts",
+      "stockAlertsHint": "Get notified for low inventory.",
+      "themeTitle": "Theme Settings",
+      "themeHint": "Choose how GreenMind Admin appears across dashboard, analytics, and settings.",
+      "themeLight": "Light",
+      "themeSystem": "System",
+      "themeDark": "Dark",
+      "themeSystemHelp": "System mode follows your OS/browser preference and stays synced on reload.",
+      "displayCurrency": "Display Currency",
+      "securityTitle": "Security Settings",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "updatePassword": "Update Password",
+      "savePreferences": "Save Preferences",
+      "saving": "Saving...",
+      "errors": {
+        "saveFailed": "Failed to save settings",
+        "passwordFailed": "Failed to update password"
+      },
+      "passwordUpdated": "Password updated"
+    },
+    "blogPage": {
+      "badge": "Content Manager",
+      "title": "Blog Posts",
+      "subtitle": "Create, edit, publish, and archive storefront blog content from one table.",
+      "newPost": "New Post",
+      "searchPlaceholder": "Search title, excerpt, tags",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "published": "Published",
+      "draft": "Draft",
+      "total": "Total",
+      "summaryPublished": "Published",
+      "summaryDraft": "Draft",
+      "cover": "Cover",
+      "tableTitle": "Title",
+      "category": "Category",
+      "author": "Author",
+      "publishedAt": "Published",
+      "actions": "Actions",
+      "loading": "Loading blog posts...",
+      "empty": "No blog posts found.",
+      "general": "General",
+      "defaultAuthor": "GreenMind Team",
+      "confirmDelete": "Delete this blog post?",
+      "deleted": "Blog post deleted",
+      "errors": {
+        "load": "Failed to load blog posts",
+        "delete": "Failed to delete post",
+        "status": "Failed to update status"
+      },
+      "postPublished": "Post published",
+      "postUnpublished": "Post moved to draft",
+      "publish": "Publish",
+      "unpublish": "Unpublish"
+    },
+    "blogForm": {
+      "badge": "Content Manager",
+      "previewPost": "Preview Post",
+      "title": "Title",
+      "titlePlaceholder": "How to care for indoor succulents",
+      "slug": "Slug",
+      "slugPlaceholder": "how-to-care-for-indoor-succulents",
+      "excerpt": "Excerpt",
+      "excerptPlaceholder": "Short description for cards and previews.",
+      "content": "Full Content",
+      "contentPlaceholder": "Write your full blog article content here.",
+      "coverImage": "Cover Image URL",
+      "coverImagePlaceholder": "https://images.example.com/blog-cover.jpg",
+      "uploading": "Uploading...",
+      "uploadCover": "Upload Cover",
+      "coverUploaded": "Cover image uploaded",
+      "coverPreviewAlt": "Blog cover preview",
+      "noCover": "No cover image selected",
+      "category": "Category",
+      "categoryPlaceholder": "Plant Care",
+      "author": "Author",
+      "authorPlaceholder": "GreenMind Team",
+      "tags": "Tags (comma separated)",
+      "tagsPlaceholder": "succulents, beginner, watering",
+      "status": "Status",
+      "selectStatus": "Select status",
+      "publishDate": "Publish Date",
+      "seoTitle": "SEO Title (optional)",
+      "seoTitlePlaceholder": "Optimized title for search engines",
+      "seoDescription": "SEO Description (optional)",
+      "seoDescriptionPlaceholder": "Optimized summary for search listings",
+      "saveDraft": "Save Draft",
+      "publishPost": "Publish Post",
+      "createTitle": "Create Blog Post",
+      "createDescription": "Craft a new article and decide whether to publish now or keep as draft.",
+      "editTitle": "Edit Blog Post",
+      "editDescription": "Update article content, metadata, and publish status.",
+      "updateAndPublish": "Update & Publish",
+      "errors": {
+        "titleRequired": "Title is required",
+        "contentRequired": "Content is required",
+        "save": "Failed to save blog post",
+        "upload": "Image upload failed",
+        "load": "Failed to load blog post data",
+        "invalidId": "Invalid blog post id"
+      },
+      "savedDraft": "Blog post saved as draft",
+      "savedPublished": "Blog post published"
+    },
+    "productsPage": {
+      "badge": "Catalog Manager",
+      "title": "Products",
+      "subtitle": "Table-first management for inventory, visibility, and product lifecycle actions.",
+      "newProduct": "New Product",
+      "searchPlaceholder": "Search products",
+      "category": "Category",
+      "allCategories": "All Categories",
+      "status": "Status",
+      "allStatuses": "All Statuses",
+      "active": "Active",
+      "draft": "Draft",
+      "lowStock": "Low Stock",
+      "image": "Image",
+      "name": "Name",
+      "price": "Price",
+      "stock": "Stock",
+      "actions": "Actions",
+      "loading": "Loading products...",
+      "empty": "No products found.",
+      "general": "General",
+      "confirmDelete": "Delete this product?",
+      "deleted": "Product deleted",
+      "errors": {
+        "load": "Failed to load products",
+        "delete": "Failed to delete product"
+      },
+      "createTitle": "Create Product",
+      "createDescription": "Editor-first workflow for crafting a new product record with media, pricing, and publish controls.",
+      "editTitle": "Edit Product",
+      "editDescription": "Editor-first workflow for updating product media, variants, pricing, and publish controls.",
+      "saveProduct": "Save Product",
+      "saveChanges": "Save Changes",
+      "errorsEdit": {
+        "load": "Failed to load product data",
+        "details": "Product details could not be loaded",
+        "invalidId": "Invalid product id"
+      }
+    },
+    "productForm": {
+      "badge": "Product Builder Studio",
+      "back": "Back",
+      "name": "Product Name",
+      "namePlaceholder": "Monstera Deliciosa",
+      "slug": "Slug",
+      "slugPlaceholder": "monstera-deliciosa",
+      "generate": "Generate",
+      "category": "Category",
+      "chooseCategory": "Choose category",
+      "noCategories": "No categories available",
+      "shortDescription": "Short Description",
+      "shortDescriptionPlaceholder": "Short intro",
+      "description": "Full Description",
+      "descriptionPlaceholder": "Write a product description...",
+      "tags": "Tags",
+      "tagsPlaceholder": "Indoor, Home, Plants",
+      "tagsHint": "Comma-separated tags for filtering and merchandising.",
+      "updated": "Product updated successfully",
+      "created": "Product created successfully",
+      "uploadedCount": "{count} image uploaded",
+      "uploadedCountPlural": "{count} images uploaded",
+      "errors": {
+        "update": "Failed to update product",
+        "create": "Failed to create product",
+        "upload": "Image upload failed"
+      },
+      "unsaved": "You have unsaved changes.",
+      "noUnsaved": "No unsaved changes.",
+      "variants": {
+        "title": "Sizes & Variants",
+        "subtitle": "Configure per-size pricing, stock, SKU, and availability.",
+        "add": "Add Variant",
+        "variant": "Variant {index}",
+        "size": "Size",
+        "sizeOptions": {
+          "s": "Small (S)",
+          "m": "Medium (M)",
+          "l": "Large (L)",
+          "xl": "Extra Large (XL)"
+        },
+        "selectSize": "Select size",
+        "price": "Price",
+        "discount": "Discount",
+        "stock": "Stock",
+        "sku": "SKU",
+        "auto": "Auto",
+        "state": "State",
+        "default": "Default",
+        "active": "Active"
+      },
+      "images": {
+        "title": "Product Images",
+        "subtitle": "Upload up to 4 images and choose a clean primary visual.",
+        "uploadTitle": "Upload Product Images",
+        "uploadHint": "PNG, JPG, WebP, GIF up to 10MB each (max 4 images)",
+        "upload": "Upload image",
+        "uploading": "Uploading...",
+        "primaryImage": "Primary Image URL",
+        "primary": "Primary: {url}",
+        "previewTitle": "Image Preview",
+        "previewAlt": "Preview",
+        "productImageAlt": "Product image {index}"
+      },
+      "sidebar": {
+        "status": "Status",
+        "selectStatus": "Select status",
+        "active": "Active",
+        "draft": "Draft",
+        "archived": "Archived",
+        "bestSeller": "Best Seller",
+        "bestSellerHint": "Show this product in homepage best seller section.",
+        "featured": "Featured Product",
+        "featuredHint": "Highlight in homepage sections.",
+        "saving": "Saving...",
+        "loading": "Loading..."
+      }
+    },
+    "productView": {
+      "back": "Back",
+      "editProduct": "Edit Product",
+      "badge": "Catalog Manager",
+      "title": "Product View",
+      "subtitle": "Read-only product details, media, variants, and publish metadata.",
+      "loading": "Loading product details...",
+      "errors": {
+        "notFound": "Product not found",
+        "load": "Failed to load product"
+      },
+      "slug": "Slug: {slug}",
+      "category": "Category",
+      "price": "Price",
+      "stock": "Stock",
+      "status": "Status",
+      "general": "General",
+      "shortDescription": "Short Description",
+      "description": "Description",
+      "variants": "Variants",
+      "size": "Size",
+      "discount": "Discount",
+      "flags": "Flags",
+      "default": "Default",
+      "regular": "Regular",
+      "inactive": "Inactive",
+      "images": "Product Images",
+      "noImages": "No images found.",
+      "merchandising": "Merchandising",
+      "bestSeller": "Best Seller: {value}",
+      "featured": "Featured: {value}",
+      "tags": "Tags: {value}",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "shared": {
+      "search": "Search",
+      "filter": "Filter",
+      "filterByStatus": "Filter by status",
+      "allStatuses": "All statuses",
+      "save": "Save",
+      "saveChanges": "Save Changes",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "edit": "Edit",
+      "update": "Update",
+      "updating": "Updating...",
+      "updated": "Updated",
+      "create": "Create",
+      "creating": "Creating...",
+      "submit": "Submit",
+      "view": "View",
+      "viewAll": "View All",
+      "viewDetails": "View details",
+      "loading": "Loading...",
+      "retry": "Retry",
+      "back": "Back",
+      "open": "Open",
+      "status": "Status",
+      "action": "Action",
+      "category": "Category",
+      "sku": "SKU",
+      "size": "Size",
+      "stock": "Stock",
+      "customer": "Customer",
+      "product": "Product",
+      "general": "General",
+      "yes": "Yes",
+      "no": "No",
+      "now": "now",
+      "archive": "Archive",
+      "vsPreviousPeriod": "vs previous period",
+      "requestFailed": "Request failed",
+      "somethingWrong": "Something went wrong",
+      "noData": "No data found"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "pending": "Pending",
+      "delivered": "Delivered",
+      "processing": "Processing",
+      "cancelled": "Cancelled",
+      "draft": "Draft",
+      "published": "Published",
+      "inStock": "In Stock",
+      "lowStock": "Low Stock",
+      "outOfStock": "Out of Stock",
+      "new": "New",
+      "read": "Read",
+      "replied": "Replied",
+      "archived": "Archived",
+      "featured": "Featured"
+    },
+    "dashboardHeader": {
+      "title": "Dashboard",
+      "subtitle": "Track revenue, order health, customer growth, and inventory alerts in one command center.",
+      "last30Days": "Last 30 days"
+    },
+    "revenueChart": {
+      "title": "Sales & Revenue Trend",
+      "subtitle": "Daily performance and momentum from real orders",
+      "range7d": "7D",
+      "range30d": "30D",
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "empty": "No paid, processing, shipped, or delivered orders in this range yet."
+    },
+    "weeklyPerformance": {
+      "title": "Weekly Statistics",
+      "subtitle": "Operational performance this week",
+      "strongerThanLastWeek": "Stronger than last week"
+    },
+    "categoryDistribution": {
+      "title": "Category Distribution",
+      "subtitle": "Share of catalog and sales mix",
+      "empty": "No category data available yet."
+    },
+    "ordersTable": {
+      "title": "Recent Orders",
+      "subtitle": "Most recent transactions and quick actions",
+      "quickPreview": "Order detail preview and quick status context.",
+      "updateStatus": "Update Status",
+      "chooseStatus": "Choose status",
+      "shipped": "Shipped",
+      "deleteOrder": "Delete Order",
+      "columns": {
+        "orderId": "Order ID",
+        "customer": "Customer",
+        "status": "Status",
+        "total": "Total",
+        "date": "Date",
+        "actions": "Actions"
+      }
+    },
+    "ordersPage": {
+      "title": "Orders",
+      "subtitle": "Monitor, filter, and update all customer orders.",
+      "searchPlaceholder": "Search order id / customer",
+      "deleteAll": "Delete all orders",
+      "confirmDeleteAll": "Delete all orders? This action cannot be undone.",
+      "confirmDeleteOne": "Delete order {id}?",
+      "deletedAll": "All orders deleted",
+      "deletedOne": "Order deleted",
+      "loading": "Loading orders...",
+      "empty": "No orders found.",
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "processing": "Processing",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "errors": {
+        "load": "Failed to load orders",
+        "deleteAll": "Failed to delete orders",
+        "deleteOne": "Failed to delete order"
+      }
+    },
+    "customersPage": {
+      "badge": "Customer Intelligence",
+      "title": "Customers",
+      "subtitle": "Monitor account growth, customer records, and engagement health.",
+      "searchPlaceholder": "Search customers",
+      "unknown": "Unknown",
+      "loading": "Loading customers...",
+      "empty": "No customers found.",
+      "columns": {
+        "customer": "Customer",
+        "email": "Email",
+        "joined": "Joined",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "errors": {
+        "load": "Failed to load customers"
+      }
+    },
+    "usersPage": {
+      "title": "Users",
+      "subtitle": "Manage customers and admin access levels.",
+      "searchPlaceholder": "Search users",
+      "unknown": "Unknown",
+      "adminRole": "Admin",
+      "customerRole": "Customer",
+      "loading": "Loading users...",
+      "empty": "No users found.",
+      "columns": {
+        "user": "User",
+        "email": "Email",
+        "role": "Role",
+        "joined": "Joined",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "errors": {
+        "load": "Failed to load users"
+      }
+    },
+    "inventoryPage": {
+      "title": "Inventory",
+      "subtitle": "Manage real-time stock levels across your full product catalog.",
+      "searchPlaceholder": "Search by product name or SKU",
+      "totalProducts": "Total Products",
+      "tableTitle": "Inventory Table",
+      "noVariants": "No variants",
+      "updateStock": "Update Stock",
+      "stockUpdated": "Stock updated successfully",
+      "empty": "No inventory items found for your current search and filter.",
+      "columns": {
+        "image": "Image",
+        "productName": "Product Name",
+        "sku": "SKU",
+        "category": "Category",
+        "totalStock": "Total Stock",
+        "variantStock": "Variant Stock / Sizes",
+        "lowStockThreshold": "Low Stock Threshold",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "modal": {
+        "title": "Update Variant Stock",
+        "description": "Update variant stock.",
+        "descriptionWithName": "Update stock per size for {name}.",
+        "thresholdPlaceholder": "Enter threshold",
+        "variants": "Variants",
+        "noSku": "No SKU",
+        "stockPlaceholder": "Stock"
+      },
+      "errors": {
+        "load": "Failed to load inventory",
+        "updateStock": "Failed to update stock",
+        "invalidThreshold": "Low stock threshold must be a non-negative number.",
+        "invalidVariantStock": "Each variant stock must be a non-negative number."
+      }
+    },
+    "inventoryDetailPage": {
+      "badge": "Inventory Detail",
+      "subtitle": "Variant-level stock, SKU and threshold management.",
+      "notFound": "Inventory item not found.",
+      "totalStock": "Total stock: {count}",
+      "saveAll": "Save All",
+      "variants": "Variants",
+      "sizesCount": "{count} sizes",
+      "updated": "Inventory updated",
+      "variantUpdated": "Variant updated",
+      "errors": {
+        "load": "Could not load inventory detail",
+        "updateInventory": "Could not update inventory",
+        "updateVariant": "Could not update variant",
+        "invalidThreshold": "Low stock threshold must be a non-negative number.",
+        "invalidVariantStock": "Variant stock must be a non-negative number."
+      }
+    },
+    "messagesPage": {
+      "inbox": "Inbox",
+      "title": "Contact Messages",
+      "subtitle": "Review incoming messages and keep support workflow organized.",
+      "searchPlaceholder": "Search sender, email, subject",
+      "total": "Total",
+      "loading": "Loading messages...",
+      "empty": "No contact messages found.",
+      "confirmDelete": "Delete this contact message?",
+      "deleted": "Message deleted",
+      "statusUpdated": "Marked as {status}",
+      "markRead": "Mark as read",
+      "reply": "Reply",
+      "columns": {
+        "sender": "Sender",
+        "email": "Email",
+        "subject": "Subject",
+        "date": "Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "details": {
+        "title": "Message details",
+        "id": "Message ID: {id}",
+        "openHint": "Open a message to see full content.",
+        "notLoaded": "Message could not be loaded.",
+        "phone": "Phone",
+        "company": "Company",
+        "message": "Message",
+        "submitted": "Submitted"
+      },
+      "errors": {
+        "load": "Failed to load contact messages",
+        "loadDetail": "Failed to load message details",
+        "updateStatus": "Failed to update status",
+        "delete": "Failed to delete message"
+      }
+    },
+    "notificationsPage": {
+      "title": "Notifications & Activity",
+      "subtitle": "Stay up to date with stock alerts, order events, and system actions.",
+      "markAllRead": "Mark all as read",
+      "markRead": "Mark read",
+      "loading": "Loading notifications...",
+      "empty": "No notifications found.",
+      "filters": {
+        "all": "All",
+        "unread": "Unread",
+        "orders": "Orders",
+        "stock": "Stock",
+        "users": "Users",
+        "reviews": "Reviews",
+        "contact": "Contact",
+        "shipment": "Shipment",
+        "system": "System"
+      },
+      "errors": {
+        "load": "Failed to load notifications"
+      }
+    },
+    "orderDetailPage": {
+      "title": "Order Detail",
+      "orderId": "Order ID: {id}",
+      "selectStatus": "Select status",
+      "trackingNumber": "Tracking Number",
+      "trackingPlaceholder": "TRK-12345"
+    },
+    "customerDetailPage": {
+      "badge": "Customer Profile",
+      "subtitle": "Detailed account information, order behavior, and saved addresses.",
+      "loadingCustomer": "Loading customer...",
+      "backToCustomers": "Back to customers",
+      "notFound": "Customer details were not found.",
+      "totalOrders": "Total Orders",
+      "totalOrdersHint": "Completed + active history",
+      "totalSpent": "Total Spent",
+      "totalSpentHint": "Lifetime customer value",
+      "lastOrder": "Last Order",
+      "lastOrderHint": "Most recent purchase date",
+      "accountDetails": "Account Details",
+      "noPhone": "No phone",
+      "noLocation": "Location not provided",
+      "joined": "Joined",
+      "savedAddresses": "Saved Addresses",
+      "noAddresses": "No saved addresses.",
+      "address": "Address",
+      "recentOrders": "Recent Orders",
+      "noOrders": "No orders yet for this customer.",
+      "orderNumber": "Order #{id}",
+      "orderItemsDate": "{count} items • {date}",
+      "errors": {
+        "invalidId": "Invalid customer id.",
+        "load": "Failed to load customer details"
+      }
+    },
+    "categoriesPage": {
+      "title": "Categories",
+      "subtitle": "Organize products by taxonomy with premium admin controls and clean metadata.",
+      "createCategory": "Create Category",
+      "createDescription": "Build a polished category profile for better catalog organization and discovery.",
+      "searchPlaceholder": "Search name, slug, description",
+      "clearEmpty": "Clear Empty",
+      "noDescription": "No description",
+      "hidden": "Hidden",
+      "created": "Category created",
+      "deleted": "Category deleted",
+      "visible": "Category is now visible",
+      "featuredOn": "Category marked as featured",
+      "featuredOff": "Category removed from featured",
+      "confirmDelete": "Delete this category?",
+      "confirmDeleteEmpty": "Delete all empty categories (categories without products)?",
+      "deletedEmpty": "{count} empty categories deleted",
+      "noEmpty": "No empty categories to delete",
+      "skippedWithProducts": "{count} categories were kept because products are assigned",
+      "loading": "Loading categories...",
+      "emptyTitle": "No categories yet",
+      "emptySubtitle": "Create your first category to organize products and improve catalog discovery.",
+      "columns": {
+        "category": "Category",
+        "status": "Status",
+        "featured": "Featured",
+        "products": "Products",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "form": {
+        "name": "Category name",
+        "namePlaceholder": "Indoor Plants",
+        "slug": "Slug",
+        "slugPlaceholder": "indoor-plants",
+        "icon": "Icon / Emoji",
+        "status": "Status",
+        "selectStatus": "Select status",
+        "description": "Description",
+        "descriptionPlaceholder": "A short summary for this category.",
+        "image": "Thumbnail URL (optional)",
+        "featured": "Featured Category",
+        "featuredHint": "Highlight this category in key views."
+      },
+      "errors": {
+        "load": "Failed to load categories",
+        "create": "Failed to create category",
+        "delete": "Failed to delete category",
+        "cleanEmpty": "Failed to clean empty categories",
+        "update": "Failed to update category"
+      }
+    },
+    "reviewsPage": {
+      "badge": "Customer Voice",
+      "title": "Reviews",
+      "subtitle": "Moderate public feedback and maintain product quality standards.",
+      "pendingInView": "Pending in this view: {count}",
+      "empty": "No reviews found.",
+      "confirmDelete": "Delete this review?",
+      "deleted": "Review deleted",
+      "statusUpdated": "Review marked as {status}",
+      "filters": {
+        "all": "All Reviews",
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "pending": "Pending",
+        "delete": "Delete"
+      },
+      "errors": {
+        "load": "Failed to load reviews",
+        "update": "Failed to update review status",
+        "delete": "Failed to delete review"
+      }
+    },
+    "dashboardPage": {
+      "kpis": {
+        "totalSales": "Total Sales",
+        "orders": "Orders",
+        "revenue": "Revenue",
+        "users": "Users",
+        "products": "Products",
+        "conversion": "Conversion",
+        "usersTrend": "{count} new (30d)",
+        "productsTrend": "{count} low stock",
+        "conversionTrend": "{value} pts"
+      },
+      "pendingOpen": "{count} open",
+      "orderMomentum": "Order Momentum",
+      "orderMomentumSubtitle": "Trend based on delivered and active orders",
+      "orderMomentumValue": "{count} delivered",
+      "fulfillment": "{value}% fulfillment",
+      "pendingActionsSubtitle": "Operational queue from live data",
+      "lowStockAlerts": "Low Stock Alerts",
+      "flagged": "{count} flagged",
+      "stockLeft": "{count} left",
+      "inventoryHealthy": "Inventory levels are healthy.",
+      "noRecentOrders": "No recent orders yet.",
+      "errors": {
+        "load": "Failed to load dashboard data"
+      }
+    },
+    "analyticsPage": {
+      "title": "Analytics Center",
+      "subtitle": "Revenue performance, conversion quality, and catalog growth intelligence.",
+      "liveSync": "Live sync",
+      "cards": {
+        "delivered": "Delivered",
+        "cancelled": "Cancelled",
+        "catalogSize": "Catalog Size",
+        "lowStockTrend": "{count} low stock"
+      },
+      "ordersValue": "{count} orders",
+      "orderStatusAnalytics": "Order Status Analytics",
+      "orderStatusSubtitle": "Distribution across fulfillment stages",
+      "performanceComparison": "Performance Comparison",
+      "monthOverMonth": "Month over month",
+      "revenue": "Revenue",
+      "revenueGrowth": "{value}% growth",
+      "conversion": "Conversion",
+      "conversionPts": "{value} pts",
+      "catalogGrowth": "Catalog Growth",
+      "newListings": "{value}% new listings",
+      "customerBase": "Customer Base",
+      "bestSellingCategories": "Best Selling Categories",
+      "bestSellingCategoriesSubtitle": "Category momentum and contribution",
+      "comparativeSnapshot": "Comparative Snapshot",
+      "crossMetricView": "Cross-metric view",
+      "snapshot": {
+        "totalRevenue": "Total Revenue",
+        "totalOrders": "Total Orders",
+        "newUsers30d": "New Users (30d)",
+        "lowStock": "Low Stock",
+        "needsAttention": "Needs attention",
+        "healthy": "Healthy"
+      },
+      "errors": {
+        "load": "Failed to load analytics"
+      }
+    },
+    "topProducts": "Top Products",
+    "thisWeek": "This Week",
+    "salesShort": "sales",
+    "noTopProducts": "No top products yet.",
+    "recentUsers": "Recent Users",
+    "newestFirst": "Newest first",
+    "noRecentUsers": "No recent users"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "saveChanges": "Save changes"
+  },
+  "system": {
+    "retry": "Retry",
+    "view": "View",
+    "viewDetails": "View details",
+    "update": "Update",
+    "submit": "Submit",
+    "requestFailed": "Request failed",
+    "noData": "No data found",
+    "somethingWrong": "Something went wrong"
+  },
+  "statuses": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "delivered": "Delivered",
+    "processing": "Processing",
+    "cancelled": "Cancelled",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "draft": "Draft",
+    "published": "Published",
+    "inStock": "In Stock",
+    "lowStock": "Low Stock",
+    "outOfStock": "Out of Stock",
+    "new": "New",
+    "read": "Read",
+    "replied": "Replied",
+    "archived": "Archived",
+    "default": "Default",
+    "featured": "Featured",
+    "bestSeller": "Best Seller"
+  },
+  "privacy": {
+    "badge": "Legal",
+    "title": "Privacy Policy",
+    "subtitle": "This policy explains what data we collect, why we collect it, and how we protect your privacy while you use GreenMind products and services.",
+    "sections": [
+      {
+        "title": "1. Information We Collect",
+        "text": "We collect details such as name, email, phone number, address, and order information when you create an account or place an order."
+      },
+      {
+        "title": "2. How We Use Information",
+        "text": "Your information helps us process orders, provide support, improve services, and send relevant updates related to your purchases and account."
+      },
+      {
+        "title": "3. Data Protection",
+        "text": "GreenMind uses reasonable security measures to protect personal data and reduce unauthorized access, loss, or misuse."
+      },
+      {
+        "title": "4. Sharing with Third Parties",
+        "text": "We only share necessary data with trusted service providers such as payment processors and delivery partners to complete your order."
+      },
+      {
+        "title": "5. Cookies and Analytics",
+        "text": "Cookies may be used for session handling, performance tracking, and improving your browsing experience across GreenMind platforms."
+      },
+      {
+        "title": "6. Your Rights",
+        "text": "You can request access, correction, or deletion of your personal data by contacting support, subject to applicable legal requirements."
+      }
+    ]
+  },
+  "termsPage": {
+    "badge": "Legal",
+    "title": "Terms of Use",
+    "subtitle": "These terms explain how GreenMind services can be used. We keep this policy clear, fair, and designed to protect both our customers and our brand community.",
+    "sections": [
+      {
+        "title": "1. Acceptance of Terms",
+        "text": "By using GreenMind services, you agree to these terms and any related policies. If you do not agree, please do not use the platform."
+      },
+      {
+        "title": "2. Orders and Payments",
+        "text": "All orders are subject to availability and confirmation. Prices may change without prior notice, but confirmed orders keep the purchase price shown at checkout."
+      },
+      {
+        "title": "3. Shipping and Delivery",
+        "text": "Delivery timelines are estimates and can vary based on location, weather, and logistics operations. We provide tracking updates for active shipments."
+      },
+      {
+        "title": "4. Returns and Support",
+        "text": "If there is a product issue, contact support with order details. We review requests fairly and provide suitable solutions under our return policy."
+      },
+      {
+        "title": "5. User Conduct",
+        "text": "Users must provide accurate information and avoid abusive, fraudulent, or harmful activity when using GreenMind websites, forms, or services."
+      },
+      {
+        "title": "6. Intellectual Property",
+        "text": "All brand assets, product media, and content on GreenMind are protected by applicable intellectual property laws and may not be reused without permission."
+      }
+    ]
+  },
+  "dashboardHome": {
+    "signedOut": "Signed out successfully",
+    "loading": "Loading your dashboard...",
+    "userFallbackName": "User",
+    "roleAdmin": "Admin",
+    "roleMember": "Member",
+    "quickActions": {
+      "heading": "Quick actions",
+      "ordersTitle": "My orders",
+      "ordersDescription": "Track shipments and order history.",
+      "wishlistTitle": "Wishlist",
+      "wishlistDescription": "Products you love, saved for later.",
+      "notificationsTitle": "Notifications",
+      "notificationsDescription": "Delivery updates and member alerts.",
+      "settingsTitle": "Settings",
+      "settingsDescription": "Profile, preferences, and email.",
+      "addressesTitle": "Addresses",
+      "addressesDescription": "Shipping and billing addresses.",
+      "paymentTitle": "Payment",
+      "paymentDescription": "Saved cards for faster checkout.",
+      "securityTitle": "Security",
+      "securityDescription": "Password and sign-in safety."
+    },
+    "accountSessionTitle": "Account & session",
+    "accountSessionText": "Manage how you sign in, where we ship, and how we reach you. Logout ends your session on this device.",
+    "notificationSettings": "Notification settings",
+    "logout": "Log out",
+    "errors": {
+      "couldNotLoadDashboard": "Could not load dashboard data"
+    },
+    "header": {
+      "yourSpace": "Your space",
+      "welcome": "Welcome back, {name}",
+      "description": "Manage orders, saved picks, and account preferences in one calm, minimal dashboard crafted for GreenMind members.",
+      "status": "Status",
+      "activeMember": "Active member"
+    },
+    "profile": {
+      "memberSince": "Member since {date}",
+      "accountLabel": "GREENMIND account",
+      "editProfile": "Edit profile"
+    },
+    "stats": {
+      "totalOrders": "Total orders",
+      "activeOrders": "Active orders",
+      "savedItems": "Saved items",
+      "notifications": "Notifications"
+    },
+    "orders": {
+      "title": "Recent orders",
+      "viewAll": "View all",
+      "columns": {
+        "order": "Order",
+        "status": "Status",
+        "total": "Total",
+        "date": "Date"
+      },
+      "loading": "Loading recent orders...",
+      "error": "Could not load recent orders.",
+      "empty": "No orders yet.",
+      "details": "Details"
+    },
+    "notifications": {
+      "title": "Updates",
+      "openInbox": "Open inbox",
+      "loading": "Loading updates...",
+      "error": "Could not load updates.",
+      "empty": "No recent updates."
+    },
+    "profileCompletion": {
+      "title": "Profile completion",
+      "ariaLabel": "Profile completion",
+      "helperText": "Complete your profile to improve your account experience.",
+      "stepsLeftSingle": "{count} step left to complete your profile",
+      "stepsLeftPlural": "{count} steps left to complete your profile",
+      "complete": "Profile complete",
+      "fields": {
+        "profilePhoto": "Add profile photo",
+        "fullName": "Add full name",
+        "email": "Add email",
+        "phoneNumber": "Add phone number",
+        "dateOfBirth": "Add date of birth",
+        "country": "Add country",
+        "city": "Add city",
+        "address": "Add address"
+      }
+    },
+    "profileForm": {
+      "updated": "Profile updated",
+      "saving": "Saving...",
+      "saveChanges": "Save changes",
+      "errors": {
+        "save": "Could not save"
+      },
+      "fields": {
+        "fullName": "Full name",
+        "email": "Email",
+        "phone": "Phone",
+        "dateOfBirth": "Date of birth",
+        "country": "Country",
+        "city": "City",
+        "address": "Address",
+        "bio": "Bio (optional)"
+      },
+      "placeholders": {
+        "birthDate": "Select your birth date",
+        "city": "City",
+        "address": "Street address",
+        "bio": "A short note about your plant journey..."
+      }
+    }
+  },
+  "communityPage": {
+    "hero": {
+      "badge": "Community",
+      "title": "Grow together with GreenMind community",
+      "subtitle": "Connect with plant lovers, share your progress, and discover fresh ideas for greener homes.",
+      "imageAlt": "People sharing plant care and home decor ideas"
+    },
+    "about": {
+      "title": "A community built around calm living",
+      "text": "GreenMind community brings together beginners and experts who believe plants make daily life healthier and more beautiful.",
+      "imageAlt": "Community members discussing indoor plants"
+    },
+    "highlights": [
+      {
+        "title": "Plant Care Discussions",
+        "text": "Get practical care help from people who grow plants every day."
+      },
+      {
+        "title": "Home Decor Inspiration",
+        "text": "Discover elegant ways to style greenery in modern homes."
+      },
+      {
+        "title": "Member Spotlights",
+        "text": "Celebrate community members and their beautiful plant spaces."
+      },
+      {
+        "title": "Seasonal Tips",
+        "text": "Stay ready with timely care ideas for each season."
+      }
+    ],
+    "engagementTitle": "How we engage",
+    "engagement": [
+      {
+        "title": "Instagram Inspiration",
+        "text": "Daily visuals, reels, and styling ideas from GreenMind."
+      },
+      {
+        "title": "Community Posts",
+        "text": "Share your progress and ask questions from other members."
+      },
+      {
+        "title": "Customer Stories",
+        "text": "Real stories from people transforming their homes with plants."
+      },
+      {
+        "title": "Plant Care Tips",
+        "text": "Quick practical guidance for beginners and plant lovers."
+      }
+    ],
+    "storiesTitle": "Member stories",
+    "stories": [
+      {
+        "name": "Ayla M.",
+        "quote": "The community helped me turn my small balcony into a calm green corner.",
+        "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        "name": "Kamal R.",
+        "quote": "I learned how to care for my first Monstera with simple tips from members.",
+        "image": "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        "name": "Leyla T.",
+        "quote": "GreenMind feels like a warm club for people who love beautiful spaces.",
+        "image": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop&w=300&q=80"
+      }
+    ],
+    "cta": {
+      "title": "Join the GreenMind experience",
+      "exploreProducts": "Explore products",
+      "contactUs": "Contact us"
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "badge": "Careers",
+      "title": "Build your career with GreenMind",
+      "subtitle": "Join a team that blends design, nature, and customer experience to create meaningful products.",
+      "imageAlt": "GreenMind team collaborating in an office"
+    },
+    "whyWorkTitle": "Why work with us",
+    "whyWork": [
+      {
+        "title": "Creative Environment",
+        "text": "Work on elegant ideas blending lifestyle, design, and plants."
+      },
+      {
+        "title": "Growth Opportunities",
+        "text": "Learn new skills, take ownership, and grow with a scaling brand."
+      },
+      {
+        "title": "Supportive Team",
+        "text": "Collaborative culture where every voice and contribution matters."
+      },
+      {
+        "title": "Meaningful Work",
+        "text": "Help people build healthier and happier spaces with nature."
+      }
+    ],
+    "culture": {
+      "title": "A culture of ownership and care",
+      "text": "We value initiative, craftsmanship, and empathy. At GreenMind, every role contributes to a thoughtful customer journey."
+    },
+    "openPositionsTitle": "Open positions",
+    "roles": [
+      {
+        "title": "Customer Support Specialist",
+        "department": "Support",
+        "location": "Baku",
+        "type": "Full-time"
+      },
+      {
+        "title": "E-commerce Manager",
+        "department": "Growth",
+        "location": "Baku",
+        "type": "Full-time"
+      },
+      {
+        "title": "Content Creator",
+        "department": "Marketing",
+        "location": "Hybrid",
+        "type": "Full-time"
+      },
+      {
+        "title": "Logistics Coordinator",
+        "department": "Operations",
+        "location": "Baku",
+        "type": "Full-time"
+      }
+    ],
+    "applyNow": "Apply now",
+    "processTitle": "Hiring process",
+    "step": "Step",
+    "process": [
+      "Apply",
+      "Interview",
+      "Meet the Team",
+      "Join GreenMind"
+    ],
+    "faqTitle": "Career FAQ",
+    "faq": [
+      {
+        "q": "Do you offer remote roles?",
+        "a": "Some roles are hybrid, while others require on-site collaboration depending on the team."
+      },
+      {
+        "q": "How long does the hiring process take?",
+        "a": "Most candidates receive an update within one to two weeks after applying."
+      },
+      {
+        "q": "Can I apply for multiple roles?",
+        "a": "Yes, if your profile fits multiple positions, you are welcome to apply to more than one opening."
+      }
+    ],
+    "cta": {
+      "title": "Ready to grow with us?",
+      "viewOpenRoles": "View open roles"
+    }
+  },
+  "ourStoryPage": {
+    "hero": {
+      "badge": "Our Story",
+      "title": "How GreenMind began",
+      "subtitle": "From a small balcony concept to a trusted lifestyle brand for modern plant lovers.",
+      "imageAlt": "GreenMind origin story with plants"
+    },
+    "timelineTitle": "Our journey",
+    "timeline": [
+      {
+        "year": "2019",
+        "title": "The idea started",
+        "text": "A small dream to bring nature into modern apartments."
+      },
+      {
+        "year": "2020",
+        "title": "First curated collection",
+        "text": "Launched our first hand-picked collection of lifestyle plants."
+      },
+      {
+        "year": "2021",
+        "title": "First happy customers",
+        "text": "Built trust through quality products and personal support."
+      },
+      {
+        "year": "2023",
+        "title": "Expanding the brand",
+        "text": "Scaled products, care guides, and premium customer experience."
+      }
+    ],
+    "mission": {
+      "title": "Our mission",
+      "text": "Make beautiful plant living simple, accessible, and inspiring for every home."
+    },
+    "vision": {
+      "title": "Our vision",
+      "text": "Become the most trusted plant lifestyle brand in the region through quality and care."
+    },
+    "valuesTitle": "Our values",
+    "values": [
+      "Quality",
+      "Sustainability",
+      "Care",
+      "Simplicity"
+    ],
+    "galleryAlt": [
+      "Indoor plant styling",
+      "Bright home with plants",
+      "Healthy plant collection"
+    ],
+    "stats": [
+      {
+        "label": "Plant varieties",
+        "value": "100+"
+      },
+      {
+        "label": "Happy customers",
+        "value": "10k+"
+      },
+      {
+        "label": "Fast delivery",
+        "value": "24-48h"
+      },
+      {
+        "label": "Trusted support",
+        "value": "7 days"
+      }
+    ],
+    "cta": {
+      "title": "Continue the GreenMind story with us",
+      "shopNow": "Shop now",
+      "contactUs": "Contact us"
+    }
+  },
+  "gettingStartedPage": {
+    "hero": {
+      "badge": "Getting Started",
+      "title": "Start your GreenMind journey",
+      "subtitle": "A simple guide to choosing your first plants, placing orders, and caring with confidence."
+    },
+    "stepsTitle": "How it works",
+    "step": "Step",
+    "steps": [
+      "Browse Plants",
+      "Choose Your Favorites",
+      "Place Your Order",
+      "Enjoy Your Green Space"
+    ],
+    "howItWorks": {
+      "title": "Simple from start to finish",
+      "text": "Explore categories, compare options, and order in minutes with clear guidance at each step."
+    },
+    "beginnerFriendly": {
+      "title": "Beginner friendly",
+      "text": "New to plants? We include practical tips and care instructions so your first experience is smooth."
+    },
+    "tipsTitle": "Helpful tips",
+    "tips": [
+      {
+        "title": "Choose the right plant",
+        "text": "Start with resilient plants that match your space and routine."
+      },
+      {
+        "title": "Understand lighting needs",
+        "text": "Check natural light before selecting a plant variety."
+      },
+      {
+        "title": "Water correctly",
+        "text": "Follow a simple schedule and avoid overwatering."
+      },
+      {
+        "title": "Start simple",
+        "text": "Begin with easy-care plants and build confidence over time."
+      }
+    ],
+    "supportTitle": "Support when you need it",
+    "support": [
+      {
+        "title": "Delivery help",
+        "text": "Get fast answers about shipping and timelines."
+      },
+      {
+        "title": "Order tracking",
+        "text": "Track your package with clear status updates."
+      },
+      {
+        "title": "Contact support",
+        "text": "Talk with our team for product and order guidance."
+      },
+      {
+        "title": "FAQs",
+        "text": "Find quick answers to common questions."
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "How do I place my first order?",
+        "a": "Create an account, add products to cart, and complete checkout with your address and payment details."
+      },
+      {
+        "q": "How can I track my order?",
+        "a": "Use your order page or tracking number to follow shipment updates in real time."
+      },
+      {
+        "q": "Are these plants suitable for beginners?",
+        "a": "Yes, many products are beginner-friendly and include easy care recommendations."
+      }
+    ],
+    "cta": {
+      "title": "Ready to begin?",
+      "exploreProducts": "Explore products",
+      "contactSupport": "Contact support"
+    }
+  },
+  "resourcesPage": {
+    "hero": {
+      "badge": "Resources",
+      "title": "Learn with GreenMind resources",
+      "subtitle": "Browse practical guides, beginner lessons, and support articles for better plant living."
+    },
+    "categoriesTitle": "Resource categories",
+    "categories": [
+      "Plant Care Guides",
+      "Beginner Tips",
+      "Indoor Styling Ideas",
+      "Shipping & Orders",
+      "FAQs",
+      "Product Help"
+    ],
+    "featuredTitle": "Featured reads",
+    "featured": [
+      {
+        "title": "How to choose your first indoor plant",
+        "description": "A simple guide for beginners to start confidently.",
+        "category": "Beginner Tips"
+      },
+      {
+        "title": "Watering schedules that actually work",
+        "description": "Learn practical watering routines by plant type.",
+        "category": "Plant Care Guides"
+      },
+      {
+        "title": "Styling plants in small apartments",
+        "description": "Modern placement ideas for compact spaces.",
+        "category": "Indoor Styling Ideas"
+      }
+    ],
+    "readMore": "Read more",
+    "linksTitle": "Quick links",
+    "links": [
+      "Order Tracking",
+      "Contact Support",
+      "Care Instructions",
+      "Plant Selection Help"
+    ],
+    "faqTitle": "Resources FAQ",
+    "faq": [
+      {
+        "q": "Where can I find care instructions?",
+        "a": "Visit our product pages and blog resources for step-by-step care guides."
+      },
+      {
+        "q": "How do I check shipment status?",
+        "a": "Use the tracking page with your order tracking number."
+      },
+      {
+        "q": "Can I ask for personalized advice?",
+        "a": "Yes, contact support and our team will help with plant and order questions."
+      }
+    ],
+    "cta": {
+      "title": "Need direct help?",
+      "contactUs": "Contact us",
+      "exploreProducts": "Explore products"
+    }
+  }
+}

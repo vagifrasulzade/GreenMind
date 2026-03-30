@@ -1,0 +1,1750 @@
+{
+  "common": {
+    "appName": "GREENMIND",
+    "home": "Ana səhifə",
+    "products": "Məhsullar",
+    "contact": "Əlaqə",
+    "blog": "Bloq",
+    "language": "Dil",
+    "loading": "Yüklənir...",
+    "save": "Yadda saxla",
+    "cancel": "Ləğv et",
+    "delete": "Sil",
+    "create": "Yarat",
+    "edit": "Redaktə et",
+    "search": "Axtar",
+    "clearFilters": "Filtrləri təmizlə"
+  },
+  "navbar": {
+    "home": "Ana səhifə",
+    "products": "Məhsullar",
+    "contact": "Əlaqə",
+    "login": "Giriş",
+    "register": "Qeydiyyat",
+    "cartAria": "Səbəti aç",
+    "currency": "Valyuta",
+    "currencySelector": "Valyuta seçimi",
+    "signedOut": "Hesabdan uğurla çıxıldı",
+    "currencyChanged": "Valyuta {currency} olaraq dəyişdirildi"
+  },
+  "footer": {
+    "tagline": "Xəyalınızdakı bitkini tapmağa kömək edirik.",
+    "rights": "Bütün hüquqlar qorunur GREENMIND.",
+    "terms": "Şərtlər",
+    "privacy": "Məxfilik",
+    "information": "Məlumat",
+    "company": "Şirkət",
+    "support": "Dəstək",
+    "about": "Haqqımızda",
+    "product": "Məhsul",
+    "community": "İcma",
+    "careers": "Karyera",
+    "ourStory": "Hekayəmiz",
+    "gettingStarted": "Başlanğıc",
+    "resources": "Resurslar"
+  },
+  "home": {
+    "heroTitle": "Xəyalınızdakı bitkiləri alın",
+    "plantSpecies": "Bitki növü",
+    "customers": "Müştəri",
+    "searchPlaceholder": "Nə axtarırsınız?",
+    "searchAria": "Axtar"
+    ,
+    "bestSelling": {
+      "title": "Ən çox satılan bitkilər",
+      "subtitle": "Sevimli bitkilərinizi alaraq sağlam həyata ən asan yol.",
+      "seeMore": "Daha çox",
+      "emptyTitle": "Hələ ən çox satılan məhsul yoxdur",
+      "emptyDescription": "Burada göstərmək üçün admin panelindən məhsulları Best Seller olaraq işarələyin."
+    },
+    "categories": {
+      "title": "Kateqoriyalar",
+      "subtitle": "Axtardığınızı tapın",
+      "explore": "Kəşf et"
+    },
+    "testimonials": {
+      "title": "GREENMIND haqqında müştəri rəyləri",
+      "goToSlide": "İstifadəçi rəyi slaydına keç {slide}"
+    },
+    "blog": {
+      "title": "Bloq Yazılarımız",
+      "subtitle": "Hər ev üçün bitki məsləhətləri, stil ideyaları və qayğı bələdçiləri.",
+      "empty": "Hələ yayımlanmış bloq yazısı yoxdur.",
+      "fallbackExcerpt": "Tam bitki baxımı təlimatı üçün bu məqaləni oxuyun.",
+      "readMore": "Daha çox oxu",
+      "browseAll": "Bütün yazıları gözdən keçir"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "GreenMind haqqında",
+      "title": "Evinizi təbiətlə canlı hiss etdiririk",
+      "subtitle": "GreenMind müasir məkanlara sakitlik, rəng və xarakter qatan premium bitki və lifestyle məhsulları seçir.",
+      "imageAlt": "Tropik yarpaqlarla dolu yaşıl bağ",
+      "thumbAlt": "Təravətli yaşıl yarpaqların yaxın planı"
+    },
+    "story": {
+      "eyebrow": "Hekayəmiz",
+      "title": "Kiçik balkon layihəsindən sevilən bitki lifestyle brendinə",
+      "subtitle": "GreenMind dostlara kiçik evləri bitkilərlə daha estetik qurmaqda kömək edən balaca studiya kimi başladı. Bu gün məqsədimiz gözəl bitki həyatını hər kəs üçün sadə, zövqlü və əlçatan etməkdir.",
+      "body": "Hər sifarişin düşünülmüş hiss olunması üçün bitkiçilik, interyer üslubu və peşəkar yönləndirməni birləşdiririk. Komandamız sağlam bitkilərə, zərif dekor yanaşmasına və uzunmüddətli müştəri qayğısına sadiqdir.",
+      "imageAlt": "Sıx yaşıllıqlı bağ yolu",
+      "highlights": {
+        "quality": "Premium keyfiyyətli seçim",
+        "design": "Dizayn yönümlü bitki kurasiyası",
+        "lifestyle": "Lifestyle və rifah fokuslu"
+      }
+    },
+    "stats": {
+      "varieties": "Bitki növü",
+      "customers": "Məmnun müştəri",
+      "delivery": "Çatdırılma",
+      "support": "Dəstək"
+    },
+    "whyChoose": {
+      "eyebrow": "Niyə biz",
+      "title": "Müasir evlər üçün dizayn edildi, bitki ekspertliyinə söykənir",
+      "subtitle": "Bitkinin sağlamlığından unboxing təcrübəsinə qədər hər addım güvən və məmnuniyyət üçün qurulub.",
+      "items": {
+        "healthy": {
+          "title": "Sağlam bitkilər",
+          "text": "Hər bitki göndərişdən əvvəl canlılıq üçün əl ilə yoxlanılır."
+        },
+        "packaging": {
+          "title": "Təhlükəsiz paketləmə",
+          "text": "Qoruyucu premium paketləmə bitkiləri daşınma zamanı təhlükəsiz saxlayır."
+        },
+        "guidance": {
+          "title": "Ekspert dəstəyi",
+          "text": "Bitki mütəxəssislərindən qulluq məsləhətləri və stil dəstəyi."
+        },
+        "eco": {
+          "title": "Eko dəyərlər",
+          "text": "Dayanıqlı tədarük və şüurlu material seçimi."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "Komandamız",
+      "title": "Bitkilərin arxasındakı insanlar",
+      "subtitle": "Botanika, styling və müştəri qayğısını birləşdirən kiçik multidissiplinar komanda.",
+      "members": {
+        "maya": {
+          "role": "Qurucu və Kreativ Direktor",
+          "bio": "GreenMind-in estetikasını və bitki mərkəzli brend vizyonunu formalaşdırır."
+        },
+        "noah": {
+          "role": "Bitki Qulluğu Rəhbəri",
+          "bio": "Müştərilər üçün keyfiyyət yoxlamaları və qulluq maarifləndirməsinə rəhbərlik edir."
+        },
+        "lena": {
+          "role": "Müştəri Təcrübəsi Rəhbəri",
+          "bio": "Hər sifariş yolçuluğunun premium və şəxsi hiss olunmasını təmin edir."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "Brend dəyərləri",
+      "title": "Nəyə inanırıq",
+      "subtitle": "Dəyərlərimiz hər məhsulu, hər paketi və hər müştəri ünsiyyətini formalaşdırır.",
+      "items": {
+        "quality": {
+          "title": "Öncə keyfiyyət",
+          "text": "Davamlı bitkilər seçir və göndərişdən əvvəl ciddi keyfiyyət standartları tətbiq edirik."
+        },
+        "sustainability": {
+          "title": "Dayanıqlılıq",
+          "text": "Məsuliyyətli tədarük, az tullantılı paketləmə və uzunömürlü dizayn seçimi."
+        },
+        "care": {
+          "title": "Müştəri qayğısı",
+          "text": "Alışdan bitkinin böyüməsinə qədər fərdi dəstək və proaktiv izləmə."
+        },
+        "education": {
+          "title": "Bitki maarifləndirilməsi",
+          "text": "Hər bitkidə müştəriyə inam qazandıran sadə və praktik yönləndirmə."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Məkanınız çiçəklənsin",
+      "title": "Öz GreenMind guşənizi yaratmağa hazırsınız?",
+      "subtitle": "Seçilmiş kolleksiyaları kəşf edin, ekspert məsləhəti alın və evinizi premium yaşıllıqla bəzəyin.",
+      "shopNow": "İndi al",
+      "contactUs": "Bizimlə əlaqə"
+    }
+  },
+  "auth": {
+    "loginQuote": "Yaşıl məkanlar evləri daha gözəl edir. Yaşıl həyatı asanlaşdırırıq.",
+    "loginTagline": "Sakit və gözəl yaşam üçün seçilmiş bitkilər.",
+    "loginTitle": "Yenidən xoş gəldiniz",
+    "loginSubtitle": "Fərdi tövsiyələrlə yaşıl səyahətinizə davam etmək üçün daxil olun.",
+    "registerQuote": "Hər gün bir az yaşıllıq evinizi canlandırır.",
+    "registerTagline": "Təbiəti gündəlik məkanınıza yaxınlaşdırın.",
+    "registerTitle": "Hesab yaradın",
+    "registerSubtitle": "GREENMIND-ə qoşulun və məkanınıza daha çox təbiət qatın.",
+    "forgotQuote": "Təhlükəsiz hesab planlarınızı, sifarişlərinizi və sevimlilərinizi qoruyur.",
+    "forgotTagline": "Hər sifariş və çatdırılmada rahatlıq.",
+    "forgotTitle": "Şifrəni unutmusunuz",
+    "forgotSubtitle": "Sizə təhlükəsiz sıfırlama linki göndərəcəyik.",
+    "resetQuote": "Sağlam vərdişlər təhlükəsiz girişlə başlayır.",
+    "resetTagline": "Məkanınız və bitkiləriniz qorunur.",
+    "resetTitle": "Şifrəni sıfırla",
+    "resetSubtitle": "Hesabınız üçün yeni təhlükəsiz şifrə təyin edin.",
+    "invalidReset": "Sıfırlama linkiniz etibarsızdır və ya vaxtı bitib. Yenidən sorğu göndərin."
+  },
+  "forms": {
+    "email": "E-poçt",
+    "emailAddress": "E-poçt ünvanı",
+    "password": "Şifrə",
+    "newPassword": "Yeni şifrə",
+    "confirmPassword": "Yeni şifrəni təsdiqlə",
+    "fullName": "Ad və soyad",
+    "phoneNumber": "Telefon nömrəsi",
+    "rememberMe": "Məni xatırla",
+    "forgotPassword": "Şifrəni unutmusunuz?",
+    "signIn": "Daxil ol",
+    "signingIn": "Daxil olunur...",
+    "createAccount": "Hesab yarat",
+    "creatingAccount": "Hesab yaradılır...",
+    "sendResetLink": "Sıfırlama linki göndər",
+    "sending": "Göndərilir...",
+    "updatePassword": "Şifrəni yenilə",
+    "updating": "Yenilənir...",
+    "backToLogin": "Girişə qayıt",
+    "returnToLogin": "Qayıt",
+    "termsAgreePrefix": "Razıyam:",
+    "terms": "Şərtlər",
+    "privacyPolicy": "Məxfilik siyasəti",
+    "alreadyHave": "Artıq hesabınız var?",
+    "newTo": "GREENMIND-ə yenisiniz?",
+    "createAnAccount": "Hesab yaradın",
+    "signInLink": "Daxil olun",
+    "rememberedPassword": "Şifrənizi xatırladınız?",
+    "passwordHint": "Ən azı 8 simvol, böyük/kiçik hərf və rəqəm istifadə edin.",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "Şifrənizi daxil edin",
+    "placeholderFullName": "Tam adınız",
+    "placeholderPhone": "50 123 45 67",
+    "placeholderStrongPassword": "Güclü şifrə yaradın",
+    "placeholderRepeatPassword": "Şifrəni təkrarlayın",
+    "placeholderAccountEmail": "Hesab e-poçtunuzu daxil edin",
+    "placeholderNewPassword": "Yeni şifrənizi daxil edin",
+    "placeholderConfirmNewPassword": "Yeni şifrənizi yenidən daxil edin"
+  },
+  "validation": {
+    "forgotUnable": "Sıfırlama təlimatlarını göndərmək mümkün olmadı. Yenidən cəhd edin.",
+    "forgotSuccess": "E-poçt mövcuddursa, sıfırlama təlimatı göndərildi.",
+    "resetUnable": "Şifrəni sıfırlamaq mümkün olmadı. Yenidən cəhd edin.",
+    "resetSuccess": "Şifrə uğurla yeniləndi. İndi daxil ola bilərsiniz."
+  },
+  "products": {
+    "breadcrumbShop": "Mağaza",
+    "title": "Mağaza",
+    "subtitle": "Hər otaq üçün sağlam və seçilmiş bitkiləri kəşf edin.",
+    "plantsFound": "{count} bitki tapıldı",
+    "loadError": "Məhsulları yükləmək mümkün olmadı.",
+    "filtersApplied": "Filtrlər tətbiq olundu",
+    "applyFilters": "Filtrləri tətbiq et",
+    "filtersTitle": "Məhsul filtrləri",
+    "searchPlaceholder": "Bitkiləri adına görə axtar",
+    "filters": "Filtrlər",
+    "sort": "Sırala",
+    "emptyTitle": "Bu filtrlərə uyğun bitki tapılmadı",
+    "emptyDescription": "Qiymət aralığını genişləndirin və ya filtrləri təmizləyin.",
+    "backToHome": "Ana səhifəyə qayıt"
+  },
+  "productDetails": {
+    "size": "Ölçü",
+    "stock": "Stok",
+    "sku": "SKU",
+    "reviews": "Rəylər",
+    "shippingCare": "Çatdırılma və qulluq",
+    "relatedProducts": "Oxşar məhsullar",
+    "buyNow": "İndi al",
+    "addToCart": "Səbətə əlavə et"
+  },
+  "cart": {
+    "title": "Səbət",
+    "subtitle": "Məhsulları yoxlayın, sayını tənzimləyin və təhlükəsiz ödənişə keçin.",
+    "empty": "Səbət boşdur",
+    "emptyDescription": "Hələ heç bir bitki əlavə etməmisiniz. Kolleksiyamızı kəşf edin və məkanınıza təravət qatın.",
+    "continueShopping": "Alışa davam et",
+    "itemsInCart": "Səbətdə {count} məhsul var",
+    "orderSummary": "Sifariş xülasəsi",
+    "couponCode": "Kupon kodu",
+    "apply": "Tətbiq et",
+    "applying": "Tətbiq olunur...",
+    "subtotal": "Aralıq cəm",
+    "shipping": "Çatdırılma",
+    "discount": "Endirim",
+    "total": "Cəm",
+    "proceedToCheckout": "Ödənişə keç",
+    "secureCheckoutNote": "Ödəniş şifrələnmiş emalla qorunur.",
+    "serverCartLoadError": "Server səbətini yükləmək mümkün olmadı. Qonaq səbətindən istifadə edə bilərsiniz.",
+    "syncGuestCartFailed": "Qonaq səbətini hesabınızla sinxronlaşdırmaq mümkün olmadı",
+    "updateQuantityFailed": "Miqdarı yeniləmək mümkün olmadı",
+    "itemRemoved": "Məhsul səbətdən silindi",
+    "removeItemFailed": "Məhsulu silmək mümkün olmadı",
+    "invalidCoupon": "Kupon kodu yanlışdır",
+    "couponApplied": "Kupon tətbiq olundu",
+    "couponRemoved": "Kupon silindi",
+    "applyCouponFailed": "Kuponu tətbiq etmək mümkün olmadı",
+    "wishlistSoon": "İstək siyahısına köçürmə tezliklə aktiv olacaq",
+    "moveToWishlist": "İstək siyahısına köçür",
+    "remove": "Sil",
+    "size": "Ölçü",
+    "unit": "Vahid",
+    "decreaseQuantity": "Miqdarı azalt",
+    "increaseQuantity": "Miqdarı artır"
+  },
+  "checkout": {
+    "title": "Ödəniş",
+    "subtitle": "Premium bitki sifarişləri üçün təhlükəsiz və sürətli checkout.",
+    "back": "Geri",
+    "orderSummary": "Sifariş xülasəsi",
+    "payment": "Ödəniş",
+    "address": "Ünvan",
+    "shipping": "Çatdırılma",
+    "billing": "Hesab ünvanı",
+    "review": "Yoxlama",
+    "dash": "-",
+    "default": "Standart",
+    "shippingAddress": "Çatdırılma ünvanı",
+    "shippingAddressDescription": "Bitkilərin hara çatdırılacağını seçin.",
+    "continueToBilling": "Hesab ünvanına davam et",
+    "billingAddress": "Hesab ünvanı",
+    "billingAddressDescription": "Çatdırılma və hesab üçün eyni ünvanı istifadə edin.",
+    "sameAsShipping": "Çatdırılma ilə eyni",
+    "differentBilling": "Fərqli hesab ünvanı",
+    "billingAddressSelectDescription": "Qəbz üçün hesab ünvanını seçin.",
+    "billingMatchesShipping": "Hesab ünvanı çatdırılma ilə eynidir",
+    "usingAddress": "İstifadə olunur: {label}",
+    "selectShippingFirst": "Əvvəlcə çatdırılma ünvanı seçin.",
+    "backToShipping": "Çatdırılmaya qayıt",
+    "continueToPayment": "Ödənişə davam et",
+    "backToBilling": "Hesab ünvanına qayıt",
+    "continueToReview": "Yoxlamaya davam et",
+    "confirmDetails": "Məlumatları təsdiqləyin",
+    "confirmDetailsDescription": "Sifarişi təsdiqləməzdən əvvəl ünvan və ödəniş məlumatını yoxlayın.",
+    "selectAddress": "Ünvan seçin",
+    "sameAsShippingWithLabel": "Çatdırılma ilə eyni ({label})",
+    "selectBillingAddress": "Hesab ünvanı seçin",
+    "selectPaymentMethod": "Ödəniş üsulu seçin.",
+    "encryptedPayments": "Şifrələnmiş ödənişlər",
+    "orderPlaced": "Sifariş uğurla yerləşdirildi",
+    "couponApplied": "Kupon tətbiq olundu",
+    "couponRemoved": "Kupon silindi",
+    "stepsAriaLabel": "Checkout addımları",
+    "steps": {
+      "contact": { "title": "Əlaqə", "subtitle": "Hesab və email" },
+      "shipping": { "title": "Çatdırılma", "subtitle": "Ünvan seçin" },
+      "billing": { "title": "Hesab", "subtitle": "Kart və ünvan" },
+      "payment": { "title": "Ödəniş", "subtitle": "Üsul seçimi" },
+      "review": { "title": "Yoxlama", "subtitle": "Təsdiqlə və sifariş et" }
+    },
+    "contact": {
+      "title": "Əlaqə və hesab",
+      "description": "Sifariş təsdiqi üçün məlumatlarınızı daxil edin.",
+      "fullName": "Ad Soyad",
+      "email": "Email",
+      "phone": "Telefon",
+      "placeholderFullName": "Ad Soyad",
+      "placeholderEmail": "you@email.com",
+      "placeholderPhone": "50 123 45 67",
+      "continueToShipping": "Çatdırılmaya davam et",
+      "validation": {
+        "fullNameRequired": "Ad Soyad tələb olunur",
+        "validEmail": "Düzgün email daxil edin",
+        "countryRequired": "Ölkə seçilməlidir",
+        "phoneRequired": "Telefon tələb olunur",
+        "minPhoneDigits": "Ən az 6 rəqəm daxil edin"
+      }
+    },
+    "addressStep": {
+      "removed": "Ünvan silindi",
+      "deleteFailed": "Ünvanı silmək mümkün olmadı",
+      "addNew": "Yeni ünvan əlavə et",
+      "noSavedShipping": "Qeyd edilmiş çatdırılma ünvanı yoxdur",
+      "noSavedBilling": "Qeyd edilmiş hesab ünvanı yoxdur",
+      "addToContinue": "Checkout-a davam etmək üçün ünvan əlavə edin.",
+      "default": "Standart",
+      "useThis": "Bu ünvanı istifadə et",
+      "edit": "Ünvanı redaktə et",
+      "delete": "Ünvanı sil",
+      "new": "Yeni ünvan",
+      "editAddress": "Ünvanı redaktə et"
+    },
+    "paymentStep": {
+      "title": "Ödəniş üsulu",
+      "description": "Necə ödəniş edəcəyinizi seçin. Kartı növbəti sifarişlər üçün saxlaya bilərsiniz.",
+      "methodReady": "Ödəniş üsulu hazırdır",
+      "couldNotSaveCard": "Kartı saxlamaq mümkün olmadı",
+      "cashOnDelivery": "Qapıda ödəniş",
+      "payOnDelivery": "Sifarişi qəbul edərkən ödə",
+      "cardPayment": "Kartla ödəniş",
+      "cardPaymentHint": "Qeyd edilmiş və ya yeni kartla təhlükəsiz ödəniş",
+      "savedCards": "Yadda saxlanmış kartlar",
+      "savedCardsHint": "Qeyd edilmiş kart seçin və ya yeni kart əlavə edin.",
+      "addNewCard": "Yeni kart əlavə et",
+      "noSavedCardsHint": "Növbəti checkout-u sürətləndirmək üçün kart əlavə edin.",
+      "addCard": "Kart əlavə et",
+      "default": "Standart",
+      "exp": "Bitmə {value}",
+      "useAddNewCard": "Kart məlumatlarını daxil etmək üçün Yeni kart əlavə et istifadə edin.",
+      "cardholderName": "Kart sahibinin adı",
+      "placeholderCardholder": "Ad Soyad",
+      "cardNumber16": "Kart nömrəsi (16 rəqəm)",
+      "placeholderCardNumber": "1234 5678 9012 3456",
+      "expiryMonth": "Bitmə ayı",
+      "month": "Ay",
+      "expiryYear": "Bitmə ili",
+      "year": "İl",
+      "cvv": "CVV",
+      "placeholderCvv": "123",
+      "saveThisCard": "Bu kartı saxla",
+      "saveThisCardHint": "Maskalanmış məlumat kimi saxlanır (son 4 + bitmə).",
+      "setAsDefault": "Standart et",
+      "setAsDefaultHint": "Gələcək checkout-larda avtomatik istifadə ediləcək.",
+      "saving": "Yadda saxlanılır...",
+      "useThisCard": "Bu kartı istifadə et",
+      "note": "Qeyd: Bu demo daha sürətli checkout üçün maskalanmış kart məlumatı saxlayır."
+    },
+    "summary": {
+      "orderSummary": "Sifariş xülasəsi",
+      "itemsInCart": "Səbətdə {count} məhsul",
+      "shipping": "Çatdırılma",
+      "subtotal": "Aralıq cəm",
+      "discount": "Endirim",
+      "total": "Cəm",
+      "continueInCheckout": "Checkout-da davam et",
+      "placeOrder": "Sifarişi tamamla",
+      "free": "Pulsuz",
+      "secureCheckoutNote": "Ödəniş şifrələnmiş emalla qorunur.",
+      "completeStepsHint": "Sifarişi tamamlamaq üçün addımları bitirin.",
+      "size": "Ölçü",
+      "standard": "Standart",
+      "qty": "Say",
+      "moreItems": "+ {count} əlavə məhsul"
+    },
+    "paymentLabel": {
+      "cod": "Qapıda ödəniş",
+      "codSubtitle": "Sifarişi qəbul edərkən ödə.",
+      "cardPayment": "Kartla ödəniş",
+      "selectedCardNotFound": "Seçilmiş kart tapılmadı.",
+      "expDateMissing": "Bitmə tarixi daxil edilməyib"
+    },
+    "errors": {
+      "couldNotContinue": "Davam etmək mümkün olmadı",
+      "couldNotLoadAddresses": "Ünvanları yükləmək mümkün olmadı",
+      "couldNotLoadSavedCards": "Kartları yükləmək mümkün olmadı",
+      "couldNotLoadCart": "Səbəti yükləmək mümkün olmadı",
+      "couldNotLoadCartRetry": "Səbəti yükləmək mümkün olmadı. Yenidən cəhd edin.",
+      "couldNotApplyCoupon": "Kuponu tətbiq etmək mümkün olmadı",
+      "selectShippingAddress": "Çatdırılma ünvanı seçin.",
+      "selectPaymentMethod": "Ödəniş üsulu seçin.",
+      "enterCompleteCardDetails": "Sifarişi tamamlamaq üçün kart məlumatlarını tam daxil edin.",
+      "completeContactDetails": "Əlaqə məlumatlarını tamamlayın.",
+      "orderFailed": "Sifariş uğursuz oldu"
+    }
+  },
+  "orderSuccess": {
+    "paymentConfirmed": "Ödəniş təsdiqləndi",
+    "title": "Sifariş uğurla yerləşdirildi",
+    "subtitle": "GreenMind-də alış etdiyiniz üçün təşəkkür edirik.",
+    "orderNumber": "Sifariş nömrəsi",
+    "orderDate": "Sifariş tarixi",
+    "totalAmount": "Ümumi məbləğ",
+    "paymentStatus": "Ödəniş statusu",
+    "compactSummary": "Qısa sifariş xülasəsi",
+    "shippingDestination": "Çatdırılma ünvanı",
+    "trackingNumber": "İzləmə nömrəsi",
+    "trackOrder": "Sifarişi izlə",
+    "viewOrder": "Sifarişə bax",
+    "continueShopping": "Alışa davam et",
+    "backHome": "Ana səhifəyə qayıt",
+    "orderIdLabel": "Sifariş ID",
+    "itemsLabel": "Məhsul sayı",
+    "estimatedDelivery": "Təxmini çatdırılma",
+    "nextTitle": "Növbəti mərhələ",
+    "nextStep1": "Sifarişiniz təsdiqlənir və paketlənməyə hazırlanır.",
+    "nextStep2": "Sifariş detallarında çatdırılma yeniləmələrini görəcəksiniz.",
+    "nextStep3": "Çatdırılma adətən 3-6 iş günü ərzində tamamlanır.",
+    "orderReferenceMissing": "Sifariş istinadı çatışmır.",
+    "orderDetailsUnavailable": "Sifariş detalları mövcud deyil.",
+    "couldNotLoadOrderDetails": "Sifariş detallarını yükləmək mümkün olmadı",
+    "paid": "Ödənilib",
+    "pending": "Gözləmədə",
+    "notAvailable": "Mövcud deyil",
+    "paymentMethodCod": "Qapıda ödəniş",
+    "paymentMethodCard": "Kartla ödəniş"
+  },
+  "contact": {
+    "title": "Əlaqə",
+    "send": "Göndər",
+    "success": "Mesajınız uğurla göndərildi",
+    "hero": {
+      "eyebrow": "GreenMind ilə əlaqə",
+      "title": "Bizimlə əlaqə saxlayın",
+      "subtitle": "Sifarişlər, bitki qulluğu tövsiyələri və məhsul seçimləri üzrə sizə kömək etməyə hazırıq. Məkanınızı daha yaşıl və sakit edək.",
+      "imageAlt": "Gözəl yaşıl bağ yolu",
+      "responseLabel": "Cavab müddəti",
+      "responseValue": "24 saat ərzində"
+    },
+    "main": {
+      "details": {
+        "phoneLabel": "Telefon nömrəsi",
+        "phoneValue": "+994 50 123 45 67",
+        "emailLabel": "E-poçt ünvanı",
+        "emailValue": "hello@greenmind.com",
+        "locationLabel": "Mağaza ünvanı",
+        "locationValue": "28 May küçəsi, Bakı, Azərbaycan",
+        "hoursLabel": "İş saatları",
+        "hoursValue": "B.e - Ş., 09:00 - 19:00",
+        "followUs": "Bizi izləyin"
+      },
+      "form": {
+        "title": "Bizə mesaj göndərin",
+        "subtitle": "Sizdən eşitməkdən məmnun olarıq. Formu doldurun, komandamız qısa zamanda cavab verəcək.",
+        "fullNameLabel": "Ad və soyad",
+        "fullNamePlaceholder": "Aylin Məmmədova",
+        "emailLabel": "E-poçt ünvanı",
+        "emailPlaceholder": "you@example.com",
+        "companyLabel": "Şirkət (istəyə bağlı)",
+        "companyPlaceholder": "GreenMind Studio",
+        "phoneLabel": "Telefon nömrəsi (istəyə bağlı)",
+        "phonePlaceholder": "50 123 45 67",
+        "phoneCountryAria": "Ölkə seçin",
+        "phoneSearchPlaceholder": "Ölkə və ya kod axtarın",
+        "phoneCountryListAria": "Ölkə siyahısı",
+        "phoneNoCountries": "Ölkə tapılmadı.",
+        "subjectLabel": "Mövzu",
+        "subjectPlaceholder": "Sifariş sorğusu",
+        "messageLabel": "Mesaj",
+        "messagePlaceholder": "Sizə necə kömək edə biləcəyimizi yazın...",
+        "send": "Mesaj göndər",
+        "sending": "Göndərilir..."
+      },
+      "feedback": {
+        "failed": "Mesajınızı göndərmək mümkün olmadı",
+        "success": "Mesajınız uğurla göndərildi."
+      },
+      "validation": {
+        "fullNameRequired": "Ad və soyad tələb olunur",
+        "fullNameTooLong": "Ad və soyad çox uzundur",
+        "emailRequired": "Düzgün e-poçt tələb olunur",
+        "emailTooLong": "E-poçt çox uzundur",
+        "subjectRequired": "Mövzu tələb olunur",
+        "subjectTooLong": "Mövzu çox uzundur",
+        "messageMin": "Mesaj minimum 8 simvol olmalıdır",
+        "messageTooLong": "Mesaj çox uzundur",
+        "phoneTooLong": "Telefon nömrəsi çox uzundur",
+        "companyTooLong": "Şirkət adı çox uzundur"
+      }
+    },
+    "faq": {
+      "badge": "Sual-cavab",
+      "title": "Tez-tez verilən suallar",
+      "items": [
+        {
+          "q": "Çatdırılma nə qədər vaxt aparır?",
+          "a": "Sifarişlərin əksəriyyəti yerləşmə və məhsul növündən asılı olaraq 2-4 iş günü ərzində çatdırılır."
+        },
+        {
+          "q": "Müştəri dəstəyi hər gün mövcuddurmu?",
+          "a": "Komandamız bazar ertəsindən şənbəyə kimi fəaliyyət göstərir və təcili sorğulara hər gün cavab verir."
+        },
+        {
+          "q": "Zədələnmiş bitkini geri qaytara bilərəm?",
+          "a": "Bəli. Bitki zədələnmiş gəlibsə, 24 saat ərzində foto ilə əlaqə saxlayın, sürətli dəyişdirmə dəstəyi verək."
+        },
+        {
+          "q": "Sifarişimi necə izləyə bilərəm?",
+          "a": "Sifarişi hesabınızdan və ya izləmə nömrəsi ilə izləmə səhifəmizdən izləyə bilərsiniz."
+        }
+      ]
+    },
+    "map": {
+      "iframeTitle": "GreenMind ünvan xəritəsi",
+      "addressLabel": "Mağaza ünvanı",
+      "addressValue": "GreenMind Studio, 28 May küçəsi, Bakı, Azərbaycan",
+      "visitNote": "Canlı konsultasiya və bitki styling dəstəyi üçün bizi ziyarət edin."
+    },
+    "cta": {
+      "eyebrow": "İlham axtarırsınız?",
+      "title": "Premium bitki kolleksiyalarımızı kəşf edin",
+      "subtitle": "Həyat tərzinizə uyğun yaşıllığı tapın və məkanınızı rahatlıqla dəyişin.",
+      "shopNow": "İndi al",
+      "contactSupport": "Dəstək ilə əlaqə"
+    }
+  },
+  "blog": {
+    "title": "Bloq",
+    "readMore": "Daha çox oxu",
+    "journal": "GreenMind Jurnalı",
+    "heading": "Bloq yazılarımız",
+    "subtitle": "GreenMind komandasından bitki qulluğu, dizayn ideyaları və mövsümi ilham.",
+    "noPosts": "Hələ dərc olunmuş bloq yazısı yoxdur. Zəhmət olmasa sonra yenidən yoxlayın.",
+    "fallbackCategory": "Ümumi",
+    "fallbackExcerpt": "Bu məqaləni tam bələdçi və praktiki məsləhətlər üçün oxuyun.",
+    "backToBlog": "Bloqa qayıt",
+    "postNotFound": "Bloq yazısı tapılmadı",
+    "fallbackAuthor": "GreenMind Komandası",
+    "byAuthor": "Müəllif: {author}"
+  },
+  "ordersPage": {
+    "title": "Sifarişlərim",
+    "orderPrefix": "Sifariş #{id}",
+    "status": "Status: {status}",
+    "empty": "Hələ sifarişiniz yoxdur."
+  },
+  "trackingPage": {
+    "loading": "İzləmə yüklənir...",
+    "title": "İzləmə {trackingNumber}",
+    "empty": "Hələ izləmə yeniləməsi yoxdur."
+  },
+  "notificationsPage": {
+    "markAsRead": "Oxundu kimi işarələ",
+    "empty": "Hələ bildiriş yoxdur."
+  },
+  "dashboard": {
+    "account": "Hesab",
+    "editProfile": "Profili redaktə et",
+    "editProfileDescription": "Şəklinizi, əlaqə məlumatlarınızı və qısa bio-nuzu cihazlar arasında sinxron saxlanacaq şəkildə yeniləyin.",
+    "orders": "Sifarişlər",
+    "wishlist": "İstək siyahısı",
+    "notifications": "Bildirişlər",
+    "addresses": "Ünvanlar",
+    "settings": "Ayarlar",
+    "payment": "Ödəniş",
+    "security": "Təhlükəsizlik",
+    "addAddress": "Ünvan əlavə et",
+    "newAddress": "Yeni ünvan",
+    "editAddress": "Ünvanı redaktə et",
+    "addCard": "Kart əlavə et",
+    "addPaymentCard": "Ödəniş kartı əlavə et",
+    "changePassword": "Şifrəni dəyiş",
+    "twoFactorAuth": "İki mərhələli doğrulama",
+    "recentActivity": "Son fəaliyyət",
+    "logout": "Çıxış",
+    "backHome": "Ana səhifəyə qayıt",
+    "openMenu": "Hesab menyusunu aç",
+    "settingsPageDescription": "Hesab seçimlərini, çıxış əməliyyatlarını və təhlükəsizliklə bağlı hərəkətləri idarə edin.",
+    "preferencesTitle": "Seçimlər",
+    "accountActionsTitle": "Hesab əməliyyatları",
+    "accountActionsDescription": "Bu cihazdan çıxış edin və lazım olduqda hesab sessiyanızı yeniləyin.",
+    "dangerZoneTitle": "Riskli zona",
+    "dangerZoneDescription": "Həssas əməliyyatlar qorunur. Hesab səviyyəli dəyişikliklər üçün dəstəyə müraciət edin.",
+    "ordersPageDescription": "Alışlarınızı izləyin, statusları yoxlayın və sifariş detallarına istənilən vaxt baxın.",
+    "wishlistPageDescription": "Sevdiyiniz məhsulları bir yerdə saxlayın və onları bir neçə saniyədə səbətə köçürün.",
+    "notificationsPageDescription": "Vacib yenilikləri yoxlayın və oxunma statusunu sürətlə idarə edin.",
+    "addressesPage": {
+      "description": "Daha sürətli checkout üçün çatdırılma ünvanlarını saxlayın və idarə edin.",
+      "loading": "Ünvanlar yüklənir...",
+      "addressRemoved": "Ünvan silindi",
+      "deleteFailed": "Ünvanı silmək alınmadı",
+      "tipsTitle": "Ünvan məsləhətləri",
+      "tipsDescription": "Checkout-u sürətləndirmək və səhvlərin qarşısını almaq üçün standart çatdırılma ünvanı təyin edin."
+    },
+    "paymentPage": {
+      "description": "Kartlarınızı təhlükəsiz şəkildə saxlayın və üstün ödəniş üsulunu seçin.",
+      "addCardHint": "Kart məlumatlarınız təhlükəsiz işlənir və yalnız maskalanmış məlumatlar göstərilir.",
+      "cardholderName": "Kart sahibinin adı",
+      "cardNumber16": "Kart nömrəsi (16 rəqəm)",
+      "expiryMonth": "Bitmə ayı",
+      "expiryYear": "Bitmə ili",
+      "month": "Ay",
+      "year": "İl",
+      "cvv": "CVV",
+      "setAsDefault": "Standart et",
+      "useFirstAtCheckout": "Checkout zamanı bu kart ilk seçim olacaq.",
+      "saving": "Yadda saxlanılır...",
+      "saveCard": "Kartı yadda saxla",
+      "loading": "Ödəniş üsulları yüklənir...",
+      "oauthOnlyNotice": "Sosial giriş etdiniz? Yenə də daha sürətli checkout üçün kart əlavə edə bilərsiniz.",
+      "noSavedCards": "Hələ yadda saxlanmış kart yoxdur",
+      "addCardToSpeed": "Gələcək ödənişləri sürətləndirmək üçün indi kart əlavə edin.",
+      "defaultLabel": "Standart",
+      "setDefault": "Standart et",
+      "remove": "Sil",
+      "securityTitle": "Ödəniş təhlükəsizliyi",
+      "securityDescription": "Kart məlumatları tokenləşdirilir və qorunur. Yadda saxlanmış üsulları istənilən vaxt silə bilərsiniz.",
+      "cardSaved": "Kart yadda saxlanıldı",
+      "cardSaveFailed": "Kartı yadda saxlamaq alınmadı",
+      "defaultUpdated": "Standart ödəniş üsulu yeniləndi",
+      "updateFailed": "Ödəniş üsulunu yeniləmək alınmadı",
+      "cardRemoved": "Kart silindi",
+      "removeFailed": "Kartı silmək alınmadı",
+      "loadFailed": "Ödəniş üsullarını yükləmək alınmadı"
+    },
+    "addressForm": {
+      "label": "Etiket",
+      "placeholderLabel": "Ev, İş və s.",
+      "defaultLabelHome": "Ev",
+      "fullName": "Ad Soyad",
+      "phone": "Telefon",
+      "phonePlaceholder": "50 123 45 67",
+      "country": "Ölkə",
+      "stateRegion": "Rayon/Region",
+      "city": "Şəhər",
+      "addressLine1": "Ünvan sətri 1",
+      "addressLine2Optional": "Ünvan sətri 2 (istəyə bağlı)",
+      "zipPostalCode": "Poçt indeksi",
+      "setDefaultShipping": "Standart çatdırılma ünvanı et",
+      "saving": "Yadda saxlanılır...",
+      "saveAddress": "Ünvanı yadda saxla",
+      "addAddress": "Ünvan əlavə et",
+      "addressUpdated": "Ünvan yeniləndi",
+      "addressAdded": "Ünvan əlavə olundu",
+      "saveFailed": "Ünvanı yadda saxlamaq alınmadı"
+    },
+    "preferences": {
+      "appearance": "Görünüş",
+      "theme": "Tema",
+      "themeLight": "Açıq",
+      "themeDark": "Qaranlıq",
+      "themeSystem": "Sistem",
+      "currency": "Valyuta",
+      "currencyUSD": "ABŞ Dolları",
+      "currencyTRY": "Türk Lirəsi",
+      "currencyAZN": "Azərbaycan Manatı",
+      "currencyRUB": "Rubl",
+      "notifications": "Bildirişlər",
+      "emailNotifications": "Email bildirişləri",
+      "emailNotificationsHint": "Hesab və fəaliyyət yeniliklərini email ilə alın.",
+      "marketingEmails": "Marketinq emailləri",
+      "marketingEmailsHint": "Endirim, kampaniya və məhsul elanlarını alın.",
+      "orderUpdates": "Sifariş yenilikləri",
+      "orderUpdatesHint": "Sifariş statusu dəyişəndə bildiriş alın.",
+      "saving": "Yadda saxlanılır...",
+      "savePreferences": "Seçimləri yadda saxla",
+      "saved": "Seçimlər yadda saxlandı",
+      "saveFailed": "Seçimləri yadda saxlamaq alınmadı"
+    },
+    "addressList": {
+      "emptyTitle": "Hələ ünvan yoxdur",
+      "emptySubtitle": "Checkout-u sürətləndirmək üçün ilk çatdırılma ünvanınızı əlavə edin.",
+      "defaultBadge": "Standart",
+      "edit": "Redaktə et",
+      "delete": "Sil"
+    },
+    "ordersList": {
+      "loading": "Sifarişlər yüklənir...",
+      "emptyTitle": "Hələ sifariş yoxdur",
+      "emptySubtitle": "Hələ sifariş verməmisiniz. Başlamaq üçün kataloqa baxın.",
+      "browsePlants": "Məhsullara bax",
+      "orderPrefix": "Sifariş #{id}",
+      "unknown": "Naməlum",
+      "shipped": "Göndərilib",
+      "itemsSingle": "{count} məhsul",
+      "itemsPlural": "{count} məhsul",
+      "viewDetails": "Detallara bax"
+    },
+    "wishlistSection": {
+      "removedSuccess": "İstək siyahısından silindi",
+      "updateFailed": "İstək siyahısını yeniləmək alınmadı",
+      "addedToCart": "Səbətə köçürüldü",
+      "addToCartFailed": "Məhsulu səbətə əlavə etmək alınmadı",
+      "emptyTitle": "İstək siyahınız boşdur",
+      "emptySubtitle": "Bəyəndiyiniz məhsulları saxlayın və istənilən vaxt geri dönün.",
+      "exploreProducts": "Məhsullara bax",
+      "noImage": "Şəkil yoxdur",
+      "inStock": "Stokda ({count})",
+      "outOfStock": "Stokda yoxdur",
+      "moveToCart": "Səbətə köçür",
+      "remove": "Sil"
+    },
+    "notificationList": {
+      "emptyTitle": "Bildiriş yoxdur",
+      "emptySubtitle": "Hamısı yenidir və oxunub.",
+      "markAllRead": "Hamısını oxunmuş et",
+      "delete": "Bildirşi sil"
+    },
+    "signedOut": "Hesabdan uğurla çıxıldı"
+  },
+  "notifications": {
+    "title": "Bildirişlər",
+    "unread": "{count} oxunmamış",
+    "refresh": "Yenilə",
+    "readAll": "Hamısını oxu",
+    "loading": "Bildirişlər yüklənir...",
+    "empty": "Hələ bildiriş yoxdur.",
+    "unreadLabel": "Oxunmamış",
+    "readLabel": "Oxunmuş",
+    "markRead": "Oxundu kimi işarələ",
+    "delete": "Bildirişi sil",
+    "viewAll": "Bütün bildirişlər",
+    "failedLoad": "Bildirişləri yükləmək mümkün olmadı",
+    "now": "indi"
+  },
+  "admin": {
+    "brand": "GreenMind",
+    "system": "Commerce OS",
+    "panel": "GreenMind Admin",
+    "controlBadge": "GreenMind Control",
+    "signInTitle": "Admin Girişi",
+    "secureAuthenticate": "Əməliyyatlara, inventar nəzarətinə və performans analitikasına çıxış üçün təhlükəsiz autentifikasiya.",
+    "email": "Email",
+    "password": "Şifrə",
+    "rememberMe": "Məni xatırla",
+    "forgotPassword": "Şifrəni unutdun?",
+    "incorrectCredentials": "Yanlış giriş məlumatı. Zəhmət olmasa yenidən cəhd edin.",
+    "signIn": "Giriş",
+    "signingIn": "Daxil olunur...",
+    "searchPlaceholder": "Məhsul, sifariş, müştəri axtar...",
+    "manageProducts": "Məhsulları idarə et",
+    "dashboard": "Panel",
+    "overview": "Ümumi baxış",
+    "products": "Məhsullar",
+    "orders": "Sifarişlər",
+    "customers": "Müştərilər",
+    "inventory": "Anbar",
+    "contact": "Əlaqə mesajları",
+    "blog": "Bloq",
+    "categories": "Kateqoriyalar",
+    "reviews": "Rəylər",
+    "settings": "Ayarlar",
+    "analytics": "Analitika",
+    "messages": "Mesajlar",
+    "orderDetail": "Sifariş detalı",
+    "createProduct": "Məhsul yarat",
+    "createBlogPost": "Bloq yazısı yarat",
+    "editBlogPost": "Bloq yazısını redaktə et",
+    "logout": "Çıxış"
+    ,
+    "recentActivity": "Son fəaliyyət",
+    "liveUpdates": "Canlı yeniliklər",
+    "noRecentActivity": "Hələ son fəaliyyət yoxdur.",
+    "pendingActions": "Gözləyən əməliyyatlar",
+    "pendingActionsDesc": "Gələn günlər üçün gözləyən əməliyyatlar",
+    "noPendingActions": "Gözləyən əməliyyat yoxdur",
+    "viewAll": "Hamısını göstər",
+    "settingsPage": {
+      "title": "Ayarlar",
+      "subtitle": "Profil, bildirişlər, təhlükəsizlik və panel seçimlərini idarə edin.",
+      "profileTitle": "Profil ayarları",
+      "fullName": "Ad Soyad",
+      "email": "Email",
+      "notificationsTitle": "Bildiriş ayarları",
+      "orderUpdates": "Sifariş yeniləmələri",
+      "orderUpdatesHint": "Yeni və yenilənmiş sifarişlər üçün bildiriş alın.",
+      "stockAlerts": "Stok xəbərdarlıqları",
+      "stockAlertsHint": "Azalan stok üçün bildiriş alın.",
+      "themeTitle": "Tema ayarları",
+      "themeHint": "GreenMind Admin-in panel, analitika və ayarlarda necə göründüyünü seçin.",
+      "themeLight": "Açıq",
+      "themeSystem": "Sistem",
+      "themeDark": "Qaranlıq",
+      "themeSystemHelp": "Sistem rejimi OS/brauzer seçiminizi izləyir və yenidən yükləmədə sinxron qalır.",
+      "displayCurrency": "Göstərilən valyuta",
+      "securityTitle": "Təhlükəsizlik ayarları",
+      "currentPassword": "Cari şifrə",
+      "newPassword": "Yeni şifrə",
+      "updatePassword": "Şifrəni yenilə",
+      "savePreferences": "Seçimləri yadda saxla",
+      "saving": "Yadda saxlanılır...",
+      "errors": {
+        "saveFailed": "Ayarları yadda saxlamaq alınmadı",
+        "passwordFailed": "Şifrəni yeniləmək alınmadı"
+      },
+      "passwordUpdated": "Şifrə yeniləndi"
+    },
+    "shared": {
+      "search": "Axtar",
+      "filter": "Filtr",
+      "filterByStatus": "Statusa görə filtr",
+      "allStatuses": "Bütün statuslar",
+      "save": "Yadda saxla",
+      "saveChanges": "Dəyişiklikləri yadda saxla",
+      "saving": "Yadda saxlanılır...",
+      "cancel": "Ləğv et",
+      "delete": "Sil",
+      "deleting": "Silinir...",
+      "edit": "Redaktə et",
+      "update": "Yenilə",
+      "updating": "Yenilənir...",
+      "updated": "Yeniləndi",
+      "create": "Yarat",
+      "creating": "Yaradılır...",
+      "submit": "Təsdiqlə",
+      "view": "Bax",
+      "viewAll": "Hamısını göstər",
+      "retry": "Yenidən cəhd et",
+      "back": "Geri",
+      "open": "Aç",
+      "status": "Status",
+      "action": "Əməliyyat",
+      "category": "Kateqoriya",
+      "sku": "SKU",
+      "size": "Ölçü",
+      "stock": "Stok",
+      "customer": "Müştəri",
+      "product": "Məhsul",
+      "general": "Ümumi",
+      "yes": "Bəli",
+      "no": "Xeyr",
+      "now": "indi",
+      "archive": "Arxivlə",
+      "vsPreviousPeriod": "əvvəlki dövrə nisbətən"
+    },
+    "statuses": {
+      "active": "Aktiv",
+      "inactive": "Qeyri-aktiv",
+      "pending": "Gözləmədə",
+      "delivered": "Çatdırılıb",
+      "processing": "Emalda",
+      "cancelled": "Ləğv edilib",
+      "draft": "Qaralama",
+      "published": "Yayımlanıb",
+      "inStock": "Stokda var",
+      "lowStock": "Az stok",
+      "outOfStock": "Stokda yoxdur",
+      "new": "Yeni",
+      "read": "Oxunub",
+      "replied": "Cavablanıb",
+      "archived": "Arxivlənib",
+      "featured": "Seçilmiş"
+    },
+    "dashboardHeader": {
+      "title": "Panel",
+      "subtitle": "Gəlir, sifariş vəziyyəti, müştəri artımı və stok siqnallarını bir yerdə izləyin.",
+      "last30Days": "Son 30 gün"
+    },
+    "revenueChart": {
+      "title": "Satış və Gəlir Trendi",
+      "subtitle": "Real sifarişlər üzrə gündəlik performans və dinamika",
+      "range7d": "7G",
+      "range30d": "30G",
+      "revenue": "Gəlir",
+      "orders": "Sifarişlər",
+      "empty": "Bu aralıqda hələ ödənilmiş, emalda, göndərilmiş və ya çatdırılmış sifariş yoxdur."
+    },
+    "weeklyPerformance": {
+      "title": "Həftəlik Statistika",
+      "subtitle": "Bu həftə üzrə əməliyyat performansı",
+      "strongerThanLastWeek": "Keçən həftədən daha güclü"
+    },
+    "categoryDistribution": {
+      "title": "Kateqoriya Bölgüsü",
+      "subtitle": "Kataloq payı və satış qarışığı",
+      "empty": "Hələ kateqoriya məlumatı yoxdur."
+    },
+    "ordersTable": {
+      "title": "Son Sifarişlər",
+      "subtitle": "Ən son əməliyyatlar və sürətli aksiyalar",
+      "quickPreview": "Sifariş detal önbaxışı və sürətli status konteksti.",
+      "updateStatus": "Statusu yenilə",
+      "chooseStatus": "Status seçin",
+      "shipped": "Göndərilib",
+      "deleteOrder": "Sifarişi sil",
+      "columns": {
+        "orderId": "Sifariş ID",
+        "customer": "Müştəri",
+        "status": "Status",
+        "total": "Məbləğ",
+        "date": "Tarix",
+        "actions": "Əməliyyatlar"
+      }
+    },
+    "ordersPage": {
+      "title": "Sifarişlər",
+      "subtitle": "Bütün müştəri sifarişlərini izləyin, filtrləyin və yeniləyin.",
+      "searchPlaceholder": "Sifariş ID / müştəri axtar",
+      "deleteAll": "Bütün sifarişləri sil",
+      "confirmDeleteAll": "Bütün sifarişlər silinsin? Bu əməliyyat geri qaytarılmır.",
+      "confirmDeleteOne": "{id} sifarişi silinsin?",
+      "deletedAll": "Bütün sifarişlər silindi",
+      "deletedOne": "Sifariş silindi",
+      "loading": "Sifarişlər yüklənir...",
+      "empty": "Sifariş tapılmadı.",
+      "filters": {
+        "all": "Hamısı",
+        "pending": "Gözləmədə",
+        "processing": "Emalda",
+        "delivered": "Çatdırılıb",
+        "cancelled": "Ləğv edilib"
+      },
+      "errors": {
+        "load": "Sifarişləri yükləmək alınmadı",
+        "deleteAll": "Sifarişləri silmək alınmadı",
+        "deleteOne": "Sifarişi silmək alınmadı"
+      }
+    },
+    "productsPage": {
+      "badge": "Kataloq İdarəetməsi",
+      "title": "Məhsullar",
+      "subtitle": "Stok, görünürlük və məhsul həyat dövrünü cədvəl üzərindən idarə edin.",
+      "newProduct": "Yeni məhsul",
+      "searchPlaceholder": "Məhsul axtar",
+      "category": "Kateqoriya",
+      "allCategories": "Bütün kateqoriyalar",
+      "status": "Status",
+      "allStatuses": "Bütün statuslar",
+      "active": "Aktiv",
+      "draft": "Qaralama",
+      "lowStock": "Az stok",
+      "image": "Şəkil",
+      "name": "Ad",
+      "price": "Qiymət",
+      "stock": "Stok",
+      "actions": "Əməliyyatlar",
+      "loading": "Məhsullar yüklənir...",
+      "empty": "Məhsul tapılmadı.",
+      "general": "Ümumi",
+      "confirmDelete": "Bu məhsul silinsin?",
+      "deleted": "Məhsul silindi",
+      "errors": {
+        "load": "Məhsulları yükləmək alınmadı",
+        "delete": "Məhsulu silmək alınmadı"
+      },
+      "createTitle": "Məhsul yarat",
+      "createDescription": "Media, qiymət və yayım nəzarətləri ilə yeni məhsul kartı yaradın.",
+      "editTitle": "Məhsulu redaktə et",
+      "editDescription": "Məhsul mediasını, variantları, qiyməti və yayım nəzarətlərini yeniləyin.",
+      "saveProduct": "Məhsulu yadda saxla",
+      "saveChanges": "Dəyişiklikləri yadda saxla",
+      "errorsEdit": {
+        "load": "Məhsul məlumatlarını yükləmək alınmadı",
+        "details": "Məhsul detalları yüklənmədi",
+        "invalidId": "Yanlış məhsul ID"
+      }
+    },
+    "productForm": {
+      "badge": "Məhsul Qurucu Studiyası",
+      "back": "Geri",
+      "name": "Məhsul adı",
+      "namePlaceholder": "Monstera Deliciosa",
+      "slug": "Slug",
+      "slugPlaceholder": "monstera-deliciosa",
+      "generate": "Yarat",
+      "category": "Kateqoriya",
+      "chooseCategory": "Kateqoriya seçin",
+      "noCategories": "Kateqoriya tapılmadı",
+      "shortDescription": "Qısa təsvir",
+      "shortDescriptionPlaceholder": "Qısa giriş",
+      "description": "Tam təsvir",
+      "descriptionPlaceholder": "Məhsul təsviri yazın...",
+      "tags": "Teqlər",
+      "tagsPlaceholder": "Indoor, Home, Plants",
+      "tagsHint": "Filtrləmə və merchandising üçün vergüllə ayrılmış teqlər.",
+      "updated": "Məhsul uğurla yeniləndi",
+      "created": "Məhsul uğurla yaradıldı",
+      "uploadedCount": "{count} şəkil yükləndi",
+      "uploadedCountPlural": "{count} şəkil yükləndi",
+      "errors": {
+        "update": "Məhsulu yeniləmək alınmadı",
+        "create": "Məhsulu yaratmaq alınmadı",
+        "upload": "Şəkil yükləmə alınmadı"
+      },
+      "unsaved": "Yadda saxlanmamış dəyişikliklər var.",
+      "noUnsaved": "Yadda saxlanmamış dəyişiklik yoxdur.",
+      "variants": {
+        "title": "Ölçülər və variantlar",
+        "subtitle": "Ölçü üzrə qiymət, stok, SKU və mövcudluğu tənzimləyin.",
+        "add": "Variant əlavə et",
+        "variant": "Variant {index}",
+        "size": "Ölçü",
+        "sizeOptions": {
+          "s": "Kiçik (S)",
+          "m": "Orta (M)",
+          "l": "Böyük (L)",
+          "xl": "Əlavə böyük (XL)"
+        },
+        "selectSize": "Ölçü seçin",
+        "price": "Qiymət",
+        "discount": "Endirim",
+        "stock": "Stok",
+        "sku": "SKU",
+        "auto": "Avto",
+        "state": "Vəziyyət",
+        "default": "Defolt",
+        "active": "Aktiv"
+      },
+      "images": {
+        "title": "Məhsul şəkilləri",
+        "subtitle": "Maksimum 4 şəkil yükləyin və əsas vizual seçin.",
+        "uploadTitle": "Məhsul şəkillərini yüklə",
+        "uploadHint": "PNG, JPG, WebP, GIF - hər biri max 10MB (max 4 şəkil)",
+        "upload": "Şəkil yüklə",
+        "uploading": "Yüklənir...",
+        "primaryImage": "Əsas şəkil URL",
+        "primary": "Əsas: {url}",
+        "previewTitle": "Şəkil önbaxış",
+        "previewAlt": "Önbaxış",
+        "productImageAlt": "Məhsul şəkli {index}"
+      },
+      "sidebar": {
+        "status": "Status",
+        "selectStatus": "Status seçin",
+        "active": "Aktiv",
+        "draft": "Qaralama",
+        "archived": "Arxiv",
+        "bestSeller": "Ən çox satılan",
+        "bestSellerHint": "Bu məhsulu ana səhifədə best seller bölməsində göstər.",
+        "featured": "Seçilmiş məhsul",
+        "featuredHint": "Ana səhifə bölmələrində vurğula.",
+        "saving": "Yadda saxlanılır...",
+        "loading": "Yüklənir..."
+      }
+    },
+    "customersPage": {
+      "badge": "Müştəri İntellekti",
+      "title": "Müştərilər",
+      "subtitle": "Hesab artımını, müştəri qeydlərini və aktivlik göstəricilərini izləyin.",
+      "searchPlaceholder": "Müştəri axtar",
+      "unknown": "Naməlum",
+      "empty": "Müştəri tapılmadı.",
+      "columns": {
+        "customer": "Müştəri",
+        "email": "Email",
+        "joined": "Qoşulub",
+        "status": "Status",
+        "actions": "Əməliyyatlar"
+      },
+      "errors": {
+        "load": "Müştəriləri yükləmək alınmadı"
+      }
+    },
+    "inventoryPage": {
+      "title": "Anbar",
+      "subtitle": "Bütün məhsul kataloqu üzrə real vaxt stok səviyyəsini idarə edin.",
+      "searchPlaceholder": "Məhsul adı və ya SKU ilə axtar",
+      "totalProducts": "Ümumi məhsul",
+      "tableTitle": "Anbar cədvəli",
+      "updateStock": "Stoku yenilə",
+      "empty": "Mövcud filtr və axtarış üçün anbar məlumatı tapılmadı.",
+      "columns": {
+        "image": "Şəkil",
+        "productName": "Məhsul adı",
+        "sku": "SKU",
+        "category": "Kateqoriya",
+        "totalStock": "Ümumi stok",
+        "variantStock": "Variant stok / ölçülər",
+        "lowStockThreshold": "Az stok həddi",
+        "status": "Status",
+        "actions": "Əməliyyatlar"
+      },
+      "modal": {
+        "title": "Variant stokunu yenilə",
+        "description": "Variant stokunu yeniləyin.",
+        "descriptionWithName": "{name} üçün ölçü üzrə stoku yeniləyin.",
+        "thresholdPlaceholder": "Hədd daxil edin",
+        "variants": "Variantlar",
+        "noSku": "SKU yoxdur",
+        "stockPlaceholder": "Stok"
+      },
+      "errors": {
+        "load": "Anbarı yükləmək alınmadı",
+        "updateStock": "Stoku yeniləmək alınmadı",
+        "invalidThreshold": "Az stok həddi mənfi olmayan rəqəm olmalıdır.",
+        "invalidVariantStock": "Hər variant stok dəyəri mənfi olmayan rəqəm olmalıdır."
+      }
+    },
+    "messagesPage": {
+      "inbox": "Gələnlər",
+      "title": "Əlaqə Mesajları",
+      "subtitle": "Gələn mesajları nəzərdən keçirin və dəstək axınını nizamlı saxlayın.",
+      "searchPlaceholder": "Göndərən, email, mövzu axtar",
+      "total": "Cəmi",
+      "loading": "Mesajlar yüklənir...",
+      "empty": "Əlaqə mesajı tapılmadı.",
+      "confirmDelete": "Bu mesaj silinsin?",
+      "deleted": "Mesaj silindi",
+      "markRead": "Oxundu kimi işarələ",
+      "reply": "Cavabla",
+      "columns": {
+        "sender": "Göndərən",
+        "email": "Email",
+        "subject": "Mövzu",
+        "date": "Tarix",
+        "status": "Status",
+        "actions": "Əməliyyatlar"
+      },
+      "details": {
+        "title": "Mesaj detalları",
+        "id": "Mesaj ID: {id}",
+        "openHint": "Tam məzmun üçün mesaj açın.",
+        "notLoaded": "Mesaj yüklənmədi.",
+        "phone": "Telefon",
+        "company": "Şirkət",
+        "message": "Mesaj",
+        "submitted": "Göndərilib"
+      },
+      "errors": {
+        "load": "Əlaqə mesajlarını yükləmək alınmadı",
+        "loadDetail": "Mesaj detalları yüklənmədi",
+        "updateStatus": "Statusu yeniləmək alınmadı",
+        "delete": "Mesajı silmək alınmadı"
+      }
+    },
+    "blogPage": {
+      "badge": "Məzmun İdarəetməsi",
+      "title": "Bloq Yazıları",
+      "subtitle": "Vitrin bloq məzmununu bir cədvəldən yaradın, redaktə edin, yayımlayın və arxivləyin.",
+      "newPost": "Yeni yazı",
+      "searchPlaceholder": "Başlıq, xülasə, teq üzrə axtar",
+      "status": "Status",
+      "allStatuses": "Bütün statuslar",
+      "published": "Yayımlanıb",
+      "draft": "Qaralama",
+      "total": "Cəmi",
+      "summaryPublished": "Yayımlanıb",
+      "summaryDraft": "Qaralama",
+      "cover": "Qapaq",
+      "tableTitle": "Başlıq",
+      "category": "Kateqoriya",
+      "author": "Müəllif",
+      "publishedAt": "Yayım tarixi",
+      "actions": "Əməliyyatlar",
+      "loading": "Bloq yazıları yüklənir...",
+      "empty": "Bloq yazısı tapılmadı.",
+      "general": "Ümumi",
+      "defaultAuthor": "GreenMind Komandası",
+      "confirmDelete": "Bu bloq yazısı silinsin?",
+      "deleted": "Bloq yazısı silindi",
+      "errors": {
+        "load": "Bloq yazılarını yükləmək alınmadı",
+        "delete": "Yazını silmək alınmadı",
+        "status": "Statusu yeniləmək alınmadı"
+      },
+      "postPublished": "Yazı yayımlandı",
+      "postUnpublished": "Yazı qaralamaya qaytarıldı",
+      "publish": "Yayımla",
+      "unpublish": "Yayımdan çıxar"
+    },
+    "blogForm": {
+      "badge": "Məzmun İdarəetməsi",
+      "previewPost": "Yazıya bax",
+      "title": "Başlıq",
+      "titlePlaceholder": "Indoor sukkulentlərə necə qulluq etməli",
+      "slug": "Slug",
+      "slugPlaceholder": "indoor-sukkulentlere-nece-qulluq-etmeli",
+      "excerpt": "Xülasə",
+      "excerptPlaceholder": "Kart və önbaxış üçün qısa təsvir.",
+      "content": "Tam məzmun",
+      "contentPlaceholder": "Bloq məqaləsinin tam mətnini yazın.",
+      "coverImage": "Qapaq şəkli URL",
+      "coverImagePlaceholder": "https://images.example.com/blog-cover.jpg",
+      "uploading": "Yüklənir...",
+      "uploadCover": "Qapaq yüklə",
+      "coverUploaded": "Qapaq şəkli yükləndi",
+      "coverPreviewAlt": "Bloq qapağı önbaxış",
+      "noCover": "Qapaq şəkli seçilməyib",
+      "category": "Kateqoriya",
+      "categoryPlaceholder": "Bitki Baxımı",
+      "author": "Müəllif",
+      "authorPlaceholder": "GreenMind Komandası",
+      "tags": "Teqlər (vergüllə)",
+      "tagsPlaceholder": "sukkulent, beginner, watering",
+      "status": "Status",
+      "selectStatus": "Status seçin",
+      "publishDate": "Yayım tarixi",
+      "seoTitle": "SEO başlıq (opsional)",
+      "seoTitlePlaceholder": "Axtarış motorları üçün optimallaşdırılmış başlıq",
+      "seoDescription": "SEO təsvir (opsional)",
+      "seoDescriptionPlaceholder": "Axtarış nəticəsi üçün optimallaşdırılmış qısa mətn",
+      "saveDraft": "Qaralamanı saxla",
+      "publishPost": "Yazını yayımla",
+      "createTitle": "Bloq yazısı yarat",
+      "createDescription": "Yeni məqalə hazırlayın və indi yayımlamaq və ya qaralama saxlamaq qərarı verin.",
+      "editTitle": "Bloq yazısını redaktə et",
+      "editDescription": "Məqalə məzmununu, metadata-nı və yayım statusunu yeniləyin.",
+      "updateAndPublish": "Yenilə və yayımla",
+      "errors": {
+        "titleRequired": "Başlıq mütləqdir",
+        "contentRequired": "Məzmun mütləqdir",
+        "save": "Bloq yazısını saxlamaq alınmadı",
+        "upload": "Şəkil yükləmək alınmadı",
+        "load": "Bloq yazısı məlumatını yükləmək alınmadı",
+        "invalidId": "Yanlış bloq yazısı ID"
+      },
+      "savedDraft": "Bloq yazısı qaralama kimi saxlandı",
+      "savedPublished": "Bloq yazısı yayımlandı"
+    },
+    "categoriesPage": {
+      "title": "Kateqoriyalar",
+      "subtitle": "Məhsulları kateqoriyalara bölərək kataloqu daha yaxşı idarə edin.",
+      "createCategory": "Kateqoriya yarat",
+      "createDescription": "Kataloq strukturunu yaxşılaşdırmaq üçün yeni kateqoriya yaradın.",
+      "searchPlaceholder": "Ad, slug, təsvir üzrə axtar",
+      "clearEmpty": "Boşları təmizlə",
+      "noDescription": "Təsvir yoxdur",
+      "hidden": "Gizli",
+      "created": "Kateqoriya yaradıldı",
+      "deleted": "Kateqoriya silindi",
+      "visible": "Kateqoriya görünən oldu",
+      "featuredOn": "Kateqoriya seçilmiş kimi işarələndi",
+      "featuredOff": "Kateqoriya seçilmişdən çıxarıldı",
+      "confirmDelete": "Bu kateqoriya silinsin?",
+      "confirmDeleteEmpty": "Məhsulu olmayan bütün kateqoriyalar silinsin?",
+      "deletedEmpty": "{count} boş kateqoriya silindi",
+      "noEmpty": "Silinəcək boş kateqoriya yoxdur",
+      "skippedWithProducts": "{count} kateqoriya məhsul bağlı olduğu üçün saxlanıldı",
+      "loading": "Kateqoriyalar yüklənir...",
+      "emptyTitle": "Hələ kateqoriya yoxdur",
+      "emptySubtitle": "Məhsulları təşkil etmək üçün ilk kateqoriyanızı yaradın.",
+      "columns": {
+        "category": "Kateqoriya",
+        "status": "Status",
+        "featured": "Seçilmiş",
+        "products": "Məhsullar",
+        "updated": "Yenilənib",
+        "actions": "Əməliyyatlar"
+      },
+      "form": {
+        "name": "Kateqoriya adı",
+        "namePlaceholder": "Indoor Plants",
+        "slug": "Slug",
+        "slugPlaceholder": "indoor-plants",
+        "icon": "İkon / Emoji",
+        "status": "Status",
+        "selectStatus": "Status seçin",
+        "description": "Təsvir",
+        "descriptionPlaceholder": "Bu kateqoriya üçün qısa təsvir.",
+        "image": "Miniatür URL (opsional)",
+        "featured": "Seçilmiş kateqoriya",
+        "featuredHint": "Əsas görünüşlərdə bu kateqoriyanı vurğulayın."
+      },
+      "errors": {
+        "load": "Kateqoriyaları yükləmək alınmadı",
+        "create": "Kateqoriyanı yaratmaq alınmadı",
+        "delete": "Kateqoriyanı silmək alınmadı",
+        "cleanEmpty": "Boş kateqoriyaları təmizləmək alınmadı",
+        "update": "Kateqoriyanı yeniləmək alınmadı"
+      }
+    },
+    "reviewsPage": {
+      "badge": "Müştəri Rəyi",
+      "title": "Rəylər",
+      "subtitle": "İctimai rəyləri moderasiya edin və məhsul keyfiyyətini qoruyun.",
+      "pendingInView": "Bu görünüşdə gözləmədə: {count}",
+      "empty": "Rəy tapılmadı.",
+      "filters": {
+        "all": "Bütün rəylər",
+        "pending": "Gözləmədə",
+        "approved": "Təsdiqlənib",
+        "rejected": "Rədd edilib"
+      },
+      "actions": {
+        "approve": "Təsdiqlə",
+        "reject": "Rədd et",
+        "pending": "Gözləmədə",
+        "delete": "Sil"
+      },
+      "errors": {
+        "load": "Rəyləri yükləmək alınmadı",
+        "update": "Rəy statusunu yeniləmək alınmadı",
+        "delete": "Rəyi silmək alınmadı"
+      }
+    },
+    "analyticsPage": {
+      "title": "Analitika Mərkəzi",
+      "subtitle": "Gəlir performansı, konversiya keyfiyyəti və kataloq artımı göstəriciləri.",
+      "liveSync": "Canlı sinxron",
+      "cards": {
+        "delivered": "Çatdırılıb",
+        "cancelled": "Ləğv edilib",
+        "catalogSize": "Kataloq həcmi",
+        "lowStockTrend": "{count} az stok"
+      },
+      "ordersValue": "{count} sifariş",
+      "orderStatusAnalytics": "Sifariş status analitikası",
+      "orderStatusSubtitle": "Çatdırılma mərhələləri üzrə bölgü",
+      "performanceComparison": "Performans müqayisəsi",
+      "monthOverMonth": "Aydan-aya",
+      "revenue": "Gəlir",
+      "revenueGrowth": "{value}% artım",
+      "conversion": "Konversiya",
+      "conversionPts": "{value} bənd",
+      "catalogGrowth": "Kataloq artımı",
+      "newListings": "{value}% yeni elan",
+      "customerBase": "Müştəri bazası",
+      "bestSellingCategories": "Ən çox satılan kateqoriyalar",
+      "bestSellingCategoriesSubtitle": "Kateqoriya dinamikası və payı",
+      "comparativeSnapshot": "Müqayisəli görünüş",
+      "crossMetricView": "Kəsişən metrik görünüş",
+      "snapshot": {
+        "totalRevenue": "Ümumi gəlir",
+        "totalOrders": "Ümumi sifarişlər",
+        "newUsers30d": "Yeni istifadəçilər (30g)",
+        "lowStock": "Az stok",
+        "needsAttention": "Diqqət tələb olunur",
+        "healthy": "Normal"
+      },
+      "errors": {
+        "load": "Analitikanı yükləmək alınmadı"
+      }
+    },
+    "topProducts": "Ən Çox Satılan Məhsullar",
+    "thisWeek": "Bu həftə",
+    "salesShort": "satış",
+    "noTopProducts": "Hələ top məhsul yoxdur.",
+    "recentUsers": "Son İstifadəçilər",
+    "newestFirst": "Ən yenilər əvvəl",
+    "noRecentUsers": "Son istifadəçi yoxdur",
+    "dashboardPage": {
+      "kpis": {
+        "totalSales": "Ümumi satış",
+        "orders": "Sifarişlər",
+        "revenue": "Gəlir",
+        "users": "İstifadəçilər",
+        "products": "Məhsullar",
+        "conversion": "Konversiya",
+        "usersTrend": "{count} yeni (30g)",
+        "productsTrend": "{count} az stok",
+        "conversionTrend": "{value} bənd"
+      },
+      "pendingOpen": "{count} açıq",
+      "orderMomentum": "Sifariş dinamikası",
+      "orderMomentumSubtitle": "Çatdırılmış və aktiv sifarişlər üzrə trend",
+      "orderMomentumValue": "{count} çatdırılıb",
+      "fulfillment": "%{value} icra",
+      "pendingActionsSubtitle": "Canlı məlumatlardan əməliyyat növbəsi",
+      "lowStockAlerts": "Az stok siqnalları",
+      "flagged": "{count} işarələnib",
+      "stockLeft": "{count} qalıb",
+      "inventoryHealthy": "Anbar səviyyələri normaldır.",
+      "noRecentOrders": "Hələ son sifariş yoxdur.",
+      "errors": {
+        "load": "Panel məlumatları yüklənmədi"
+      }
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "saveChanges": "Dəyişiklikləri yadda saxla"
+  },
+  "termsPage": {
+    "badge": "Hüquqi",
+    "title": "İstifadə şərtləri",
+    "subtitle": "Bu şərtlər GreenMind xidmətlərindən necə istifadə ediləcəyini izah edir. Siyasətimizi həm müştərilərimizi, həm də brend icmamızı qorumaq üçün aydın və ədalətli saxlayırıq.",
+    "sections": [
+      {
+        "title": "1. Şərtlərin qəbulu",
+        "text": "GreenMind xidmətlərindən istifadə etməklə bu şərtləri və əlaqəli siyasətləri qəbul etmiş olursunuz. Razı deyilsinizsə, platformadan istifadə etməyin."
+      },
+      {
+        "title": "2. Sifarişlər və ödənişlər",
+        "text": "Bütün sifarişlər mövcudluq və təsdiqdən asılıdır. Qiymətlər əvvəlcədən xəbərdarlıq edilmədən dəyişə bilər, lakin təsdiqlənmiş sifarişlər checkout zamanı göstərilən qiyməti saxlayır."
+      },
+      {
+        "title": "3. Çatdırılma",
+        "text": "Çatdırılma müddətləri təxminidir və məkan, hava şəraiti və logistika əməliyyatlarına görə dəyişə bilər. Aktiv göndərişlər üçün izləmə yeniləmələri təqdim edirik."
+      },
+      {
+        "title": "4. Qaytarılma və dəstək",
+        "text": "Məhsulla bağlı problem olduqda sifariş detalları ilə dəstəyə yazın. Müraciətləri ədalətli şəkildə qiymətləndirir və qaytarılma siyasətimizə uyğun həll təqdim edirik."
+      },
+      {
+        "title": "5. İstifadəçi davranışı",
+        "text": "İstifadəçilər dəqiq məlumat təqdim etməli, GreenMind sayt və xidmətlərində təhqiramiz, saxta və ya zərərli fəaliyyətdən çəkinməlidir."
+      },
+      {
+        "title": "6. Əqli mülkiyyət",
+        "text": "GreenMind-dəki bütün brend materialları, məhsul media faylları və məzmun tətbiq olunan əqli mülkiyyət qanunları ilə qorunur və icazəsiz təkrar istifadə oluna bilməz."
+      }
+    ]
+  },
+  "dashboardHome": {
+    "signedOut": "Hesabdan uğurla çıxıldı",
+    "loading": "Paneliniz yüklənir...",
+    "userFallbackName": "İstifadəçi",
+    "roleAdmin": "Admin",
+    "roleMember": "Üzv",
+    "quickActions": {
+      "heading": "Sürətli əməliyyatlar",
+      "ordersTitle": "Sifarişlərim",
+      "ordersDescription": "Göndərişləri və sifariş tarixçəsini izləyin.",
+      "wishlistTitle": "İstək siyahısı",
+      "wishlistDescription": "Bəyəndiyiniz məhsulları sonrakı üçün saxlayın.",
+      "notificationsTitle": "Bildirişlər",
+      "notificationsDescription": "Çatdırılma yeniləmələri və üzv bildirişləri.",
+      "settingsTitle": "Ayarlar",
+      "settingsDescription": "Profil, seçimlər və e-poçt.",
+      "addressesTitle": "Ünvanlar",
+      "addressesDescription": "Çatdırılma və hesab ünvanları.",
+      "paymentTitle": "Ödəniş",
+      "paymentDescription": "Daha sürətli checkout üçün saxlanmış kartlar.",
+      "securityTitle": "Təhlükəsizlik",
+      "securityDescription": "Şifrə və giriş təhlükəsizliyi."
+    },
+    "accountSessionTitle": "Hesab və sessiya",
+    "accountSessionText": "Giriş üsulunuzu, çatdırılma ünvanlarınızı və əlaqə seçimlərinizi idarə edin. Çıxış bu cihazdakı sessiyanızı bitirir.",
+    "notificationSettings": "Bildiriş ayarları",
+    "logout": "Çıxış",
+    "errors": {
+      "couldNotLoadDashboard": "Dashboard məlumatını yükləmək mümkün olmadı"
+    },
+    "header": {
+      "yourSpace": "Sizin məkanınız",
+      "welcome": "Yenidən xoş gəldiniz, {name}",
+      "description": "Sifarişləri, saxlanmış seçimləri və hesab ayarlarını bir sakit paneldə idarə edin.",
+      "status": "Status",
+      "activeMember": "Aktiv üzv"
+    },
+    "profile": {
+      "memberSince": "Üzvdür: {date}",
+      "accountLabel": "GREENMIND hesabı",
+      "editProfile": "Profili redaktə et"
+    },
+    "stats": {
+      "totalOrders": "Ümumi sifariş",
+      "activeOrders": "Aktiv sifariş",
+      "savedItems": "Saxlanmış məhsul",
+      "notifications": "Bildirişlər"
+    },
+    "orders": {
+      "title": "Son sifarişlər",
+      "viewAll": "Hamısına bax",
+      "columns": {
+        "order": "Sifariş",
+        "status": "Status",
+        "total": "Məbləğ",
+        "date": "Tarix"
+      },
+      "loading": "Son sifarişlər yüklənir...",
+      "error": "Son sifarişləri yükləmək mümkün olmadı.",
+      "empty": "Hələ sifariş yoxdur.",
+      "details": "Detallar"
+    },
+    "notifications": {
+      "title": "Yeniləmələr",
+      "openInbox": "Gələnlər qutusunu aç",
+      "loading": "Yeniləmələr yüklənir...",
+      "error": "Yeniləmələri yükləmək mümkün olmadı.",
+      "empty": "Yeni yeniləmə yoxdur."
+    },
+    "profileCompletion": {
+      "title": "Profilin tamamlanması",
+      "ariaLabel": "Profilin tamamlanması",
+      "helperText": "Hesab təcrübənizi yaxşılaşdırmaq üçün profilinizi tamamlayın.",
+      "stepsLeftSingle": "Profilinizi tamamlamaq üçün {count} addım qalıb",
+      "stepsLeftPlural": "Profilinizi tamamlamaq üçün {count} addım qalıb",
+      "complete": "Profil tamamlandı",
+      "fields": {
+        "profilePhoto": "Profil şəkli əlavə et",
+        "fullName": "Ad soyad əlavə et",
+        "email": "Email əlavə et",
+        "phoneNumber": "Telefon nömrəsi əlavə et",
+        "dateOfBirth": "Doğum tarixi əlavə et",
+        "country": "Ölkə əlavə et",
+        "city": "Şəhər əlavə et",
+        "address": "Ünvan əlavə et"
+      }
+    },
+    "profileForm": {
+      "updated": "Profil yeniləndi",
+      "saving": "Yadda saxlanılır...",
+      "saveChanges": "Dəyişiklikləri yadda saxla",
+      "errors": {
+        "save": "Yadda saxlamaq mümkün olmadı"
+      },
+      "fields": {
+        "fullName": "Ad soyad",
+        "email": "Email",
+        "phone": "Telefon",
+        "dateOfBirth": "Doğum tarixi",
+        "country": "Ölkə",
+        "city": "Şəhər",
+        "address": "Ünvan",
+        "bio": "Bio (opsional)"
+      },
+      "placeholders": {
+        "birthDate": "Doğum tarixinizi seçin",
+        "city": "Şəhər",
+        "address": "Küçə ünvanı",
+        "bio": "Bitki yolçuluğunuz haqqında qısa qeyd..."
+      }
+    }
+  },
+  "communityPage": {
+    "hero": {
+      "badge": "İcma",
+      "title": "GreenMind icması ilə birlikdə böyüyün",
+      "subtitle": "Bitki sevərlərlə əlaqə qurun, irəliləyişinizi paylaşın və daha yaşıl evlər üçün yeni ideyalar kəşf edin.",
+      "imageAlt": "Bitki qulluğu ideyaları paylaşan insanlar"
+    },
+    "about": {
+      "title": "Sakit həyat ətrafında qurulmuş icma",
+      "text": "GreenMind icması bitkilərin gündəlik həyatı daha sağlam və estetik etdiyinə inanan yeni başlayanları və mütəxəssisləri bir araya gətirir.",
+      "imageAlt": "Qapalı məkanda bitkiləri müzakirə edən üzvlər"
+    },
+    "highlights": [
+      { "title": "Bitki qulluq müzakirələri", "text": "Hər gün bitki yetişdirənlərdən praktik qulluq dəstəyi alın." },
+      { "title": "Ev dekoru ilhamı", "text": "Müasir evlərdə yaşıllığı stil etməyin zərif yollarını kəşf edin." },
+      { "title": "Üzv hekayələri", "text": "İcma üzvlərinin gözəl bitki məkanlarını tanıyın." },
+      { "title": "Mövsümi məsləhətlər", "text": "Hər mövsüm üçün vaxtında qulluq ideyaları ilə hazır olun." }
+    ],
+    "engagementTitle": "Necə əlaqə qururuq",
+    "engagement": [
+      { "title": "Instagram ilhamı", "text": "GreenMind-dan gündəlik vizuallar, reels və stil ideyaları." },
+      { "title": "İcma paylaşımları", "text": "İrəliləyişinizi paylaşın və digər üzvlərdən sual verin." },
+      { "title": "Müştəri hekayələri", "text": "Evlərini bitkilərlə dəyişən insanların real hekayələri." },
+      { "title": "Bitki qulluq tipləri", "text": "Yeni başlayanlar və bitki sevərlər üçün qısa praktik yönləndirmə." }
+    ],
+    "storiesTitle": "Üzv hekayələri",
+    "stories": [
+      { "name": "Ayla M.", "quote": "İcma kiçik balkonumu sakit yaşıl guşəyə çevirməyə kömək etdi.", "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" },
+      { "name": "Kamal R.", "quote": "Üzvlərin sadə tövsiyələri ilə ilk Monstera bitkimə düzgün qulluq etməyi öyrəndim.", "image": "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=300&q=80" },
+      { "name": "Leyla T.", "quote": "GreenMind gözəl məkan sevənlər üçün səmimi bir klub kimidir.", "image": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop&w=300&q=80" }
+    ],
+    "cta": {
+      "title": "GreenMind təcrübəsinə qoşulun",
+      "exploreProducts": "Məhsulları kəşf et",
+      "contactUs": "Bizimlə əlaqə"
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "badge": "Karyera",
+      "title": "Karyeranızı GreenMind ilə qurun",
+      "subtitle": "Dizaynı, təbiəti və müştəri təcrübəsini birləşdirən komandaya qoşulun.",
+      "imageAlt": "GreenMind komandası ofisdə əməkdaşlıq edir"
+    },
+    "whyWorkTitle": "Niyə bizimlə işləmək",
+    "whyWork": [
+      { "title": "Yaradıcı mühit", "text": "Lifestyle, dizayn və bitkiləri birləşdirən zərif ideyalar üzərində işləyin." },
+      { "title": "İnkişaf imkanları", "text": "Yeni bacarıqlar qazanın, məsuliyyət götürün və böyüyən brendlə inkişaf edin." },
+      { "title": "Dəstəkləyici komanda", "text": "Hər səsin və töhfənin dəyər gördüyü əməkdaşlıq mədəniyyəti." },
+      { "title": "Mənalı iş", "text": "İnsanların məkanlarını təbiətlə daha sağlam və xoş etməsinə kömək edin." }
+    ],
+    "culture": {
+      "title": "Məsuliyyət və qayğı mədəniyyəti",
+      "text": "Təşəbbüsü, ustalığı və empatiyanı dəyərləndiririk. GreenMind-də hər rol düşünülmüş müştəri təcrübəsinə töhfə verir."
+    },
+    "openPositionsTitle": "Açıq vakansiyalar",
+    "roles": [
+      { "title": "Müştəri dəstəyi mütəxəssisi", "department": "Dəstək", "location": "Bakı", "type": "Tam ştat" },
+      { "title": "E-commerce meneceri", "department": "Böyümə", "location": "Bakı", "type": "Tam ştat" },
+      { "title": "Kontent yaradıcısı", "department": "Marketinq", "location": "Hibrid", "type": "Tam ştat" },
+      { "title": "Logistika koordinatoru", "department": "Əməliyyatlar", "location": "Bakı", "type": "Tam ştat" }
+    ],
+    "applyNow": "Müraciət et",
+    "processTitle": "İşə qəbul prosesi",
+    "step": "Addım",
+    "process": ["Müraciət", "Müsahibə", "Komanda ilə tanışlıq", "GreenMind-ə qoşul"],
+    "faqTitle": "Karyera üzrə tez-tez soruşulanlar",
+    "faq": [
+      { "q": "Uzaqdan iş imkanları var?", "a": "Bəzi rollar hibrid, bəziləri isə komanda ehtiyacına görə ofisdədir." },
+      { "q": "İşə qəbul prosesi nə qədər çəkir?", "a": "Əksər namizədlər müraciətdən sonra 1-2 həftə ərzində geri dönüş alır." },
+      { "q": "Bir neçə rola müraciət edə bilərəm?", "a": "Bəli, profiliniz uyğun olarsa birdən çox vakansiyaya müraciət edə bilərsiniz." }
+    ],
+    "cta": {
+      "title": "Bizimlə böyüməyə hazırsınız?",
+      "viewOpenRoles": "Açıq rollara bax"
+    }
+  },
+  "ourStoryPage": {
+    "hero": {
+      "badge": "Hekayəmiz",
+      "title": "GreenMind necə başladı",
+      "subtitle": "Kiçik balkon ideyasından müasir bitki sevərlər üçün etibarlı lifestyle brendinə.",
+      "imageAlt": "GreenMind başlanğıc hekayəsi"
+    },
+    "timelineTitle": "Yolumuz",
+    "timeline": [
+      { "year": "2019", "title": "İdeya yarandı", "text": "Təbiəti müasir mənzillərə gətirmək üçün kiçik bir arzu." },
+      { "year": "2020", "title": "İlk seçilmiş kolleksiya", "text": "Lifestyle bitkilərdən ibarət ilk seçilmiş kolleksiyamızı təqdim etdik." },
+      { "year": "2021", "title": "İlk məmnun müştərilər", "text": "Keyfiyyət və fərdi dəstək sayəsində etibar qazandıq." },
+      { "year": "2023", "title": "Brendin genişlənməsi", "text": "Məhsulları, qulluq bələdçilərini və premium təcrübəni genişləndirdik." }
+    ],
+    "mission": { "title": "Missiyamız", "text": "Gözəl bitki həyatını hər ev üçün sadə, əlçatan və ilhamverici etmək." },
+    "vision": { "title": "Vizyonumuz", "text": "Keyfiyyət və qayğı ilə regionun ən etibarlı bitki lifestyle brendinə çevrilmək." },
+    "valuesTitle": "Dəyərlərimiz",
+    "values": ["Keyfiyyət", "Dayanıqlılıq", "Qayğı", "Sadəlik"],
+    "galleryAlt": ["Qapalı məkanda bitki stili", "Bitkili işıqlı ev", "Sağlam bitki kolleksiyası"],
+    "stats": [
+      { "label": "Bitki növü", "value": "100+" },
+      { "label": "Məmnun müştəri", "value": "10k+" },
+      { "label": "Sürətli çatdırılma", "value": "24-48s" },
+      { "label": "Etibarlı dəstək", "value": "7 gün" }
+    ],
+    "cta": { "title": "Hekayəmizi sizinlə davam etdirək", "shopNow": "İndi al", "contactUs": "Bizimlə əlaqə" }
+  },
+  "gettingStartedPage": {
+    "hero": {
+      "badge": "Başlanğıc",
+      "title": "GreenMind səyahətinizə başlayın",
+      "subtitle": "İlk bitkinizi seçmək, sifariş vermək və inamla qulluq etmək üçün sadə bələdçi."
+    },
+    "stepsTitle": "Necə işləyir",
+    "step": "Addım",
+    "steps": ["Bitkilərə baxın", "Sevimlilərinizi seçin", "Sifariş edin", "Yaşıl məkanınızdan zövq alın"],
+    "howItWorks": {
+      "title": "Başdan sona sadə",
+      "text": "Kateqoriyaları araşdırın, seçimləri müqayisə edin və hər addımda aydın yönləndirmə ilə dəqiqələr içində sifariş verin."
+    },
+    "beginnerFriendly": {
+      "title": "Yeni başlayanlar üçün uyğundur",
+      "text": "Bitkilərdə yenisinizsə, ilk təcrübənizi rahat etmək üçün praktik məsləhətlər və qulluq təlimatları təqdim edirik."
+    },
+    "tipsTitle": "Faydalı tövsiyələr",
+    "tips": [
+      { "title": "Düzgün bitki seçin", "text": "Məkanınıza və rutinə uyğun dayanıqlı bitkilərlə başlayın." },
+      { "title": "İşıq ehtiyacını anlayın", "text": "Bitki növünü seçməzdən əvvəl təbii işığı yoxlayın." },
+      { "title": "Düzgün sulayın", "text": "Sadə cədvəl izləyin və həddən artıq suvarmadan qaçın." },
+      { "title": "Sadədən başlayın", "text": "Baxımı asan bitkilərlə başlayın və zamanla inam qazanın." }
+    ],
+    "supportTitle": "Lazım olanda dəstək",
+    "support": [
+      { "title": "Çatdırılma dəstəyi", "text": "Göndəriş və müddətlər barədə sürətli cavablar alın." },
+      { "title": "Sifariş izləmə", "text": "Paketinizi aydın status yeniləmələri ilə izləyin." },
+      { "title": "Dəstəyə yazın", "text": "Məhsul və sifarişlə bağlı komandamızdan kömək alın." },
+      { "title": "Tez-tez verilən suallar", "text": "Ən çox verilən suallara qısa cavablar tapın." }
+    ],
+    "faqTitle": "Tez-tez verilən suallar",
+    "faq": [
+      { "q": "İlk sifarişi necə verə bilərəm?", "a": "Hesab yaradın, məhsulları səbətə əlavə edin və checkout-da ünvan və ödəniş məlumatlarını tamamlayın." },
+      { "q": "Sifarişimi necə izləyim?", "a": "Sifariş səhifəsindən və ya izləmə nömrəsi ilə göndəriş yeniləmələrini izləyə bilərsiniz." },
+      { "q": "Bu bitkilər yeni başlayanlar üçün uyğundurmu?", "a": "Bəli, bir çox məhsul yeni başlayanlar üçün uyğundur və asan qulluq tövsiyələri ilə təqdim olunur." }
+    ],
+    "cta": { "title": "Başlamağa hazırsınız?", "exploreProducts": "Məhsulları kəşf et", "contactSupport": "Dəstəklə əlaqə" }
+  },
+  "resourcesPage": {
+    "hero": {
+      "badge": "Resurslar",
+      "title": "GreenMind resursları ilə öyrənin",
+      "subtitle": "Daha yaxşı bitki həyatı üçün praktik bələdçiləri, başlanğıc dərslərini və dəstək məqalələrini araşdırın."
+    },
+    "categoriesTitle": "Resurs kateqoriyaları",
+    "categories": ["Bitki qulluq bələdçiləri", "Başlanğıc tövsiyələri", "Qapalı məkan stil ideyaları", "Çatdırılma və sifarişlər", "Tez-tez verilən suallar", "Məhsul dəstəyi"],
+    "featuredTitle": "Seçilmiş məqalələr",
+    "featured": [
+      { "title": "İlk qapalı bitkinizi necə seçmək", "description": "Yeni başlayanlar üçün inamlı start bələdçisi.", "category": "Başlanğıc tövsiyələri" },
+      { "title": "Həqiqətən işləyən suvarma cədvəlləri", "description": "Bitki növünə görə praktik suvarma rutinlərini öyrənin.", "category": "Bitki qulluq bələdçiləri" },
+      { "title": "Kiçik mənzillərdə bitki stili", "description": "Kompakt məkanlar üçün müasir yerləşdirmə ideyaları.", "category": "Qapalı məkan stil ideyaları" }
+    ],
+    "readMore": "Daha çox oxu",
+    "linksTitle": "Sürətli keçidlər",
+    "links": ["Sifariş izləmə", "Dəstəyə yazın", "Qulluq təlimatları", "Bitki seçimi dəstəyi"],
+    "faqTitle": "Resurslar üzrə FAQ",
+    "faq": [
+      { "q": "Qulluq təlimatlarını haradan tapa bilərəm?", "a": "Məhsul səhifələri və bloq resurslarında addım-addım qulluq bələdçiləri var." },
+      { "q": "Çatdırılma statusunu necə yoxlaya bilərəm?", "a": "İzləmə səhifəsində sifarişinizin izləmə nömrəsindən istifadə edin." },
+      { "q": "Fərdi məsləhət ala bilərəm?", "a": "Bəli, dəstəklə əlaqə saxlayın, komandamız bitki və sifariş suallarınıza kömək edəcək." }
+    ],
+    "cta": { "title": "Birbaşa köməyə ehtiyac var?", "contactUs": "Bizimlə əlaqə", "exploreProducts": "Məhsulları kəşf et" }
+  },
+  "statuses": {
+    "active": "Aktiv",
+    "inactive": "Qeyri-aktiv",
+    "pending": "Gözləmədə",
+    "delivered": "Çatdırılıb",
+    "processing": "Emalda",
+    "cancelled": "Ləğv edilib",
+    "paid": "Ödənilib",
+    "unpaid": "Ödənilməyib",
+    "draft": "Qaralama",
+    "published": "Yayımlanıb",
+    "inStock": "Stokda var",
+    "lowStock": "Az stok",
+    "outOfStock": "Stokda yoxdur",
+    "new": "Yeni",
+    "read": "Oxunub",
+    "replied": "Cavablanıb",
+    "archived": "Arxivlənib",
+    "default": "Standart",
+    "featured": "Seçilmiş",
+    "bestSeller": "Ən çox satılan"
+  }
+}

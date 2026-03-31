@@ -4,14 +4,21 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { PasswordInput } from "@/components/forms/password-input";
 import { authFieldLabelClassName } from "@/components/auth/premium-input";
 import { patchPassword } from "@/lib/account-api";
 import { changePasswordSchema, type ChangePasswordInput } from "@/lib/validations/security";
+import { useScopedI18n } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
 export function SecurityForm() {
+  const t = useScopedI18n("dashboard");
+  const renderError = (message?: string) => {
+    if (!message) return null;
+    return <p className="text-xs font-medium text-[#c24d4d]">{t.t(message)}</p>;
+  };
+
   const form = useForm<ChangePasswordInput>({
     resolver: zodResolver(changePasswordSchema),
     defaultValues: {
@@ -27,10 +34,10 @@ export function SecurityForm() {
         currentPassword: values.currentPassword,
         newPassword: values.newPassword,
       });
-      toast.success("Password updated");
+      toast.success(t.t("securityForm.passwordUpdated"));
       form.reset();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not update password");
+      toast.error(e instanceof Error ? e.message : t.t("securityForm.passwordFailed"));
     }
   };
 
@@ -42,7 +49,7 @@ export function SecurityForm() {
           name="currentPassword"
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className={authFieldLabelClassName}>Current password</FormLabel>
+              <FormLabel className={authFieldLabelClassName}>{t.t("securityForm.currentPassword")}</FormLabel>
               <FormControl>
                 <PasswordInput
                   {...field}
@@ -50,7 +57,7 @@ export function SecurityForm() {
                   className={cn(fieldState.invalid && "border-[#d76c6c]")}
                 />
               </FormControl>
-              <FormMessage />
+              {renderError(fieldState.error?.message)}
             </FormItem>
           )}
         />
@@ -59,7 +66,7 @@ export function SecurityForm() {
           name="newPassword"
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className={authFieldLabelClassName}>New password</FormLabel>
+              <FormLabel className={authFieldLabelClassName}>{t.t("securityForm.newPassword")}</FormLabel>
               <FormControl>
                 <PasswordInput
                   {...field}
@@ -67,7 +74,7 @@ export function SecurityForm() {
                   className={cn(fieldState.invalid && "border-[#d76c6c]")}
                 />
               </FormControl>
-              <FormMessage />
+              {renderError(fieldState.error?.message)}
             </FormItem>
           )}
         />
@@ -76,7 +83,7 @@ export function SecurityForm() {
           name="confirmPassword"
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className={authFieldLabelClassName}>Confirm new password</FormLabel>
+              <FormLabel className={authFieldLabelClassName}>{t.t("securityForm.confirmNewPassword")}</FormLabel>
               <FormControl>
                 <PasswordInput
                   {...field}
@@ -84,7 +91,7 @@ export function SecurityForm() {
                   className={cn(fieldState.invalid && "border-[#d76c6c]")}
                 />
               </FormControl>
-              <FormMessage />
+              {renderError(fieldState.error?.message)}
             </FormItem>
           )}
         />
@@ -93,7 +100,7 @@ export function SecurityForm() {
           disabled={form.formState.isSubmitting}
           className="rounded-xl bg-[#163c31] hover:bg-[#0f3027]"
         >
-          {form.formState.isSubmitting ? "Updating…" : "Update password"}
+          {form.formState.isSubmitting ? t.t("securityForm.updating") : t.t("securityForm.updatePassword")}
         </Button>
       </form>
     </Form>

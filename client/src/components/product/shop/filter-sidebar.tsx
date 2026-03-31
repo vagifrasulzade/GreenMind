@@ -2,25 +2,22 @@ import { RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { CategoryList } from "@/components/product/shop/category-list";
 import { CategorySelect } from "@/components/product/shop/category-select";
-import { ProductCategory, SIZE_OPTIONS, SORT_OPTIONS } from "@/components/product/shop/types";
+import { ProductCategory, SIZE_OPTIONS } from "@/components/product/shop/types";
 
 type FilterSidebarProps = {
   category: string;
   size: string;
   minPrice: number;
   maxPrice: number;
-  sort: string;
   inStockOnly: boolean;
   categories: ProductCategory[];
   onCategoryChange: (value: string) => void;
   onSizeChange: (value: string) => void;
   onMinPriceChange: (value: number) => void;
   onMaxPriceChange: (value: number) => void;
-  onSortChange: (value: string) => void;
   onInStockChange: (value: boolean) => void;
   onClearFilters: () => void;
 };
@@ -30,14 +27,12 @@ export function FilterSidebar({
   size,
   minPrice,
   maxPrice,
-  sort,
   inStockOnly,
   categories,
   onCategoryChange,
   onSizeChange,
   onMinPriceChange,
   onMaxPriceChange,
-  onSortChange,
   onInStockChange,
   onClearFilters,
 }: FilterSidebarProps) {
@@ -106,22 +101,6 @@ export function FilterSidebar({
               className="h-10 rounded-xl border-[#d5e8e1] bg-[#f9fdfb]"
             />
           </div>
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#6a8a7f]">Sort</label>
-          <Select value={sort} onValueChange={onSortChange}>
-            <SelectTrigger className="h-10 w-full rounded-xl border-[#d5e8e1] bg-[#f9fdfb] text-[#163c31]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SORT_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
 
         <div className="flex items-center gap-2 rounded-xl border border-[#d8ebe4] bg-[#f9fdfb] px-3 py-2">

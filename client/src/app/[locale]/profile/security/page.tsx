@@ -12,7 +12,7 @@ export default function ProfileSecurityPage() {
     <div className="space-y-8">
       <AccountSectionHeader
         title={t.t("security")}
-        description="Change your password and review how we protect your account."
+        description={t.t("securityPageDescription")}
       />
 
       <Card className="rounded-2xl border-[#e0efe9] bg-white shadow-sm">
@@ -32,7 +32,7 @@ export default function ProfileSecurityPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-[#56756c]">
-          SMS or authenticator app verification will be available soon. For now, use a strong unique password.
+          {t.t("twoFactorDescription")}
         </CardContent>
       </Card>
 
@@ -41,7 +41,7 @@ export default function ProfileSecurityPage() {
           <CardTitle className="text-base font-semibold text-[#163c31]">{t.t("recentActivity")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-[#56756c]">
-          Successful sign-ins and security events will appear here as we expand activity logging.
+          {t.t("recentActivityDescription")}
         </CardContent>
       </Card>
     </div>

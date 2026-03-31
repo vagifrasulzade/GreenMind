@@ -61,11 +61,38 @@
       "title": "Categories",
       "subtitle": "Find what you are looking for",
       "explore": "Explore",
+      "description": "Discover curated collections for every corner of your home.",
       "items": ["Natural Plants", "Plant Accessories", "Artificial Plants"]
     },
     "testimonials": {
       "title": "What customers say about GREENMIND?",
-      "goToSlide": "Go to testimonial slide {slide}"
+      "goToSlide": "Go to testimonial slide {slide}",
+      "items": {
+        "nigar": {
+          "role": "Interior Designer",
+          "review": "The furniture selection and decor ideas were truly impressive. My home now feels more modern, stylish, and comfortable. I am very satisfied with the overall experience."
+        },
+        "leyla": {
+          "role": "Product Designer",
+          "review": "The ordering process was smooth and the products arrived exactly as shown. The quality, design, and functionality met all of my expectations."
+        },
+        "aysel": {
+          "role": "Home Stylist",
+          "review": "I was very pleased with the color choices, material quality, and overall finish. It helped create the elegant and cozy atmosphere I wanted for my apartment."
+        },
+        "rauf": {
+          "role": "Architect",
+          "review": "The products are both stylish and practical. Delivery was on time, and the service felt professional from start to finish."
+        },
+        "elvin": {
+          "role": "Interior Creator",
+          "review": "I was looking for modern furniture pieces, and this was exactly what I needed. The balance of quality, price, and appearance was excellent."
+        },
+        "murad": {
+          "role": "Decorator",
+          "review": "The items I chose for my interior turned out even better than expected. They matched my space perfectly in both comfort and aesthetics."
+        }
+      }
     },
     "blog": {
       "title": "Our Blog Posts",
@@ -591,7 +618,10 @@
     "backToBlog": "Back to blog",
     "postNotFound": "Blog post not found",
     "fallbackAuthor": "GreenMind Team",
-    "byAuthor": "By {author}"
+    "byAuthor": "By {author}",
+    "paginationPrev": "Previous",
+    "paginationNext": "Next",
+    "pageIndicator": "Page {current} of {total}"
   },
   "ordersPage": {
     "title": "My orders",
@@ -627,6 +657,25 @@
     "changePassword": "Change password",
     "twoFactorAuth": "Two-factor authentication",
     "recentActivity": "Recent activity",
+    "securityPageDescription": "Change your password and review how we protect your account.",
+    "twoFactorDescription": "SMS or authenticator app verification will be available soon. For now, use a strong unique password.",
+    "recentActivityDescription": "Successful sign-ins and security events will appear here as we expand activity logging.",
+    "securityForm": {
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm new password",
+      "updatePassword": "Update password",
+      "updating": "Updating...",
+      "passwordUpdated": "Password updated",
+      "passwordFailed": "Could not update password",
+      "errors": {
+        "currentPasswordRequired": "Current password is required",
+        "newPasswordMin": "At least 8 characters",
+        "newPasswordStrength": "Include uppercase, lowercase, and a number",
+        "confirmPasswordRequired": "Confirm your new password",
+        "passwordMismatch": "Passwords do not match"
+      }
+    },
     "logout": "Logout",
     "backHome": "Back to home",
     "openMenu": "Open account menu",
@@ -1553,8 +1602,7 @@
     "recentUsers": "Recent Users",
     "newestFirst": "Newest first",
     "noRecentUsers": "No recent users"
-    }
-  },
+      },
   "settings": {
     "title": "Settings",
     "saveChanges": "Save changes"

@@ -60,11 +60,39 @@
     "categories": {
       "title": "Kateqoriyalar",
       "subtitle": "Axtardığınızı tapın",
-      "explore": "Kəşf et"
+      "explore": "Kəşf et",
+      "description": "Evinizin hər guşəsi üçün seçilmiş kolleksiyaları kəşf edin.",
+      "items": ["Təbii Bitkilər", "Bitki Aksesuarları", "Süni Bitkilər"]
     },
     "testimonials": {
       "title": "GREENMIND haqqında müştəri rəyləri",
-      "goToSlide": "İstifadəçi rəyi slaydına keç {slide}"
+      "goToSlide": "İstifadəçi rəyi slaydına keç {slide}",
+      "items": {
+        "nigar": {
+          "role": "Interyer Dizayneri",
+          "review": "Mebel seçimi və dekor ideyaları həqiqətən təsiredici idi. Evim indi daha müasir, daha zövqlü və daha rahat görünür. Ümumi təcrübədən çox razı qaldım."
+        },
+        "leyla": {
+          "role": "Məhsul Dizayneri",
+          "review": "Sifariş prosesi çox rahat keçdi və məhsullar tam göründüyü kimi gəldi. Keyfiyyət, dizayn və funksionallıq gözləntilərimi tam qarşıladı."
+        },
+        "aysel": {
+          "role": "Ev Stilisti",
+          "review": "Rəng seçimlərindən, material keyfiyyətindən və ümumi işlənmədən çox razı qaldım. Mənzilimdə istədiyim zərif və rahat atmosferi yaratmağa kömək etdi."
+        },
+        "rauf": {
+          "role": "Memar",
+          "review": "Məhsullar həm zövqlü, həm də praktikdir. Çatdırılma vaxtında oldu və xidmət başlanğıcdan sona qədər peşəkar hiss olundu."
+        },
+        "elvin": {
+          "role": "Interyer Kreatoru",
+          "review": "Müasir mebel parçaları axtarırdım və tam olaraq ehtiyacım olanı tapdım. Keyfiyyət, qiymət və görünüş balansı əla idi."
+        },
+        "murad": {
+          "role": "Dekorator",
+          "review": "Interyer üçün seçdiyim məhsullar gözlədiyimdən də yaxşı alındı. Həm rahatlıq, həm də estetika baxımından məkanıma ideal uyğunlaşdı."
+        }
+      }
     },
     "blog": {
       "title": "Bloq Yazılarımız",
@@ -590,7 +618,10 @@
     "backToBlog": "Bloqa qayıt",
     "postNotFound": "Bloq yazısı tapılmadı",
     "fallbackAuthor": "GreenMind Komandası",
-    "byAuthor": "Müəllif: {author}"
+    "byAuthor": "Müəllif: {author}",
+    "paginationPrev": "Əvvəlki",
+    "paginationNext": "Növbəti",
+    "pageIndicator": "Səhifə {current}/{total}"
   },
   "ordersPage": {
     "title": "Sifarişlərim",
@@ -626,6 +657,25 @@
     "changePassword": "Şifrəni dəyiş",
     "twoFactorAuth": "İki mərhələli doğrulama",
     "recentActivity": "Son fəaliyyət",
+    "securityPageDescription": "Şifrənizi dəyişin və hesabınızı necə qoruduğumuzu nəzərdən keçirin.",
+    "twoFactorDescription": "SMS və ya authenticator tətbiqi ilə doğrulama tezliklə əlçatan olacaq. Hələlik güclü və unikal şifrə istifadə edin.",
+    "recentActivityDescription": "Fəaliyyət jurnalı genişləndikcə uğurlu girişlər və təhlükəsizlik hadisələri burada görünəcək.",
+    "securityForm": {
+      "currentPassword": "Cari şifrə",
+      "newPassword": "Yeni şifrə",
+      "confirmNewPassword": "Yeni şifrəni təsdiqlə",
+      "updatePassword": "Şifrəni yenilə",
+      "updating": "Yenilənir...",
+      "passwordUpdated": "Şifrə yeniləndi",
+      "passwordFailed": "Şifrəni yeniləmək alınmadı",
+      "errors": {
+        "currentPasswordRequired": "Cari şifrə tələb olunur",
+        "newPasswordMin": "Ən azı 8 simvol olmalıdır",
+        "newPasswordStrength": "Böyük hərf, kiçik hərf və rəqəm daxil edin",
+        "confirmPasswordRequired": "Yeni şifrəni təsdiqləyin",
+        "passwordMismatch": "Şifrələr uyğun gəlmir"
+      }
+    },
     "logout": "Çıxış",
     "backHome": "Ana səhifəyə qayıt",
     "openMenu": "Hesab menyusunu aç",

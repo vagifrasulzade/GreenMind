@@ -21,6 +21,32 @@ import { Button } from "@/components/ui/button";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useScopedI18n } from "@/i18n/provider";
 
+const CATEGORY_ORDER = [
+  "house plants",
+  "potter plants",
+  "seeds",
+  "small plants",
+  "big plants",
+  "succulents",
+  "terrariums",
+  "gardening",
+  "accessories",
+] as const;
+
+function sortCategoriesByPreferredOrder(items: ProductCategory[]) {
+  const orderMap = new Map<string, number>(CATEGORY_ORDER.map((name, index) => [name, index]));
+
+  return [...items].sort((a, b) => {
+    const aKey = String(a.name || "").trim().toLowerCase();
+    const bKey = String(b.name || "").trim().toLowerCase();
+    const aRank = orderMap.get(aKey) ?? Number.MAX_SAFE_INTEGER;
+    const bRank = orderMap.get(bKey) ?? Number.MAX_SAFE_INTEGER;
+
+    if (aRank !== bRank) return aRank - bRank;
+    return aKey.localeCompare(bKey);
+  });
+}
+
 export default function ProductsPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
   const t = useScopedI18n("products");
@@ -45,7 +71,10 @@ export default function ProductsPage({ params }: { params: { locale: string } })
     const loadCategories = async () => {
       try {
         const { data } = await api.get<ProductCategory[]>("/categories");
-        if (!cancelled) setCategories(Array.isArray(data) ? data : []);
+        if (!cancelled) {
+          const items = Array.isArray(data) ? data : [];
+          setCategories(sortCategoriesByPreferredOrder(items));
+        }
       } catch {
         if (!cancelled) setCategories([]);
       }
@@ -124,14 +153,12 @@ export default function ProductsPage({ params }: { params: { locale: string } })
         size={filters.size}
         minPrice={filters.minPrice}
         maxPrice={filters.maxPrice}
-        sort={filters.sort}
         inStockOnly={inStockOnly}
         categories={categories}
         onCategoryChange={(value) => filters.setFilters({ category: value, page: 1 })}
         onSizeChange={(value) => filters.setFilters({ size: value, page: 1 })}
         onMinPriceChange={(value) => filters.setFilters({ minPrice: value, page: 1 })}
         onMaxPriceChange={(value) => filters.setFilters({ maxPrice: value, page: 1 })}
-        onSortChange={(value) => filters.setFilters({ sort: value, page: 1 })}
         onInStockChange={setInStockOnly}
         onClearFilters={handleClearFilters}
       />

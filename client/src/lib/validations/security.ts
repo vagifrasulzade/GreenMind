@@ -4,16 +4,16 @@ const passwordStrengthRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/;
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: z.string().min(1, "Current password is required"),
+    currentPassword: z.string().min(1, "dashboard.securityForm.errors.currentPasswordRequired"),
     newPassword: z
       .string()
-      .min(8, "At least 8 characters")
+      .min(8, "dashboard.securityForm.errors.newPasswordMin")
       .max(128)
-      .regex(passwordStrengthRegex, "Include uppercase, lowercase, and a number"),
-    confirmPassword: z.string().min(1, "Confirm your new password"),
+      .regex(passwordStrengthRegex, "dashboard.securityForm.errors.newPasswordStrength"),
+    confirmPassword: z.string().min(1, "dashboard.securityForm.errors.confirmPasswordRequired"),
   })
   .refine((d) => d.newPassword === d.confirmPassword, {
-    message: "Passwords do not match",
+    message: "dashboard.securityForm.errors.passwordMismatch",
     path: ["confirmPassword"],
   });
 

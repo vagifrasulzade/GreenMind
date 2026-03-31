@@ -36,7 +36,7 @@ export default function CategoriesSection({ locale }: { locale: string }) {
                   <h3 className="mt-5 text-center text-xl font-bold text-black">{categoryTitle}</h3>
                   {index === 1 ? (
                     <>
-                      <p className="mx-auto mt-3 max-w-xs text-center text-sm text-gray-500">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                      <p className="mx-auto mt-3 max-w-xs text-center text-sm text-gray-500">{t.categories.description}</p>
                       <div className="mt-5 flex justify-center">
                         <Link href={`/${locale}/products`} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black">
                           {t.categories.explore} <ArrowRight size={15} />

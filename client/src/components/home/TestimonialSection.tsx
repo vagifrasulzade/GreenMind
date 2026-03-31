@@ -11,10 +11,10 @@ import { useScopedI18n } from "@/i18n/provider";
 type TestimonialItem = {
   id: number;
   name: string;
-  role: string;
+  roleKey: string;
   rating: string;
   image: string;
-  review: string;
+  reviewKey: string;
 };
 
 function chunkTestimonials(items: TestimonialItem[], size: number) {
@@ -153,13 +153,13 @@ export default function TestimonialSection() {
                   }
                   className="rounded-2xl border border-[#D3E7E1] bg-linear-to-br from-[#DCEFEA] to-[#EAF7F2] p-6"
                 >
-                  <p className="text-[15px] leading-relaxed text-gray-700">{person.review}</p>
+                  <p className="text-[15px] leading-relaxed text-gray-700">{t.t(person.reviewKey)}</p>
                   <div className="mt-6 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <Image src={person.image} alt={person.name} width={160} height={160} className="h-16 w-16 rounded-2xl object-cover" loading="lazy" />
                       <div>
                         <h3 className="text-base font-bold text-black">{person.name}</h3>
-                        <p className="text-sm text-gray-500">{person.role}</p>
+                        <p className="text-sm text-gray-500">{t.t(person.roleKey)}</p>
                       </div>
                     </div>
                     <p className="inline-flex items-center gap-1 text-sm font-bold text-black">

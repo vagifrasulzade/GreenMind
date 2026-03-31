@@ -68,8 +68,8 @@ function getEstimatedDelivery(orderDate?: string): string {
   start.setDate(start.getDate() + 3);
   end.setDate(end.getDate() + 6);
 
-  const startLabel = start.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  const endLabel = end.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const startLabel = start.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const endLabel = end.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   return `${startLabel} - ${endLabel}`;
 }
 
@@ -154,7 +154,7 @@ export default function CheckoutSuccessPage() {
   }, [orderId]);
 
   const createdAt = order?.createdAt
-    ? new Date(order.createdAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+    ? new Date(order.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
     : "-";
 
   const itemsCount = Array.isArray(order?.items)

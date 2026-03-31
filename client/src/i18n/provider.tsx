@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useCallback, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -54,10 +54,17 @@ export function useI18n() {
 
 export function useScopedI18n(namespace: string) {
   const { t, locale, messages } = useI18n();
+  const scopedTranslate = useCallback(
+    (key: string, values?: TranslateValues) => t(`${namespace}.${key}`, values),
+    [namespace, t]
+  );
 
-  return {
-    locale,
-    messages,
-    t: (key: string, values?: TranslateValues) => t(`${namespace}.${key}`, values),
-  };
+  return useMemo(
+    () => ({
+      locale,
+      messages,
+      t: scopedTranslate,
+    }),
+    [locale, messages, scopedTranslate]
+  );
 }

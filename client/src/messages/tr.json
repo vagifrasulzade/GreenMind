@@ -48,7 +48,44 @@
     "plantSpecies": "Bitki turu",
     "customers": "Musteri",
     "searchPlaceholder": "Ne ariyorsunuz?",
-    "searchAria": "Ara"
+    "searchAria": "Ara",
+    "categories": {
+      "title": "Kategoriler",
+      "subtitle": "Aradiginizi kolayca bulun",
+      "explore": "Kesfet",
+      "description": "Evinizin her kosesi icin secilmis koleksiyonlari kesfedin.",
+      "items": ["Dogal Bitkiler", "Bitki Aksesuarlari", "Yapay Bitkiler"]
+    },
+    "testimonials": {
+      "title": "Musteriler GREENMIND hakkinda ne diyor?",
+      "goToSlide": "Yorum slaydina git {slide}",
+      "items": {
+        "nigar": {
+          "role": "Iç Mekan Tasarimcisi",
+          "review": "Mobilya secimi ve dekor fikirleri gercekten etkileyiciydi. Evim artik daha modern, daha sik ve daha konforlu hissediliyor. Genel deneyimden cok memnun kaldim."
+        },
+        "leyla": {
+          "role": "Urun Tasarimcisi",
+          "review": "Siparis sureci cok rahatti ve urunler tam gorundugu gibi geldi. Kalite, tasarim ve islevsellik beklentilerimi tamamen karsiladi."
+        },
+        "aysel": {
+          "role": "Ev Stilisti",
+          "review": "Renk secimleri, malzeme kalitesi ve genel iscilikten cok memnun kaldim. Dairemde istedigim zarif ve sicak atmosferi yaratmama yardim etti."
+        },
+        "rauf": {
+          "role": "Mimar",
+          "review": "Urunler hem sik hem de kullanişli. Teslimat zamaninda yapildi ve hizmet bastan sona profesyonel hissettirdi."
+        },
+        "elvin": {
+          "role": "Iç Mekan Ureticisi",
+          "review": "Modern mobilya parcalari ariyordum ve tam olarak ihtiyacim olan seyi buldum. Kalite, fiyat ve gorunum dengesi mukemmeldi."
+        },
+        "murad": {
+          "role": "Dekorator",
+          "review": "Iç mekan icin sectigim urunler bekledigimden daha iyi cikti. Hem konfor hem de estetik acisindan alanima kusursuz uyum sagladi."
+        }
+      }
+    }
   },
   "about": {
     "hero": {
@@ -565,7 +602,10 @@
     "backToBlog": "Bloga don",
     "postNotFound": "Blog yazisi bulunamadi",
     "fallbackAuthor": "GreenMind Ekibi",
-    "byAuthor": "Yazar: {author}"
+    "byAuthor": "Yazar: {author}",
+    "paginationPrev": "Onceki",
+    "paginationNext": "Sonraki",
+    "pageIndicator": "Sayfa {current}/{total}"
   },
   "ordersPage": {
     "title": "Siparislerim",
@@ -601,6 +641,25 @@
     "changePassword": "Sifreyi degistir",
     "twoFactorAuth": "Iki asamali kimlik dogrulama",
       "recentActivity": "Son etkinlikler",
+      "securityPageDescription": "Sifrenizi degistirin ve hesabinizi nasil korudugumuzu inceleyin.",
+      "twoFactorDescription": "SMS veya dogrulayici uygulama ile kimlik dogrulama yakinda kullanima sunulacak. Simdilik guclu ve benzersiz bir sifre kullanin.",
+      "recentActivityDescription": "Etkinlik kaydi genisledikce basarili girisler ve guvenlik olaylari burada gorunecek.",
+      "securityForm": {
+        "currentPassword": "Mevcut sifre",
+        "newPassword": "Yeni sifre",
+        "confirmNewPassword": "Yeni sifreyi onayla",
+        "updatePassword": "Sifreyi guncelle",
+        "updating": "Guncelleniyor...",
+        "passwordUpdated": "Sifre guncellendi",
+        "passwordFailed": "Sifre guncellenemedi",
+        "errors": {
+          "currentPasswordRequired": "Mevcut sifre gerekli",
+          "newPasswordMin": "En az 8 karakter olmali",
+          "newPasswordStrength": "Buyuk harf, kucuk harf ve rakam ekleyin",
+          "confirmPasswordRequired": "Yeni sifreyi onaylayin",
+          "passwordMismatch": "Sifreler eslesmiyor"
+        }
+      },
       "liveUpdates": "Canlı güncellemeler",
       "noRecentActivity": "Henüz etkinlik yok.",
       "pendingActions": "Bekleyen işlemler",

@@ -51,7 +51,8 @@ const addCardSchema = z
     }
   });
 
-type AddCardForm = z.infer<typeof addCardSchema>;
+type AddCardFormInput = z.input<typeof addCardSchema>;
+type AddCardForm = z.output<typeof addCardSchema>;
 
 export default function ProfilePaymentPage() {
   const { data: session } = useSession();
@@ -91,7 +92,7 @@ export default function ProfilePaymentPage() {
     void load();
   }, [load]);
 
-  const form = useForm<AddCardForm>({
+  const form = useForm<AddCardFormInput, unknown, AddCardForm>({
     resolver: zodResolver(addCardSchema),
     defaultValues: {
       cardholderName: "",

@@ -22,7 +22,7 @@ type NotificationsDropdownProps = {
 function formatTime(iso: string) {
   try {
     const d = new Date(iso);
-    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   } catch {
     return "";
   }

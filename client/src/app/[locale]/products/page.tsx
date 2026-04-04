@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
@@ -47,8 +47,9 @@ function sortCategoriesByPreferredOrder(items: ProductCategory[]) {
   });
 }
 
-export default function ProductsPage({ params }: { params: { locale: string } }) {
-  const { locale } = params;
+export default function ProductsPage() {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale || "en";
   const t = useScopedI18n("products");
   const common = useScopedI18n("common");
   const searchParams = useSearchParams();

@@ -39,20 +39,34 @@ export async function POST(request: NextRequest) {
     }
 
     const payload = parsed.data;
-    const defaultVariant = payload.variants.find((item) => item?.isDefault) ?? payload.variants[0];
+    const variants = Array.isArray(payload.variants) ? payload.variants : [];
+    const sizePayload = Array.isArray(payload.sizes) && payload.sizes.length > 0
+      ? payload.sizes
+      : variants.map((variant) => ({
+          name: variant.size,
+          price: Number(variant.price || 0),
+          stock: Number(variant.stock || 0),
+        }));
+    const hasSizeBased = variants.length > 0 || sizePayload.length > 0;
+    const defaultVariant = variants.find((item) => item?.isDefault) ?? variants[0];
+    const totalStock = hasSizeBased
+      ? variants.reduce((sum, item) => sum + Number(item?.stock || 0), 0)
+      : Number(payload.stock ?? 0);
     const isBestSeller = Boolean(payload.isBestSeller);
     const isFeatured = Boolean(payload.isFeatured);
     const upstreamBody = {
       name: payload.name,
       slug: payload.slug,
+      sku: payload.sku,
       shortDescription: payload.shortDescription,
       description: payload.description,
       status: payload.status,
-      price: defaultVariant?.price ?? payload.price ?? 0,
-      comparePrice: defaultVariant?.discountPrice ?? payload.discountPrice ?? 0,
-      stock: defaultVariant?.stock ?? payload.stock ?? 0,
-      size: defaultVariant?.size ?? "M",
-      variants: payload.variants,
+      price: hasSizeBased ? defaultVariant?.price ?? payload.price ?? 0 : payload.price ?? 0,
+      comparePrice: hasSizeBased ? defaultVariant?.discountPrice ?? payload.discountPrice ?? 0 : payload.discountPrice ?? 0,
+      stock: totalStock,
+      size: hasSizeBased ? defaultVariant?.size ?? "" : undefined,
+      variants: hasSizeBased ? variants : undefined,
+      sizes: hasSizeBased ? sizePayload : undefined,
       tags: payload.tags || [],
       category: payload.category,
       image: payload.image || "",

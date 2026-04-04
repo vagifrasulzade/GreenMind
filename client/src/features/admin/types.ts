@@ -251,6 +251,7 @@ export type AdminProduct = {
   _id: string;
   name: string;
   slug: string;
+  sku?: string;
   status?: "active" | "draft" | "archived";
   shortDescription?: string;
   description?: string;
@@ -270,6 +271,11 @@ export type AdminProduct = {
     isDefault?: boolean;
     isActive?: boolean;
   }>;
+  sizes?: Array<{
+    name: string;
+    price: number;
+    stock: number;
+  }>;
   tags?: string[];
   isBestSeller?: boolean;
   isFeatured?: boolean;
@@ -279,6 +285,7 @@ export type AdminProduct = {
 export type AdminProductInput = {
   name: string;
   slug: string;
+  sku?: string;
   category: string;
   price?: number;
   discountPrice?: number;
@@ -286,7 +293,7 @@ export type AdminProductInput = {
   shortDescription?: string;
   description: string;
   tags?: string[];
-  variants: Array<{
+  variants?: Array<{
     size: string;
     price: number;
     discountPrice?: number;
@@ -294,6 +301,11 @@ export type AdminProductInput = {
     sku?: string;
     isDefault?: boolean;
     isActive?: boolean;
+  }>;
+  sizes?: Array<{
+    name: string;
+    price: number;
+    stock: number;
   }>;
   status: "active" | "draft" | "archived";
   isBestSeller: boolean;

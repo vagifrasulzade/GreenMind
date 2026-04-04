@@ -15,6 +15,8 @@ export default function AdminReviewsPage() {
   const [status, setStatus] = useState<"all" | "pending" | "approved" | "rejected">("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const perPage = 10;
 
   const load = useCallback(async () => {
     try {
@@ -59,6 +61,24 @@ export default function AdminReviewsPage() {
 
   const pendingCount = useMemo(() => items.filter((item) => item.status === "pending").length, [items]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [status]);
+
+  const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+  const paginatedItems = useMemo(() => {
+    const start = (page - 1) * perPage;
+    return items.slice(start, start + perPage);
+  }, [items, page]);
+
+  useEffect(() => {
+    setPage((prev) => Math.min(prev, totalPages));
+  }, [totalPages]);
+
+  const pageNumbers = useMemo(() => Array.from({ length: totalPages }, (_, i) => i + 1), [totalPages]);
+  const startItem = items.length === 0 ? 0 : (page - 1) * perPage + 1;
+  const endItem = Math.min(page * perPage, items.length);
+
   return (
     <div className="space-y-5 pb-8">
       <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
@@ -97,7 +117,7 @@ export default function AdminReviewsPage() {
           </div>
         ) : (
           <div className="space-y-3">
-            {items.map((item) => (
+            {paginatedItems.map((item) => (
               <article key={item._id} className="rounded-xl border border-zinc-100 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-zinc-900">{item.name} - {item.productName}</p>
@@ -126,6 +146,44 @@ export default function AdminReviewsPage() {
                 </div>
               </article>
             ))}
+
+            <div className="mt-1 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-zinc-500">{startItem}-{endItem} / {items.length}</p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="rounded-lg border-zinc-200"
+                  disabled={page <= 1}
+                  onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                >
+                  Prev
+                </Button>
+                {pageNumbers.map((pageNumber) => (
+                  <Button
+                    key={pageNumber}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className={`min-w-9 rounded-lg ${pageNumber === page ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-zinc-200 text-zinc-700"}`}
+                    onClick={() => setPage(pageNumber)}
+                  >
+                    {pageNumber}
+                  </Button>
+                ))}
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="rounded-lg border-zinc-200"
+                  disabled={page >= totalPages}
+                  onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
           </div>
         )}
       </section>

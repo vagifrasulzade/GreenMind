@@ -22,6 +22,19 @@ const normalizeCoupon = (coupon) => String(coupon || "").trim().toUpperCase();
 
 const getDiscountRate = (coupon) => VALID_COUPONS[normalizeCoupon(coupon)] || 0;
 
+const getAvailableStock = (product, selectedVariant) =>
+  Math.max(0, Number(selectedVariant?.stock ?? product?.stock ?? 0));
+
+const assertStockForRequest = ({ availableStock, requestedQuantity }) => {
+  if (availableStock <= 0) {
+    throw new ApiError(409, "Product is out of stock");
+  }
+
+  if (requestedQuantity > availableStock) {
+    throw new ApiError(409, "Requested quantity exceeds available stock");
+  }
+};
+
 const calculateSummary = (items, coupon) => {
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const shipping = subtotal > FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_FEE;
@@ -130,34 +143,35 @@ const upsertItem = async (userId, { productId, variantId = "", size = "", sku = 
   const effectivePrice = Number(selectedVariant?.price || product.price || 0);
 
   const normalizedQty = Math.max(1, Number(quantity) || 1);
-  const availableStock = Math.max(0, Number(selectedVariant?.stock ?? product.stock ?? 0));
-  if (availableStock <= 0) {
-    throw new ApiError(409, "Out of stock");
-  }
-  const clampedQty = normalizedQty > availableStock ? availableStock : normalizedQty;
+  const availableStock = getAvailableStock(product, selectedVariant);
+
   let cart = await Cart.findOne({ user: userId });
   if (!cart) cart = await Cart.create({ user: userId, items: [] });
+
   const idx = cart.items.findIndex((item) => isSameCartLine(item, productId, {
     variantId: effectiveVariantId,
     size: effectiveSize,
     sku: effectiveSku,
   }));
+
   if (idx > -1) {
     const currentQty = Math.max(1, Number(cart.items[idx].quantity || 1));
-    const requestedQty = mode === "set" ? clampedQty : currentQty + clampedQty;
-    cart.items[idx].quantity = Math.min(requestedQty, availableStock);
+    const requestedQty = mode === "set" ? normalizedQty : currentQty + normalizedQty;
+    assertStockForRequest({ availableStock, requestedQuantity: requestedQty });
+    cart.items[idx].quantity = requestedQty;
     cart.items[idx].variantId = effectiveVariantId;
     cart.items[idx].size = effectiveSize;
     cart.items[idx].sku = effectiveSku;
     cart.items[idx].unitPrice = effectivePrice;
   } else {
+    assertStockForRequest({ availableStock, requestedQuantity: normalizedQty });
     cart.items.push({
       product: productId,
       variantId: effectiveVariantId,
       size: effectiveSize,
       sku: effectiveSku,
       unitPrice: effectivePrice,
-      quantity: clampedQty,
+      quantity: normalizedQty,
     });
   }
   await cart.save();
@@ -203,4 +217,84 @@ const updateCoupon = async (userId, coupon) => {
   return serializeCart(populated, userId);
 };
 
-module.exports = { getCart, upsertItem, removeItem, updateCoupon };
+const mergeGuestCart = async (userId, { items = [], mergeToken = "" } = {}) => {
+  const safeToken = String(mergeToken || "").trim();
+  if (!safeToken) {
+    throw new ApiError(400, "Merge token is required");
+  }
+
+  const normalizedItems = Array.isArray(items)
+    ? items
+        .map((item) => ({
+          productId: String(item?.productId || "").trim(),
+          variantId: String(item?.variantId || "").trim(),
+          size: String(item?.size || "").trim(),
+          sku: String(item?.sku || "").trim(),
+          quantity: Math.max(1, Number(item?.quantity || 1)),
+        }))
+        .filter((item) => item.productId)
+    : [];
+
+  let cart = await Cart.findOne({ user: userId });
+  if (!cart) {
+    cart = await Cart.create({ user: userId, items: [], mergeTokens: [] });
+  }
+
+  const appliedTokens = Array.isArray(cart.mergeTokens) ? cart.mergeTokens : [];
+  if (appliedTokens.includes(safeToken)) {
+    const populatedExisting = await populateCartProducts(Cart.findById(cart._id));
+    return serializeCart(populatedExisting, userId);
+  }
+
+  for (const guestItem of normalizedItems) {
+    if (!mongoose.Types.ObjectId.isValid(guestItem.productId)) continue;
+
+    const product = await Product.findById(guestItem.productId).select("stock name size price variants").lean();
+    if (!product) continue;
+
+    const selectedVariant = resolveVariant(product, guestItem.variantId, guestItem.size);
+    const effectiveVariantId = guestItem.variantId || (selectedVariant?._id ? String(selectedVariant._id) : "");
+    const effectiveSize = guestItem.size || selectedVariant?.size || product.size || "";
+    const effectiveSku = guestItem.sku || selectedVariant?.sku || "";
+    const effectivePrice = Number(selectedVariant?.price || product.price || 0);
+
+    const availableStock = Math.max(0, Number(selectedVariant?.stock ?? product.stock ?? 0));
+    if (availableStock <= 0) continue;
+
+    const addQty = Math.min(guestItem.quantity, availableStock);
+
+    const idx = cart.items.findIndex((item) =>
+      isSameCartLine(item, guestItem.productId, {
+        variantId: effectiveVariantId,
+        size: effectiveSize,
+        sku: effectiveSku,
+      })
+    );
+
+    if (idx > -1) {
+      const currentQty = Math.max(1, Number(cart.items[idx].quantity || 1));
+      cart.items[idx].quantity = Math.min(currentQty + addQty, availableStock);
+      cart.items[idx].variantId = effectiveVariantId;
+      cart.items[idx].size = effectiveSize;
+      cart.items[idx].sku = effectiveSku;
+      cart.items[idx].unitPrice = effectivePrice;
+    } else {
+      cart.items.push({
+        product: guestItem.productId,
+        variantId: effectiveVariantId,
+        size: effectiveSize,
+        sku: effectiveSku,
+        unitPrice: effectivePrice,
+        quantity: addQty,
+      });
+    }
+  }
+
+  cart.mergeTokens = [...appliedTokens, safeToken].slice(-20);
+  await cart.save();
+
+  const populated = await populateCartProducts(Cart.findById(cart._id));
+  return serializeCart(populated, userId);
+};
+
+module.exports = { getCart, upsertItem, removeItem, updateCoupon, mergeGuestCart };

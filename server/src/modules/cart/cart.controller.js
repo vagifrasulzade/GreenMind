@@ -37,4 +37,12 @@ const setCoupon = asyncHandler(async (req, res) => {
   res.json(cart);
 });
 
-module.exports = { get, addOrUpdateItem, updateItemQuantity, removeItem, setCoupon };
+const mergeGuest = asyncHandler(async (req, res) => {
+  const cart = await service.mergeGuestCart(req.user._id, {
+    items: req.body?.items,
+    mergeToken: req.body?.mergeToken,
+  });
+  res.json(cart);
+});
+
+module.exports = { get, addOrUpdateItem, updateItemQuantity, removeItem, setCoupon, mergeGuest };

@@ -5,7 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { CategoryList } from "@/components/product/shop/category-list";
 import { CategorySelect } from "@/components/product/shop/category-select";
-import { ProductCategory, SIZE_OPTIONS } from "@/components/product/shop/types";
+import { GARDENING_UNIT_OPTIONS, ProductCategory, SIZE_OPTIONS } from "@/components/product/shop/types";
 
 type FilterSidebarProps = {
   category: string;
@@ -36,6 +36,14 @@ export function FilterSidebar({
   onInStockChange,
   onClearFilters,
 }: FilterSidebarProps) {
+  const selectedCategory = categories.find((item) => item._id === category);
+  const normalizedCategory = String(selectedCategory?.name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
+  const isGardeningCategory = normalizedCategory === "gardening";
+  const optionValues = isGardeningCategory ? GARDENING_UNIT_OPTIONS : SIZE_OPTIONS;
+
   return (
     <aside className="rounded-2xl border border-[#deeee8] bg-white p-4 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
@@ -58,7 +66,7 @@ export function FilterSidebar({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#6a8a7f]">Size</label>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#6a8a7f]">{isGardeningCategory ? "Unit" : "Size"}</label>
           <div className="flex flex-wrap gap-2">
             <Badge
               asChild
@@ -67,7 +75,7 @@ export function FilterSidebar({
             >
               <button type="button" onClick={() => onSizeChange("")}>All</button>
             </Badge>
-            {SIZE_OPTIONS.map((s) => (
+            {optionValues.map((s) => (
               <Badge
                 key={s}
                 asChild

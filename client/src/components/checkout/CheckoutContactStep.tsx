@@ -1,6 +1,7 @@
 "use client";
 
 import { z } from "zod";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -41,18 +42,28 @@ export function CheckoutContactStep({
       .refine((v) => v.replace(/\D/g, "").length >= 6, t.t("contact.validation.minPhoneDigits")),
   });
 
-  const parsed = parseStoredPhone(initialValues.phone);
+  const defaults = useMemo(() => {
+    const parsed = parseStoredPhone(initialValues.phone);
+    return {
+      fullName: initialValues.fullName || "",
+      email: initialValues.email || "",
+      phoneCountryCode: parsed.phoneCountryCode,
+      phoneLocal: parsed.phoneLocal,
+    };
+  }, [initialValues.email, initialValues.fullName, initialValues.phone]);
 
   const form = useForm<CheckoutContactFormInput>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      fullName: initialValues.fullName,
-      email: initialValues.email,
-      phoneCountryCode: parsed.phoneCountryCode,
-      phoneLocal: parsed.phoneLocal,
-    },
+    defaultValues: defaults,
     mode: "onChange",
   });
+
+  useEffect(() => {
+    // When checkout pre-fills values after auth/profile hydration, sync them into RHF state
+    // and run validation so submit button state matches visible field values.
+    form.reset(defaults);
+    void form.trigger();
+  }, [defaults, form]);
 
   const handleNext = async (values: CheckoutContactFormInput) => {
     try {
@@ -64,23 +75,24 @@ export function CheckoutContactStep({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <h2 className="text-lg font-extrabold tracking-tight text-[#163c31]">{t.t("contact.title")}</h2>
-        <p className="text-sm text-[#5f7f74]">{t.t("contact.description")}</p>
+    <div className="space-y-5">
+      <div className="space-y-1.5">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#5b7a6e]">{t.t("steps.contact.title")}</p>
+        <h2 className="text-xl font-semibold tracking-tight text-[#1f3f33]">{t.t("contact.title")}</h2>
+        <p className="text-sm text-[#5d776b]">{t.t("contact.description")}</p>
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleNext)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(handleNext)} className="space-y-5 rounded-3xl border border-[#dce8e1] bg-[#f9fcfa] p-4 sm:p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[#5f7f74]">{t.t("contact.fullName")}</FormLabel>
+                  <FormLabel className="text-xs font-semibold uppercase tracking-wide text-[#547366]">{t.t("contact.fullName")}</FormLabel>
                   <FormControl>
-                    <Input className="gm-input h-14 rounded-2xl" placeholder={t.t("contact.placeholderFullName")} {...field} />
+                    <Input className="h-12 rounded-2xl border-[#cfe0d7] bg-white text-[#163c31] focus-visible:border-[#2a6a52] focus-visible:ring-[#d8ebe2]" placeholder={t.t("contact.placeholderFullName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -92,9 +104,9 @@ export function CheckoutContactStep({
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[#5f7f74]">{t.t("contact.email")}</FormLabel>
+                  <FormLabel className="text-xs font-semibold uppercase tracking-wide text-[#547366]">{t.t("contact.email")}</FormLabel>
                   <FormControl>
-                    <Input className="gm-input h-14 rounded-2xl" placeholder={t.t("contact.placeholderEmail")} type="email" {...field} />
+                    <Input className="h-12 rounded-2xl border-[#cfe0d7] bg-white text-[#163c31] focus-visible:border-[#2a6a52] focus-visible:ring-[#d8ebe2]" placeholder={t.t("contact.placeholderEmail")} type="email" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -108,11 +120,11 @@ export function CheckoutContactStep({
             render={({ field, fieldState }) => (
               <FormItem>
                 <FormControl>
-                  <div className="space-y-1">
+                  <div className="rounded-2xl border border-[#d7e5de] bg-white px-3 py-2.5">
                     <PhoneNumberInput
                       compact
                       label={t.t("contact.phone")}
-                      countryCode={form.watch("phoneCountryCode") ?? parsed.phoneCountryCode}
+                      countryCode={form.watch("phoneCountryCode") ?? defaults.phoneCountryCode}
                       phoneNumber={field.value}
                       invalid={Boolean(fieldState.error)}
                       onCountryChange={(country) => form.setValue("phoneCountryCode", country.code, { shouldValidate: true })}
@@ -126,8 +138,8 @@ export function CheckoutContactStep({
             )}
           />
 
-          <div className="flex items-center justify-end pt-2">
-            <Button type="submit" className="gm-btn-primary h-14 w-full rounded-2xl text-[15px]" disabled={disabled || form.formState.isSubmitting || !form.formState.isValid}>
+          <div className="border-t border-[#dce8e1] pt-4">
+            <Button type="submit" className="h-12 w-full rounded-2xl bg-[#1f5a45] text-[15px] font-semibold text-white hover:bg-[#184a39]" disabled={disabled || form.formState.isSubmitting || !form.formState.isValid}>
               {t.t("contact.continueToShipping")}
             </Button>
           </div>

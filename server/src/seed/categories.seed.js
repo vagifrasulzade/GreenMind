@@ -1,17 +1,25 @@
 const connectDb = require("../config/db");
 const Category = require("../models/Category");
+const { CATEGORY_DEFINITIONS } = require("../constants/product-categories");
 
-const CATEGORY_ROWS = [
-  { name: "House Plants", slug: "house-plants", icon: "🪴", image: "/images/categories/house.jpg" },
-  { name: "Potter Plants", slug: "potter-plants", icon: "🏺", image: "/images/categories/potter.jpg" },
-  { name: "Seeds", slug: "seeds", icon: "🌱", image: "/images/categories/seeds.jpg" },
-  { name: "Small Plants", slug: "small-plants", icon: "🍃", image: "/images/categories/small-plants.jpg" },
-  { name: "Big Plants", slug: "big-plants", icon: "🌿", image: "/images/categories/big-plants.jpg" },
-  { name: "Succulents", slug: "succulents", icon: "🌵", image: "/images/categories/succulents.jpg" },
-  { name: "Terrariums", slug: "terrariums", icon: "🫙", image: "/images/categories/terrariums.jpg" },
-  { name: "Gardening", slug: "gardening", icon: "🧤", image: "/images/categories/gardening.jpg" },
-  { name: "Accessories", slug: "accessories", icon: "🧴", image: "/images/categories/accessories.jpg" },
-];
+const CATEGORY_MEDIA = {
+  "house-plants": { icon: "🪴", image: "/images/categories/house.jpg" },
+  "potter-plants": { icon: "🏺", image: "/images/categories/potter.jpg" },
+  seeds: { icon: "🌱", image: "/images/categories/seeds.jpg" },
+  "small-plants": { icon: "🍃", image: "/images/categories/small-plants.jpg" },
+  "big-plants": { icon: "🌿", image: "/images/categories/big-plants.jpg" },
+  succulents: { icon: "🌵", image: "/images/categories/succulents.jpg" },
+  terrariums: { icon: "🫙", image: "/images/categories/terrariums.jpg" },
+  gardening: { icon: "🧤", image: "/images/categories/gardening.jpg" },
+  accessories: { icon: "🧴", image: "/images/categories/accessories.jpg" },
+};
+
+const CATEGORY_ROWS = CATEGORY_DEFINITIONS.map((item) => ({
+  name: item.name,
+  slug: item.slug,
+  icon: CATEGORY_MEDIA[item.slug]?.icon || "",
+  image: CATEGORY_MEDIA[item.slug]?.image || "",
+}));
 
 const categoriesSeed = async (CategoryModel = Category) => {
   await CategoryModel.deleteMany({});

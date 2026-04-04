@@ -11,6 +11,10 @@ type ProductVariantBuilderProps = {
   setValue: UseFormSetValue<AdminProductFormInput>;
   watch: UseFormWatch<AdminProductFormInput>;
   errors: FieldErrors<AdminProductFormInput>;
+  optionValues?: string[];
+  optionLabel?: string;
+  optionPlaceholder?: string;
+  skuPrefix?: string;
 };
 
 export function ProductVariantBuilder(props: ProductVariantBuilderProps) {

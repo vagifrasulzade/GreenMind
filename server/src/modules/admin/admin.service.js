@@ -927,7 +927,10 @@ const updateUser = async (id, payload = {}) => {
   return user;
 };
 const listOrders = async () => Order.find().sort({ createdAt: -1 });
-const listProducts = async () => Product.find().sort({ createdAt: -1 });
+const listProducts = async () =>
+  Product.find()
+    .populate("category", "name slug")
+    .sort({ createdAt: -1 });
 const listCategories = async () => {
   const categories = await Category.find().sort({ createdAt: -1 }).lean();
   const categoryIds = categories.map((category) => category._id);

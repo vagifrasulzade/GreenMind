@@ -150,10 +150,11 @@ export function CheckoutPaymentStep({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <h2 className="text-lg font-extrabold tracking-tight text-[#163c31]">{t.t("paymentStep.title")}</h2>
-        <p className="text-sm text-[#5f7f74]">{t.t("paymentStep.description")}</p>
+    <div className="space-y-5">
+      <div className="space-y-1.5">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#5b7a6e]">{t.t("steps.payment.title")}</p>
+        <h2 className="text-xl font-semibold tracking-tight text-[#1f3f33]">{t.t("paymentStep.title")}</h2>
+        <p className="text-sm text-[#5d776b]">{t.t("paymentStep.description")}</p>
       </div>
 
       <div className="space-y-3">
@@ -161,12 +162,12 @@ export function CheckoutPaymentStep({
           <button
             type="button"
             className={cn(
-              "flex items-center gap-3 rounded-2xl border bg-white p-4 text-left shadow-sm transition-shadow hover:shadow-md",
-              paymentSelection?.type === "cod" ? "border-[#7eb5a6] ring-4 ring-[#d4ece6]/70" : "border-[#e8f2ee]"
+              "flex items-center gap-3 rounded-2xl border bg-white p-4 text-left shadow-[0_3px_10px_rgba(21,56,43,0.05)] transition-shadow hover:shadow-[0_6px_14px_rgba(21,56,43,0.07)]",
+              paymentSelection?.type === "cod" ? "border-[#95b9a9] ring-4 ring-[#e3f0e9]/80" : "border-[#dce8e1]"
             )}
             onClick={() => onPaymentSelectionChange({ type: "cod" })}
           >
-            <ShieldCheck className="size-5 text-[#047857]" />
+            <ShieldCheck className="size-5 text-[#1f5a45]" />
             <div>
               <p className="font-semibold text-[#163c31]">{t.t("paymentStep.cashOnDelivery")}</p>
               <p className="text-sm text-[#5f7f74]">{t.t("paymentStep.payOnDelivery")}</p>
@@ -176,15 +177,15 @@ export function CheckoutPaymentStep({
           <button
             type="button"
             className={cn(
-              "flex items-center gap-3 rounded-2xl border bg-white p-4 text-left shadow-sm transition-shadow hover:shadow-md",
-              paymentSelection?.type !== "cod" ? "border-[#7eb5a6] ring-4 ring-[#d4ece6]/70" : "border-[#e8f2ee]"
+              "flex items-center gap-3 rounded-2xl border bg-white p-4 text-left shadow-[0_3px_10px_rgba(21,56,43,0.05)] transition-shadow hover:shadow-[0_6px_14px_rgba(21,56,43,0.07)]",
+              paymentSelection?.type !== "cod" ? "border-[#95b9a9] ring-4 ring-[#e3f0e9]/80" : "border-[#dce8e1]"
             )}
             onClick={() => {
               if (defaultCard) onPaymentSelectionChange({ type: "saved-card", cardId: defaultCard._id });
               else onPaymentSelectionChange({ type: "new-card", draft: { cardholderName: "", cardNumber: "", expMonth: null, expYear: null, cvv: "", saveCard: true } });
             }}
           >
-            <CreditCard className="size-5 text-[#047857]" />
+            <CreditCard className="size-5 text-[#1f5a45]" />
             <div>
               <p className="font-semibold text-[#163c31]">{t.t("paymentStep.cardPayment")}</p>
               <p className="text-sm text-[#5f7f74]">{t.t("paymentStep.cardPaymentHint")}</p>
@@ -202,7 +203,7 @@ export function CheckoutPaymentStep({
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-full border-[#d6e8e3] text-[#21463a] hover:bg-[#f0faf6]"
+                className="rounded-full border-[#d5e2db] text-[#234739] hover:bg-[#edf4ef]"
                 onClick={() => setAddOpen(true)}
               >
                 <Plus className="mr-2 size-4" />
@@ -210,17 +211,17 @@ export function CheckoutPaymentStep({
               </Button>
             </div>
 
-            {cardsLoading ? <div className="h-28 animate-pulse rounded-2xl border border-[#e8f2ee] bg-white" /> : null}
+            {cardsLoading ? <div className="h-28 animate-pulse rounded-2xl border border-[#dce8e1] bg-white" /> : null}
 
             {cardsLoading ? null : savedCards.length === 0 ? (
-              <div className="flex items-center justify-between rounded-2xl border border-dashed border-[#d6e8e3] bg-[#f9fdfb] px-6 py-8">
+              <div className="flex items-center justify-between rounded-2xl border border-dashed border-[#d6e3dc] bg-[#f8fbf8] px-6 py-8">
                 <div>
                   <p className="font-semibold text-[#163c31]">No saved cards yet</p>
                   <p className="text-sm text-[#56756c]">{t.t("paymentStep.noSavedCardsHint")}</p>
                 </div>
                 <Button
                   type="button"
-                  className="rounded-full bg-[#163c31] font-semibold text-[#f4fbf8] hover:bg-[#0f3027] hover:text-white"
+                  className="rounded-full bg-[#1f5a45] font-semibold text-white hover:bg-[#184a39]"
                   onClick={() => setAddOpen(true)}
                 >
                   {t.t("paymentStep.addCard")}
@@ -235,8 +236,8 @@ export function CheckoutPaymentStep({
                       key={c._id}
                       type="button"
                       className={cn(
-                        "group relative rounded-2xl border bg-white p-4 text-left shadow-sm transition-shadow hover:shadow-md",
-                        isSelected ? "border-[#7eb5a6] ring-4 ring-[#d4ece6]/70" : "border-[#e8f2ee]"
+                        "group relative rounded-2xl border bg-white p-4 text-left shadow-[0_3px_10px_rgba(21,56,43,0.05)] transition-shadow hover:shadow-[0_6px_14px_rgba(21,56,43,0.07)]",
+                        isSelected ? "border-[#95b9a9] ring-4 ring-[#e3f0e9]/80" : "border-[#dce8e1]"
                       )}
                       onClick={() => onPaymentSelectionChange({ type: "saved-card", cardId: c._id })}
                     >
@@ -255,7 +256,7 @@ export function CheckoutPaymentStep({
                           </p>
                           <p className="mt-2 truncate text-sm font-medium text-[#163c31]">{c.cardholderName}</p>
                         </div>
-                        <CreditCard className={cn("size-5", isSelected ? "text-[#047857]" : "text-[#8aa096]")} />
+                        <CreditCard className={cn("size-5", isSelected ? "text-[#1f5a45]" : "text-[#8aa096]")} />
                       </div>
                     </button>
                   );
@@ -266,7 +267,7 @@ export function CheckoutPaymentStep({
         ) : null}
 
         {paymentSelection?.type === "new-card" ? (
-          <div className="rounded-2xl border border-[#e8f2ee] bg-white p-4">
+          <div className="rounded-2xl border border-[#dce8e1] bg-white p-4">
             <p className="text-sm font-semibold text-[#163c31]">New card</p>
             <p className="mt-1 text-sm text-[#5f7f74]">{t.t("paymentStep.useAddNewCard")}</p>
           </div>
@@ -274,7 +275,7 @@ export function CheckoutPaymentStep({
       </div>
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border-[#e8f2ee] bg-white text-[#356b5a] shadow-xl sm:max-w-lg">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border-[#dce8e1] bg-white text-[#356b5a] shadow-lg sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-[#2d6b58]">{t.t("paymentStep.addNewCard")}</DialogTitle>
           </DialogHeader>
@@ -288,7 +289,7 @@ export function CheckoutPaymentStep({
                   <FormItem>
                     <FormLabel className="text-[#5f7f74]">{t.t("paymentStep.cardholderName")}</FormLabel>
                     <FormControl>
-                      <Input className="gm-input h-14 rounded-2xl" placeholder={t.t("paymentStep.placeholderCardholder")} {...field} />
+                      <Input className="h-12 rounded-2xl border-[#cfe0d7] bg-white text-[#163c31] focus-visible:border-[#2a6a52] focus-visible:ring-[#d8ebe2]" placeholder={t.t("paymentStep.placeholderCardholder")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -303,7 +304,7 @@ export function CheckoutPaymentStep({
                     <FormLabel className="text-[#5f7f74]">{t.t("paymentStep.cardNumber16")}</FormLabel>
                     <FormControl>
                       <Input
-                        className="gm-input h-14 rounded-2xl"
+                        className="h-12 rounded-2xl border-[#cfe0d7] bg-white text-[#163c31] focus-visible:border-[#2a6a52] focus-visible:ring-[#d8ebe2]"
                         inputMode="numeric"
                         placeholder={t.t("paymentStep.placeholderCardNumber")}
                         maxLength={19}
@@ -334,7 +335,7 @@ export function CheckoutPaymentStep({
                         <FormControl>
                           <SelectTrigger
                             className={cn(
-                              "h-14 w-full rounded-2xl border border-[#cfe3db] bg-[#fbfefd] px-4 text-[15px] text-[#122d25] shadow-[0_1px_0_rgba(26,62,53,0.04)]",
+                              "h-12 w-full rounded-2xl border border-[#cfe0d7] bg-white px-4 text-[15px] text-[#163c31]",
                               "focus-visible:border-[#7eb5a6] focus-visible:ring-[3px] focus-visible:ring-[#d4ece6]/90 focus-visible:outline-none",
                               fieldState.invalid && "border-[#d76c6c]"
                             )}
@@ -367,7 +368,7 @@ export function CheckoutPaymentStep({
                         <FormControl>
                           <SelectTrigger
                             className={cn(
-                              "h-14 w-full rounded-2xl border border-[#cfe3db] bg-[#fbfefd] px-4 text-[15px] text-[#122d25] shadow-[0_1px_0_rgba(26,62,53,0.04)]",
+                              "h-12 w-full rounded-2xl border border-[#cfe0d7] bg-white px-4 text-[15px] text-[#163c31]",
                               "focus-visible:border-[#7eb5a6] focus-visible:ring-[3px] focus-visible:ring-[#d4ece6]/90 focus-visible:outline-none",
                               fieldState.invalid && "border-[#d76c6c]"
                             )}
@@ -397,7 +398,7 @@ export function CheckoutPaymentStep({
                     <FormLabel className="text-[#5f7f74]">{t.t("paymentStep.cvv")}</FormLabel>
                     <FormControl>
                       <Input
-                        className="gm-input h-14 rounded-2xl"
+                        className="h-12 rounded-2xl border-[#cfe0d7] bg-white text-[#163c31] focus-visible:border-[#2a6a52] focus-visible:ring-[#d8ebe2]"
                         inputMode="numeric"
                         placeholder={t.t("paymentStep.placeholderCvv")}
                         autoComplete="off"
@@ -410,7 +411,7 @@ export function CheckoutPaymentStep({
                 )}
               />
 
-              <div className="space-y-2 rounded-2xl border border-[#e8f2ee] bg-[#fbfefd] p-4">
+              <div className="space-y-2 rounded-2xl border border-[#dce8e1] bg-[#f8fbf8] p-4">
                 <FormField
                   control={cardForm.control}
                   name="saveCard"
@@ -450,7 +451,7 @@ export function CheckoutPaymentStep({
 
               <Button
                 type="submit"
-                className="gm-btn-primary w-full rounded-2xl h-14 text-[15px]"
+                className="h-12 w-full rounded-2xl bg-[#1f5a45] text-[15px] font-semibold text-white hover:bg-[#184a39]"
                 disabled={submitLoading}
               >
                 {submitLoading ? t.t("paymentStep.saving") : t.t("paymentStep.useThisCard")}

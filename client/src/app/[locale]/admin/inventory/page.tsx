@@ -34,6 +34,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useScopedI18n } from "@/i18n/provider";
+import { normalizeImageSrc } from "@/lib/utils";
 
 const badgeClassMap: Record<AdminInventoryStatus, string> = {
   in_stock: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
@@ -57,6 +58,8 @@ export default function AdminInventoryPage() {
   const [status, setStatus] = useState<"all" | AdminInventoryStatus>("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const perPage = 10;
   const [success, setSuccess] = useState<string | null>(null);
   const [isStockModalOpen, setIsStockModalOpen] = useState(false);
   const [updatingStock, setUpdatingStock] = useState(false);
@@ -93,6 +96,24 @@ export default function AdminInventoryPage() {
   }, [loadInventory]);
 
   const filteredRows = items;
+
+  useEffect(() => {
+    setPage(1);
+  }, [q, status]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / perPage));
+  const paginatedRows = useMemo(() => {
+    const start = (page - 1) * perPage;
+    return filteredRows.slice(start, start + perPage);
+  }, [filteredRows, page]);
+
+  useEffect(() => {
+    setPage((prev) => Math.min(prev, totalPages));
+  }, [totalPages]);
+
+  const pageNumbers = useMemo(() => Array.from({ length: totalPages }, (_, i) => i + 1), [totalPages]);
+  const startItem = filteredRows.length === 0 ? 0 : (page - 1) * perPage + 1;
+  const endItem = Math.min(page * perPage, filteredRows.length);
 
   const parsedVariantDraft = useMemo(() => {
     const rows: Array<{ variantId: string; stock: number }> = [];
@@ -235,6 +256,7 @@ export default function AdminInventoryPage() {
             {t.t("inventoryPage.empty")}
           </div>
         ) : (
+          <>
           <Table>
             <TableHeader>
               <TableRow>
@@ -250,11 +272,11 @@ export default function AdminInventoryPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredRows.map((item) => (
+              {paginatedRows.map((item) => (
                 <TableRow key={item._id}>
                   <TableCell>
                     <Image
-                      src={item.images?.[0] || "/images/products/placeholder.png"}
+                      src={normalizeImageSrc(item.images?.[0])}
                       alt={item.name}
                       width={56}
                       height={56}
@@ -313,6 +335,45 @@ export default function AdminInventoryPage() {
               ))}
             </TableBody>
           </Table>
+
+          <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-zinc-500">{startItem}-{endItem} / {filteredRows.length}</p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page <= 1}
+                onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+              >
+                Prev
+              </Button>
+              {pageNumbers.map((pageNumber) => (
+                <Button
+                  key={pageNumber}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className={`min-w-9 rounded-lg ${pageNumber === page ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-zinc-200 text-zinc-700"}`}
+                  onClick={() => setPage(pageNumber)}
+                >
+                  {pageNumber}
+                </Button>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page >= totalPages}
+                onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+          </>
         )}
       </section>
 

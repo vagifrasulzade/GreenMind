@@ -18,16 +18,27 @@ type ProductVariantsBuilderProps = {
   setValue: UseFormSetValue<AdminProductFormInput>;
   watch: UseFormWatch<AdminProductFormInput>;
   errors: FieldErrors<AdminProductFormInput>;
+  optionValues?: string[];
+  optionLabel?: string;
+  optionPlaceholder?: string;
+  skuPrefix?: string;
 };
 
-export function ProductVariantsBuilder({ control, register, setValue, watch, errors }: ProductVariantsBuilderProps) {
+export function ProductVariantsBuilder({
+  control,
+  register,
+  setValue,
+  watch,
+  errors,
+  optionValues = ["S", "M", "L", "XL"],
+  optionLabel,
+  optionPlaceholder,
+  skuPrefix,
+}: ProductVariantsBuilderProps) {
   const adminT = useScopedI18n("admin");
-  const sizeOptions = [
-    { value: "S", label: adminT.t("productForm.variants.sizeOptions.s") },
-    { value: "M", label: adminT.t("productForm.variants.sizeOptions.m") },
-    { value: "L", label: adminT.t("productForm.variants.sizeOptions.l") },
-    { value: "XL", label: adminT.t("productForm.variants.sizeOptions.xl") },
-  ];
+  const sizeOptions = optionValues.map((value) => ({ value, label: value }));
+  const resolvedOptionLabel = optionLabel || adminT.t("productForm.variants.size");
+  const resolvedPlaceholder = optionPlaceholder || adminT.t("productForm.variants.selectSize");
   const { fields, append, remove } = useFieldArray({
     control,
     name: "variants",
@@ -35,20 +46,26 @@ export function ProductVariantsBuilder({ control, register, setValue, watch, err
 
   const variants = watch("variants");
   const productName = watch("name");
+  const productSlug = watch("slug");
+
+  const normalizeSkuToken = (value: string, fallback: string) => {
+    const normalized = String(value || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    return normalized || fallback;
+  };
 
   const buildSku = (variantIndex: number) => {
-    const base = String(productName || "PRODUCT")
-      .trim()
-      .toUpperCase()
-      .replace(/[^A-Z0-9\s-]/g, "")
-      .replace(/\s+/g, "-")
-      .slice(0, 14) || "PRODUCT";
-    const size = String(variants[variantIndex]?.size || "M")
-      .trim()
-      .toUpperCase()
-      .replace(/[^A-Z0-9-]/g, "") || "M";
-    const randomCode = Math.floor(100000 + Math.random() * 900000);
-    return `${base}-${size}-${randomCode}`;
+    const categoryToken = normalizeSkuToken(skuPrefix || "product", "product");
+    const productToken = normalizeSkuToken(productSlug || productName || "item", "item");
+    const optionToken = normalizeSkuToken(variants[variantIndex]?.size || optionValues[0] || "std", "std");
+    const randomCode = Math.floor(10000 + Math.random() * 90000);
+    return `${categoryToken}-${productToken}-${optionToken}-${randomCode}`;
   };
 
   const setDefaultVariant = (index: number) => {
@@ -104,10 +121,10 @@ export function ProductVariantsBuilder({ control, register, setValue, watch, err
 
             <div className="grid gap-4 md:grid-cols-12">
               <div className="md:col-span-4">
-                <Label className="mb-2 block text-xs">{adminT.t("productForm.variants.size")}</Label>
+                <Label className="mb-2 block text-xs">{resolvedOptionLabel}</Label>
                 <Select value={watch(`variants.${index}.size`) || ""} onValueChange={(value) => setValue(`variants.${index}.size`, value, { shouldValidate: true })}>
-                  <SelectTrigger className="h-11 rounded-xl px-3 text-sm font-medium">
-                    <SelectValue placeholder={adminT.t("productForm.variants.selectSize")} />
+                  <SelectTrigger className="h-11 w-full rounded-xl px-3 text-sm font-medium">
+                    <SelectValue placeholder={resolvedPlaceholder} />
                   </SelectTrigger>
                   <SelectContent>
                     {sizeOptions.map((size) => (

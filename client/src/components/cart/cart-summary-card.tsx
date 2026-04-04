@@ -15,6 +15,7 @@ type CartSummaryCardProps = {
   checkoutHref?: string;
   couponLoading?: boolean;
   checkoutDisabled?: boolean;
+  checkoutDisabledReason?: string;
   onCouponCodeChange: (value: string) => void;
   onApplyCoupon: () => void;
 };
@@ -27,6 +28,7 @@ export function CartSummaryCard({
   checkoutHref,
   couponLoading = false,
   checkoutDisabled = false,
+  checkoutDisabledReason,
   onCouponCodeChange,
   onApplyCoupon,
 }: CartSummaryCardProps) {
@@ -77,6 +79,10 @@ export function CartSummaryCard({
       >
         <Link href={safeCheckoutHref}>{t.t("proceedToCheckout")}</Link>
       </Button>
+
+      {checkoutDisabled && checkoutDisabledReason ? (
+        <p className="mt-2 text-xs font-medium text-rose-600">{checkoutDisabledReason}</p>
+      ) : null}
 
       <div className="mt-4 flex items-center gap-2 text-xs text-[#54776b]">
         <ShieldCheck className="size-4 text-[#2d8b6e]" />

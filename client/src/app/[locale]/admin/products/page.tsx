@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/table";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useScopedI18n } from "@/i18n/provider";
+import { normalizeImageSrc } from "@/lib/utils";
 
 type ProductRow = {
   id: string;
@@ -50,8 +51,14 @@ export default function AdminProductsPage() {
   const debouncedQ = useDebounce(q, 350);
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
-  const [page] = useState(1);
-  const [limit] = useState(20);
+  const [page, setPage] = useState(1);
+  const limit = 10;
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    total: 0,
+    totalPages: 1,
+  });
   const [categoryOptions, setCategoryOptions] = useState<Array<{ _id: string; name: string }>>([]);
   const tRef = useRef(adminT);
 
@@ -72,16 +79,13 @@ export default function AdminProductsPage() {
         limit,
       });
 
-      // Debug response shape to match frontend parsing with backend payload.
-      console.log("[admin/products] raw response", res);
-
       const responseLike = res as {
         items?: Array<{
           _id: string;
           name: string;
           image?: string;
           images?: string[];
-          category?: { name: string };
+          category?: { _id?: string; name?: string; slug?: string } | string;
           price?: number;
           stock?: number;
         }>;
@@ -90,7 +94,7 @@ export default function AdminProductsPage() {
           name: string;
           image?: string;
           images?: string[];
-          category?: { name: string };
+          category?: { _id?: string; name?: string; slug?: string } | string;
           price?: number;
           stock?: number;
         }> };
@@ -99,7 +103,7 @@ export default function AdminProductsPage() {
           name: string;
           image?: string;
           images?: string[];
-          category?: { name: string };
+          category?: { _id?: string; name?: string; slug?: string } | string;
           price?: number;
           stock?: number;
         }>;
@@ -114,35 +118,56 @@ export default function AdminProductsPage() {
             ? responseLike.products
             : [];
 
-      console.log("[admin/products] parsed items", {
-        count: list.length,
-        pagination: responseLike.pagination,
-      });
-
       if (!Array.isArray(list)) {
         setItems([]);
+        setPagination({ page: 1, limit, total: 0, totalPages: 1 });
         return;
       }
 
+      const resolvedPagination = responseLike.pagination || {
+        page,
+        limit,
+        total: list.length,
+        totalPages: Math.max(1, Math.ceil(list.length / limit)),
+      };
+
+      setPagination({
+        page: Number(resolvedPagination.page || page),
+        limit: Number(resolvedPagination.limit || limit),
+        total: Number(resolvedPagination.total || 0),
+        totalPages: Number(resolvedPagination.totalPages || 1),
+      });
+
       setItems(
-        list.map((product) => ({
-          id: product._id,
-          image: product.image || product.images?.[0] || "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=200&q=80",
-          name: product.name,
-          category: product.category?.name || tRef.current.t("productsPage.general"),
-          price: `$${Number(product.price || 0).toFixed(2)}`,
-          stock: Number(product.stock || 0),
-          status: Number(product.stock || 0) === 0 ? "draft" : Number(product.stock || 0) < 15 ? "low-stock" : "active",
-        }))
+        list.map((product) => {
+          const categoryName = typeof product.category === "object" && product.category
+            ? String(product.category.name || "").trim()
+            : "";
+
+          return {
+            id: product._id,
+            image: product.image || product.images?.[0] || "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=200&q=80",
+            name: product.name,
+            category: categoryName || "Uncategorized",
+            price: `$${Number(product.price || 0).toFixed(2)}`,
+            stock: Number(product.stock || 0),
+            status: Number(product.stock || 0) === 0 ? "draft" : Number(product.stock || 0) < 15 ? "low-stock" : "active",
+          };
+        })
       );
     } catch (err) {
       console.error("[admin/products] fetch error", err);
       setError(err instanceof Error ? err.message : tRef.current.t("productsPage.errors.load"));
       setItems([]);
+      setPagination({ page: 1, limit, total: 0, totalPages: 1 });
     } finally {
       setLoading(false);
     }
   }, [category, debouncedQ, limit, page, status]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedQ, category, status]);
 
   useEffect(() => {
     const loadCategories = async () => {
@@ -175,6 +200,11 @@ export default function AdminProductsPage() {
       toast.error(err instanceof Error ? err.message : adminT.t("productsPage.errors.delete"));
     }
   };
+
+  const totalPages = Math.max(1, pagination.totalPages || 1);
+  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const startItem = pagination.total === 0 ? 0 : (page - 1) * limit + 1;
+  const endItem = Math.min(page * limit, pagination.total);
 
   return (
     <div className="space-y-5 pb-8">
@@ -254,7 +284,7 @@ export default function AdminProductsPage() {
             ) : items.map((product) => (
               <TableRow key={product.id}>
                 <TableCell>
-                  <Image src={product.image} alt={product.name} width={56} height={56} className="h-12 w-12 rounded-xl object-cover" />
+                  <Image src={normalizeImageSrc(product.image)} alt={product.name} width={56} height={56} className="h-12 w-12 rounded-xl object-cover" />
                 </TableCell>
                 <TableCell className="font-semibold text-zinc-900">{product.name}</TableCell>
                 <TableCell>{product.category}</TableCell>
@@ -289,6 +319,56 @@ export default function AdminProductsPage() {
             ))}
           </TableBody>
         </Table>
+
+        <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-zinc-500">
+            {pagination.total > 0
+              ? `${startItem}-${endItem} / ${pagination.total}`
+              : `0 / ${pagination.total}`}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="rounded-lg border-zinc-200"
+              disabled={page <= 1 || loading}
+              onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+            >
+              Prev
+            </Button>
+
+            {pageNumbers.map((pageNumber) => (
+              <Button
+                key={pageNumber}
+                type="button"
+                variant="outline"
+                size="sm"
+                className={`min-w-9 rounded-lg ${
+                  pageNumber === page
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                    : "border-zinc-200 text-zinc-700"
+                }`}
+                disabled={loading}
+                onClick={() => setPage(pageNumber)}
+              >
+                {pageNumber}
+              </Button>
+            ))}
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="rounded-lg border-zinc-200"
+              disabled={page >= totalPages || loading}
+              onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+            >
+              Next
+            </Button>
+          </div>
+        </div>
       </section>
     </div>
   );

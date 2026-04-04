@@ -39,6 +39,8 @@ export default function AdminCustomersPage() {
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const perPage = 10;
 
   useEffect(() => {
     const timeoutId = window.setTimeout(async () => {
@@ -76,6 +78,24 @@ export default function AdminCustomersPage() {
     [items, q]
   );
 
+  useEffect(() => {
+    setPage(1);
+  }, [q]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const paginatedUsers = useMemo(() => {
+    const start = (page - 1) * perPage;
+    return filtered.slice(start, start + perPage);
+  }, [filtered, page]);
+
+  useEffect(() => {
+    setPage((prev) => Math.min(prev, totalPages));
+  }, [totalPages]);
+
+  const pageNumbers = useMemo(() => Array.from({ length: totalPages }, (_, i) => i + 1), [totalPages]);
+  const startItem = filtered.length === 0 ? 0 : (page - 1) * perPage + 1;
+  const endItem = Math.min(page * perPage, filtered.length);
+
   return (
     <div className="space-y-5 pb-8">
       <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
@@ -107,6 +127,7 @@ export default function AdminCustomersPage() {
             {t.t("customersPage.empty")}
           </div>
         ) : (
+          <>
           <Table>
             <TableHeader>
               <TableRow>
@@ -118,7 +139,7 @@ export default function AdminCustomersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filtered.map((user) => (
+              {paginatedUsers.map((user) => (
                 <TableRow key={user.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -146,6 +167,45 @@ export default function AdminCustomersPage() {
               ))}
             </TableBody>
           </Table>
+
+          <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-zinc-500">{startItem}-{endItem} / {filtered.length}</p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page <= 1}
+                onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+              >
+                Prev
+              </Button>
+              {pageNumbers.map((pageNumber) => (
+                <Button
+                  key={pageNumber}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className={`min-w-9 rounded-lg ${pageNumber === page ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-zinc-200 text-zinc-700"}`}
+                  onClick={() => setPage(pageNumber)}
+                >
+                  {pageNumber}
+                </Button>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page >= totalPages}
+                onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+          </>
         )}
       </section>
     </div>

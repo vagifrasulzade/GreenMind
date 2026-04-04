@@ -15,7 +15,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
 import { loginFormSchema, type FieldErrors, type LoginFormInput } from "@/lib/validations/auth";
+import { dispatchCartUpdated } from "@/lib/cart-events";
+import { getGuestCartItemsForSync, syncGuestCartToServerWithFallback } from "@/features/cart/api";
 import { useAuthStore } from "@/store/auth.store";
+import { useCartStore } from "@/store/cart.store";
 import { useScopedI18n } from "@/i18n/provider";
 
 interface ApiErrorResponse {
@@ -26,6 +29,8 @@ interface ApiErrorResponse {
 interface LoginFormProps {
   locale: string;
 }
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const authCheckboxClass =
   "mt-0.5 size-[18px] shrink-0 rounded-[6px] border-[#bcd9cf] data-checked:border-[#163c31] data-checked:bg-[#163c31] data-checked:text-white focus-visible:ring-2 focus-visible:ring-[#c5e5dc] dark:border-[#466157] dark:data-checked:border-[#63b59a] dark:data-checked:bg-[#63b59a] dark:focus-visible:ring-[#2e4d42]";
@@ -83,6 +88,22 @@ export function LoginForm({ locale }: LoginFormProps) {
       useAuthStore.setState({ user: data.user });
       // Re-sync against real session cookie to prevent client/server auth mismatch.
       await useAuthStore.getState().me();
+
+      const guestItems = getGuestCartItemsForSync();
+      if (guestItems.length > 0) {
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          try {
+            const mergedCart = await syncGuestCartToServerWithFallback(guestItems);
+            useCartStore.getState().clear();
+            useCartStore.getState().replaceFromServer(mergedCart);
+            dispatchCartUpdated();
+            break;
+          } catch {
+            if (attempt === 1) break;
+            await wait(140);
+          }
+        }
+      }
     }
 
     // Keep email field clean on next visit (no remembered email auto-fill).

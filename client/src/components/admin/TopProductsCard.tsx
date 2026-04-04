@@ -3,6 +3,7 @@ import Image from "next/image";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import type { ProductRow } from "@/components/admin/admin-data";
 import { useScopedI18n } from "@/i18n/provider";
+import { normalizeImageSrc } from "@/lib/utils";
 
 type TopProductsCardProps = {
   products: ProductRow[];
@@ -23,7 +24,7 @@ export function TopProductsCard({ products }: TopProductsCardProps) {
             className="grid min-h-18 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-zinc-100 px-3 py-2.5 transition hover:bg-zinc-50/80"
           >
             <Image
-              src={product.image}
+              src={normalizeImageSrc(product.image)}
               alt={product.name}
               width={56}
               height={56}

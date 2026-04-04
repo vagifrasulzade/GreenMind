@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,6 +17,7 @@ import { dispatchCartUpdated } from "@/lib/cart-events";
 import { useWishlistStore } from "@/store/wishlist.store";
 import type { ProductGridItem } from "@/components/product/shop/types";
 import { productPath } from "@/lib/routes";
+import { normalizeImageSrc } from "@/lib/utils";
 import { useCurrency } from "@/hooks/useCurrency";
 
 type ProductCardPremiumProps = {
@@ -24,21 +26,36 @@ type ProductCardPremiumProps = {
   index: number;
 };
 
+const FALLBACK_PRODUCT_IMAGE = "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=1200&q=80";
+
 export function ProductCardPremium({ product, locale, index }: ProductCardPremiumProps) {
   const addItem = useCartStore((s) => s.addItem);
+  const replaceFromServer = useCartStore((s) => s.replaceFromServer);
   const router = useRouter();
   const { user, loading } = useAuthStore();
   const ids = useWishlistStore((s) => s.ids);
   const toggleWishlistLocal = useWishlistStore((s) => s.toggle);
   const safeLocale = locale || "en";
   const { formatFromBase } = useCurrency();
-  const image = product.images?.[0] || "/images/products/placeholder.png";
+  const [image, setImage] = useState(() => normalizeImageSrc(product.images?.[0], FALLBACK_PRODUCT_IMAGE));
   const detailsHref = productPath(safeLocale, product.slug);
   const isInWishlist = ids.includes(product._id);
 
+  useEffect(() => {
+    setImage(normalizeImageSrc(product.images?.[0], FALLBACK_PRODUCT_IMAGE));
+  }, [product._id, product.images]);
+
   const rating = Number(product.rating || 0);
   const reviewCount = Number(product.reviewCount || 0);
+  const normalizedCategory = String(product.category?.name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
+  const isAccessoriesProduct = normalizedCategory === "accessories";
+  const isGardeningProduct = normalizedCategory === "gardening";
   const hasDiscount = product.comparePrice && product.comparePrice > product.price;
+  const availableStock = Math.max(0, Number(product.stock || 0));
+  const isOutOfStock = availableStock === 0;
   const discountPercent = hasDiscount
     ? Math.round((((product.comparePrice as number) - product.price) / (product.comparePrice as number)) * 100)
     : 0;
@@ -58,6 +75,11 @@ export function ProductCardPremium({ product, locale, index }: ProductCardPremiu
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            onError={() => {
+              if (image !== FALLBACK_PRODUCT_IMAGE) {
+                setImage(FALLBACK_PRODUCT_IMAGE);
+              }
+            }}
           />
         </Link>
 
@@ -103,7 +125,9 @@ export function ProductCardPremium({ product, locale, index }: ProductCardPremiu
           />
         </button>
 
-        {hasDiscount ? (
+        {isOutOfStock ? (
+          <Badge className="absolute left-3 top-3 rounded-full bg-[#9f2d2d] px-2.5 py-1 text-white">Out of Stock</Badge>
+        ) : hasDiscount ? (
           <Badge className="absolute left-3 top-3 rounded-full bg-[#1f6b57] px-2.5 py-1 text-white">-{discountPercent}%</Badge>
         ) : null}
       </div>
@@ -116,7 +140,7 @@ export function ProductCardPremium({ product, locale, index }: ProductCardPremiu
           <Link href={detailsHref} className="line-clamp-1 text-base font-semibold text-[#163c31] hover:underline">
             {product.name}
           </Link>
-          <p className="text-sm text-[#56756c]">Size: {product.size}</p>
+          {!isAccessoriesProduct && product.size ? <p className="text-sm text-[#56756c]">{isGardeningProduct ? "Unit" : "Size"}: {product.size}</p> : null}
         </div>
 
         {reviewCount > 0 ? (
@@ -140,30 +164,40 @@ export function ProductCardPremium({ product, locale, index }: ProductCardPremiu
           </div>
           <Button
             type="button"
-            className="rounded-xl bg-[#163c31] text-white hover:bg-[#0f3027]"
+            className="rounded-xl bg-[#163c31] text-white hover:bg-[#0f3027] disabled:cursor-not-allowed disabled:bg-[#9fb4ac]"
+            disabled={isOutOfStock}
             onClick={async () => {
-              addItem({
-                productId: product._id,
-                slug: product.slug,
-                name: product.name,
-                image,
-                price: product.price,
-                stock: Number(product.stock || 0),
-                quantity: 1,
-              });
+              if (isOutOfStock) {
+                toast.error("Product is out of stock");
+                return;
+              }
+
               if (user) {
                 try {
-                  await addCartItemApi({ productId: product._id, quantity: 1 });
+                  const nextCart = await addCartItemApi({ productId: product._id, quantity: 1 });
+                  replaceFromServer(nextCart);
                   dispatchCartUpdated();
-                } catch {
-                  // Keep local cart as fallback if server sync fails.
+                } catch (error) {
+                  toast.error(error instanceof Error ? error.message : "Could not add item to cart");
+                  return;
                 }
+              } else {
+                addItem({
+                  productId: product._id,
+                  slug: product.slug,
+                  name: product.name,
+                  image,
+                  price: product.price,
+                  stock: availableStock,
+                  quantity: 1,
+                });
               }
+
               toast.success("Added to cart");
             }}
           >
             <ShoppingCart className="size-4" />
-            Add
+            {isOutOfStock ? "Out of Stock" : "Add"}
           </Button>
         </div>
 

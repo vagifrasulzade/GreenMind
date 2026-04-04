@@ -201,7 +201,7 @@ const syncAggregateFieldsFromVariants = (product) => {
   if (defaultVariant) {
     product.price = Number(defaultVariant.price || 0);
     product.comparePrice = Number(defaultVariant.discountPrice || 0);
-    product.size = String(defaultVariant.size || product.size || "M").toUpperCase();
+    product.size = String(defaultVariant.size || product.size || "").trim().toUpperCase();
     if (!product.sku) {
       product.sku = String(defaultVariant.sku || "").trim();
     }

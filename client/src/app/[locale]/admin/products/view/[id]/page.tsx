@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import type { AdminProduct } from "@/features/admin/types";
 import { useScopedI18n } from "@/i18n/provider";
+import { normalizeImageSrc } from "@/lib/utils";
 
 export default function AdminViewProductPage() {
   const adminT = useScopedI18n("admin");
@@ -47,9 +48,10 @@ export default function AdminViewProductPage() {
 
   const gallery = useMemo(() => {
     if (!product) return [];
-    const base = Array.isArray(product.images) ? product.images : [];
-    if (product.image && !base.includes(product.image)) {
-      return [product.image, ...base];
+    const base = (Array.isArray(product.images) ? product.images : []).map((img) => normalizeImageSrc(img, "")).filter(Boolean);
+    const primary = normalizeImageSrc(product.image, "");
+    if (primary && !base.includes(primary)) {
+      return [primary, ...base];
     }
     return base;
   }, [product]);

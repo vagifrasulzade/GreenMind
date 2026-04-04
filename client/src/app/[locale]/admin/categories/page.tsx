@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Boxes, Eye, EyeOff, Plus, Search, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -46,6 +46,8 @@ export default function AdminCategoriesPage() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [createOpen, setCreateOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const perPage = 10;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -155,6 +157,24 @@ export default function AdminCategoriesPage() {
     return item.name.toLowerCase().includes(q) || item.slug.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
   });
 
+  useEffect(() => {
+    setPage(1);
+  }, [query]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / perPage));
+  const paginatedItems = useMemo(() => {
+    const start = (page - 1) * perPage;
+    return filteredItems.slice(start, start + perPage);
+  }, [filteredItems, page]);
+
+  useEffect(() => {
+    setPage((prev) => Math.min(prev, totalPages));
+  }, [totalPages]);
+
+  const pageNumbers = useMemo(() => Array.from({ length: totalPages }, (_, i) => i + 1), [totalPages]);
+  const startItem = filteredItems.length === 0 ? 0 : (page - 1) * perPage + 1;
+  const endItem = Math.min(page * perPage, filteredItems.length);
+
   return (
     <div className="space-y-6 pb-8">
       <section className="gm-surface-elevated p-6">
@@ -219,7 +239,7 @@ export default function AdminCategoriesPage() {
                   </div>
                 </TableCell>
               </TableRow>
-            ) : filteredItems.map((category) => (
+            ) : paginatedItems.map((category) => (
               <TableRow key={category.id}>
                 <TableCell>
                   <div className="flex items-start gap-3">
@@ -257,6 +277,46 @@ export default function AdminCategoriesPage() {
             ))}
           </TableBody>
         </Table>
+
+        {!loading && filteredItems.length > 0 ? (
+          <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-zinc-500">{startItem}-{endItem} / {filteredItems.length}</p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page <= 1}
+                onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+              >
+                Prev
+              </Button>
+              {pageNumbers.map((pageNumber) => (
+                <Button
+                  key={pageNumber}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className={`min-w-9 rounded-lg ${pageNumber === page ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-zinc-200 text-zinc-700"}`}
+                  onClick={() => setPage(pageNumber)}
+                >
+                  {pageNumber}
+                </Button>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page >= totalPages}
+                onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       <CreateCategoryDrawer open={createOpen} onOpenChange={setCreateOpen} onSubmitCategory={createCategory} />

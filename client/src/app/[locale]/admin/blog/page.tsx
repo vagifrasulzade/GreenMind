@@ -52,6 +52,8 @@ export default function AdminBlogPage() {
   const [q, setQ] = useState("");
   const debouncedQ = useDebounce(q, 350);
   const [status, setStatus] = useState<"all" | "draft" | "published">("all");
+  const [page, setPage] = useState(1);
+  const perPage = 10;
   const tRef = useRef(adminT);
 
   useEffect(() => {
@@ -84,6 +86,24 @@ export default function AdminBlogPage() {
     const draft = items.length - published;
     return { total: items.length, published, draft };
   }, [items]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedQ, status]);
+
+  const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+  const paginatedPosts = useMemo(() => {
+    const start = (page - 1) * perPage;
+    return items.slice(start, start + perPage);
+  }, [items, page]);
+
+  useEffect(() => {
+    setPage((prev) => Math.min(prev, totalPages));
+  }, [totalPages]);
+
+  const pageNumbers = useMemo(() => Array.from({ length: totalPages }, (_, i) => i + 1), [totalPages]);
+  const startItem = items.length === 0 ? 0 : (page - 1) * perPage + 1;
+  const endItem = Math.min(page * perPage, items.length);
 
   const removePost = async (id: string) => {
     const confirmed = window.confirm(adminT.t("blogPage.confirmDelete"));
@@ -174,7 +194,7 @@ export default function AdminBlogPage() {
                 <TableCell colSpan={7} className="py-10 text-center text-zinc-500">{adminT.t("blogPage.empty")}</TableCell>
               </TableRow>
             ) : (
-              items.map((post) => (
+              paginatedPosts.map((post) => (
                 <TableRow key={post._id}>
                   <TableCell>
                     <div className="relative h-12 w-16 overflow-hidden rounded-lg bg-zinc-100">
@@ -225,6 +245,46 @@ export default function AdminBlogPage() {
             )}
           </TableBody>
         </Table>
+
+        {!loading && items.length > 0 ? (
+          <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-zinc-500">{startItem}-{endItem} / {items.length}</p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page <= 1}
+                onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+              >
+                Prev
+              </Button>
+              {pageNumbers.map((pageNumber) => (
+                <Button
+                  key={pageNumber}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className={`min-w-9 rounded-lg ${pageNumber === page ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-zinc-200 text-zinc-700"}`}
+                  onClick={() => setPage(pageNumber)}
+                >
+                  {pageNumber}
+                </Button>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-zinc-200"
+                disabled={page >= totalPages}
+                onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </section>
     </div>
   );

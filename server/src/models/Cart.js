@@ -14,6 +14,7 @@ const cartSchema = new mongoose.Schema(
       },
     ],
     coupon: { type: String, default: "" },
+    mergeTokens: [{ type: String }],
   },
   { timestamps: true }
 );

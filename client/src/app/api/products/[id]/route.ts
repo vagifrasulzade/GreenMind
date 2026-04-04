@@ -31,7 +31,19 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 
     const payload = parsed.data;
     const { id } = await params;
-    const defaultVariant = payload.variants?.find((item) => item?.isDefault) ?? payload.variants?.[0];
+    const variants = Array.isArray(payload.variants) ? payload.variants : [];
+    const sizePayload = Array.isArray(payload.sizes) && payload.sizes.length > 0
+      ? payload.sizes
+      : variants.map((variant) => ({
+          name: variant.size,
+          price: Number(variant.price || 0),
+          stock: Number(variant.stock || 0),
+        }));
+    const hasSizeBased = variants.length > 0 || sizePayload.length > 0;
+    const defaultVariant = variants.find((item) => item?.isDefault) ?? variants[0];
+    const totalStock = hasSizeBased
+      ? variants.reduce((sum, item) => sum + Number(item?.stock || 0), 0)
+      : Number(payload.stock ?? 0);
     const hasBestSeller = typeof payload.isBestSeller !== "undefined";
     const hasFeatured = typeof payload.isFeatured !== "undefined";
     const isBestSeller = hasBestSeller ? Boolean(payload.isBestSeller) : undefined;
@@ -39,14 +51,16 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     const upstreamBody = {
       name: payload.name,
       slug: payload.slug,
+      sku: payload.sku,
       shortDescription: payload.shortDescription,
       description: payload.description,
       status: payload.status,
-      price: defaultVariant?.price ?? payload.price,
-      comparePrice: defaultVariant?.discountPrice ?? payload.discountPrice,
-      stock: defaultVariant?.stock ?? payload.stock,
-      size: defaultVariant?.size,
-      variants: payload.variants,
+      price: hasSizeBased ? defaultVariant?.price ?? payload.price : payload.price,
+      comparePrice: hasSizeBased ? defaultVariant?.discountPrice ?? payload.discountPrice : payload.discountPrice,
+      stock: totalStock,
+      size: hasSizeBased ? defaultVariant?.size ?? "" : undefined,
+      variants: hasSizeBased ? variants : undefined,
+      sizes: hasSizeBased ? sizePayload : undefined,
       tags: payload.tags,
       category: payload.category,
       image: payload.image || "",

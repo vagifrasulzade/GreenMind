@@ -7,16 +7,24 @@ type ProductVariantSelectorProps = {
   variants: ProductVariant[];
   selectedKey: string;
   onChange: (key: string) => void;
+  label?: string;
+  itemLabel?: string;
 };
 
-export function ProductVariantSelector({ variants, selectedKey, onChange }: ProductVariantSelectorProps) {
+export function ProductVariantSelector({
+  variants,
+  selectedKey,
+  onChange,
+  label = "Select Size",
+  itemLabel = "Size",
+}: ProductVariantSelectorProps) {
   if (!variants.length) {
     return null;
   }
 
   return (
     <div className="space-y-2">
-      <p className="text-sm font-semibold text-zinc-900">Select Size</p>
+      <p className="text-sm font-semibold text-zinc-900">{label}</p>
       <div className="flex flex-wrap gap-2">
         {variants.map((variant, index) => {
           const key = getVariantKey(variant, index);
@@ -36,7 +44,7 @@ export function ProductVariantSelector({ variants, selectedKey, onChange }: Prod
                     : "border-zinc-200 bg-white text-zinc-700 hover:border-emerald-300"
               }`}
               aria-pressed={selected}
-              aria-label={`Size ${variant.size}${disabled ? " unavailable" : ""}`}
+              aria-label={`${itemLabel} ${variant.size}${disabled ? " unavailable" : ""}`}
             >
               {variant.size}
             </button>

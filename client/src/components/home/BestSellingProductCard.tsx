@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useCurrency } from "@/hooks/useCurrency";
 
 type BestSellingProductCardProps = {
   locale: string;
@@ -14,14 +15,8 @@ type BestSellingProductCardProps = {
   image: string;
 };
 
-const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
 export function BestSellingProductCard({ locale, slug, name, categoryName, stock, price, image }: BestSellingProductCardProps) {
+  const { formatFromBase } = useCurrency();
   const stockLabel = typeof stock === "number" ? (stock > 0 ? `${stock} in stock` : "Out of stock") : null;
 
   return (
@@ -46,7 +41,7 @@ export function BestSellingProductCard({ locale, slug, name, categoryName, stock
         ) : null}
         <h3 className="mt-1 text-lg font-bold text-black">{name}</h3>
         <div className="mt-1 flex items-center justify-between">
-          <p className="text-sm font-semibold text-gray-500">{usd.format(price)}</p>
+          <p className="text-sm font-semibold text-gray-500">{formatFromBase(price)}</p>
           {stockLabel ? <span className="text-xs font-medium text-[#4f7769]">{stockLabel}</span> : null}
         </div>
       </Link>

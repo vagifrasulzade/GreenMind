@@ -10,7 +10,8 @@
     "seed:blogs": "node src/seed/blogs.seed.js",
     "seed:users": "node src/seed/users.seed.js",
     "seed:categories": "node src/seed/categories.seed.js",
-    "seed:products": "node src/seed/products.seed.js"
+    "seed:products": "node src/seed/products.seed.js",
+    "fix:product-categories": "node src/seed/fix-product-categories.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

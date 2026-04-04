@@ -29,6 +29,7 @@ export type Product = {
   status: "active" | "draft" | "archived";
   price: number;
   comparePrice?: number;
+  discountPercent?: number;
   stock: number;
   size: string;
   variants?: ProductVariant[];

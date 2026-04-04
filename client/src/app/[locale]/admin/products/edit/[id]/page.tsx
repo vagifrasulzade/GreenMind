@@ -27,6 +27,7 @@ export default function AdminEditProductPage() {
           setInitialData({
             name: found.name || "",
             slug: found.slug || "",
+            sku: found.sku || "",
             category: typeof found.category === "object" ? found.category?._id || "" : found.category || "",
             price: Number(found.price || 0),
             discountPrice: Number(found.comparePrice || 0),

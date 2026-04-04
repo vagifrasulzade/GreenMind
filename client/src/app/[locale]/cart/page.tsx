@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import { motion } from "framer-motion";
+import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import Container from "@/components/layout/Container";
 import { useCartStore } from "@/store/cart.store";
 import { CartItemCard } from "@/components/cart/cart-item-card";
 import { EmptyCartState } from "@/components/cart/empty-cart-state";
 import { CartSummaryCard } from "@/components/cart/cart-summary-card";
-import { addCartItemApi, getCartApi, removeCartItemApi, setCouponApi, updateCartItemApi } from "@/features/cart/api";
+import { getCartApi, getGuestCartItemsForSync, removeCartItemApi, setCouponApi, syncGuestCartToServerWithFallback, updateCartItemApi } from "@/features/cart/api";
 import type { CartApiItem, CartPayload, CartSummary } from "@/features/cart/types";
 import { dispatchCartUpdated } from "@/lib/cart-events";
 import { useAuthStore } from "@/store/auth.store";
@@ -40,8 +41,9 @@ function calculateSummary(items: CartApiItem[], coupon: string): CartSummary {
   return { subtotal, shipping, discount, total: subtotal + shipping - discount };
 }
 
-export default function CartPage({ params }: { params: { locale: string } }) {
-  const { locale } = params;
+export default function CartPage() {
+  const routeParams = useParams<{ locale: string }>();
+  const locale = routeParams?.locale || "en";
   const t = useScopedI18n("cart");
   const user = useAuthStore((s) => s.user);
   const storeItems = useCartStore((s) => s.items);
@@ -86,6 +88,11 @@ export default function CartPage({ params }: { params: { locale: string } }) {
   const activeSummary = serverMode ? serverCart?.summary || EMPTY_SUMMARY : guestSummary;
   const itemCount = activeItems.reduce((acc, item) => acc + item.quantity, 0);
   const hasItems = activeItems.length > 0;
+  const hasUnavailableItems = activeItems.some((item) => {
+    if (typeof item.stock !== "number") return false;
+    const available = Math.max(0, Number(item.stock || 0));
+    return available === 0 || Number(item.quantity || 0) > available;
+  });
   const checkoutPath = localizedPath(locale, "checkout");
   const checkoutHref = user
     ? checkoutPath
@@ -95,11 +102,32 @@ export default function CartPage({ params }: { params: { locale: string } }) {
     setLoading(true);
     setError(null);
     try {
+      const guestSnapshot = getGuestCartItemsForSync();
+      const shouldMergeGuestCart = Boolean(user) && !hasSyncedGuestCartRef.current && guestSnapshot.length > 0;
+
+      if (shouldMergeGuestCart) {
+        try {
+          const mergedCart = await syncGuestCartToServerWithFallback(guestSnapshot);
+          useCartStore.getState().clear();
+          setServerMode(true);
+          setServerCart(mergedCart);
+          setCouponCode(mergedCart.coupon || "");
+          replaceFromServer(mergedCart);
+          hasSyncedGuestCartRef.current = true;
+          dispatchCartUpdated();
+          return;
+        } catch {
+          toast.error(t.t("syncGuestCartFailed"));
+        }
+      }
+
       const cart = await getCartApi();
+
       setServerMode(true);
       setServerCart(cart);
       setCouponCode(cart.coupon || "");
       replaceFromServer(cart);
+      hasSyncedGuestCartRef.current = true;
       dispatchCartUpdated();
     } catch (err) {
       if (isAxiosError(err) && [401, 403].includes(err.response?.status || 0)) {
@@ -113,48 +141,12 @@ export default function CartPage({ params }: { params: { locale: string } }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [replaceFromServer, t, user]);
 
   useEffect(() => {
+    hasSyncedGuestCartRef.current = false;
     void loadCart();
-  }, [loadCart]);
-
-  useEffect(() => {
-    if (!serverMode) return;
-    if (!serverCart) return;
-    if (hasSyncedGuestCartRef.current) return;
-    if (serverCart.items.length > 0 || storeItems.length === 0) {
-      hasSyncedGuestCartRef.current = true;
-      return;
-    }
-
-    hasSyncedGuestCartRef.current = true;
-
-    const syncGuestCartToServer = async () => {
-      try {
-        await Promise.all(
-          storeItems.map((item) =>
-            addCartItemApi({
-              productId: item.productId,
-              quantity: item.quantity,
-              variantId: item.variantId,
-              size: item.size,
-              sku: item.sku,
-            })
-          )
-        );
-        const syncedCart = await getCartApi();
-        setServerCart(syncedCart);
-        setCouponCode(syncedCart.coupon || "");
-        replaceFromServer(syncedCart);
-        dispatchCartUpdated();
-      } catch {
-        toast.error(t.t("syncGuestCartFailed"));
-      }
-    };
-
-    void syncGuestCartToServer();
-  }, [serverMode, serverCart, storeItems]);
+  }, [loadCart, user?.id]);
 
   useEffect(() => {
     if (serverMode) {
@@ -289,7 +281,8 @@ export default function CartPage({ params }: { params: { locale: string } }) {
                   couponCode={couponCode}
                   checkoutHref={checkoutHref}
                   couponLoading={couponLoading}
-                  checkoutDisabled={!hasItems || loading}
+                  checkoutDisabled={!hasItems || loading || hasUnavailableItems}
+                  checkoutDisabledReason={hasUnavailableItems ? "Some items are out of stock. Update your cart to continue." : undefined}
                   onCouponCodeChange={setCouponCode}
                   onApplyCoupon={handleApplyCoupon}
                 />

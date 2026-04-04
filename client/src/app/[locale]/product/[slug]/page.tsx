@@ -44,6 +44,7 @@ export default function ProductDetailsPage() {
   const [qty, setQty] = useState(1);
   const [selectedVariantKey, setSelectedVariantKey] = useState<string | null>(null);
   const addItem = useCartStore((s) => s.addItem);
+  const replaceFromServer = useCartStore((s) => s.replaceFromServer);
   const { user, loading: authLoading } = useAuthStore();
   const ids = useWishlistStore((s) => s.ids);
   const toggleWishlistLocal = useWishlistStore((s) => s.toggle);
@@ -110,12 +111,19 @@ export default function ProductDetailsPage() {
   }
 
   const selectedVariant = findVariantByKey(variants, selectedVariantKey) || getDefaultVariant(variants);
+  const normalizedCategory = String(product.category?.name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
+  const isAccessoriesProduct = normalizedCategory === "accessories";
+  const isGardeningProduct = normalizedCategory === "gardening";
   const selectedVariantStableKey = selectedVariant ? getVariantKey(selectedVariant) : "none";
   const selectedVariantImageSet = getVariantDisplayImages(product, selectedVariant);
   const displayPrice = Number(selectedVariant?.price ?? product.price ?? 0);
   const displayDiscountPrice = Number(selectedVariant?.discountPrice ?? product.comparePrice ?? 0);
   const displayStock = Number(selectedVariant?.stock ?? product.stock ?? 0);
   const canPurchaseSelectedVariant = Boolean(selectedVariant && isVariantSelectable(selectedVariant));
+  const isOutOfStock = !canPurchaseSelectedVariant || displayStock <= 0;
   const variantAvailabilityLabel = !selectedVariant
     ? "No variants available"
     : selectedVariant.isActive === false
@@ -124,6 +132,7 @@ export default function ProductDetailsPage() {
         ? `In stock (${displayStock})`
         : "Out of stock";
   const hasDiscount = displayDiscountPrice > displayPrice;
+  const discountPercent = hasDiscount ? Math.round(((displayDiscountPrice - displayPrice) / displayDiscountPrice) * 100) : 0;
   const rating = Number(product.rating || 0);
   const reviewCount = Number(product.reviewCount || 0);
   const reviews = Array.isArray(product.reviews) ? product.reviews : [];
@@ -148,40 +157,45 @@ export default function ProductDetailsPage() {
       return false;
     }
     if (!isVariantSelectable(selectedVariant)) {
-      toast.error("Selected size is unavailable");
+      toast.error("Selected option is unavailable");
       return false;
     }
 
     const variantId = getVariantKey(selectedVariant);
-    const variantSize = selectedVariant.size || product.size;
+    const variantSize = String(selectedVariant.size || product.size || "").trim();
     const variantSku = selectedVariant.sku || "";
 
-    addItem({
-      productId: product._id,
-      variantId,
-      size: variantSize,
-      sku: variantSku,
-      slug: product.slug,
-      name: product.name,
-      image: selectedVariantImageSet[0] || product.images?.[0] || product.image || "",
-      price: displayPrice,
-      stock: displayStock,
-      quantity: qty,
-    });
+
     if (user) {
       try {
-        await addCartItemApi({
+        const nextCart = await addCartItemApi({
           productId: product._id,
           quantity: qty,
           variantId,
-          size: variantSize,
+          size: variantSize || undefined,
           sku: variantSku,
         });
+        replaceFromServer(nextCart);
         dispatchCartUpdated();
-      } catch {
-        // Local cart stays active if server sync fails.
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Could not add item to cart");
+        return false;
       }
+    } else {
+      addItem({
+        productId: product._id,
+        variantId,
+        size: variantSize || undefined,
+        sku: variantSku,
+        slug: product.slug,
+        name: product.name,
+        image: selectedVariantImageSet[0] || product.images?.[0] || product.image || "",
+        price: displayPrice,
+        stock: displayStock,
+        quantity: qty,
+      });
     }
+
     toast.success("Added to cart");
     return true;
   };
@@ -221,6 +235,7 @@ export default function ProductDetailsPage() {
           <div className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm md:p-6">
             <div className="space-y-2">
               {badge ? <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">{badge}</span> : null}
+              {isOutOfStock ? <span className="ml-2 inline-flex rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700">Out of Stock</span> : null}
               <h1 className="text-3xl font-semibold tracking-[-0.02em] text-zinc-900">{product.name}</h1>
               <div className="flex items-center gap-2 text-sm text-zinc-500">
                 <div className="inline-flex items-center gap-1 text-amber-500">
@@ -235,14 +250,17 @@ export default function ProductDetailsPage() {
             <div className="flex items-end gap-3">
               <p className="text-3xl font-semibold text-emerald-700">{formatFromBase(displayPrice)}</p>
               {hasDiscount ? <p className="pb-1 text-sm text-zinc-400 line-through">{formatFromBase(displayDiscountPrice)}</p> : null}
+              {hasDiscount ? <span className="mb-1 rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white">-{discountPercent}%</span> : null}
             </div>
 
             <p className="text-sm leading-7 text-zinc-600">{product.shortDescription || product.description}</p>
 
-            {variants.length > 0 ? (
+            {variants.length > 0 && !isAccessoriesProduct ? (
               <ProductVariantSelector
                 variants={variants}
                 selectedKey={selectedVariantKey || ""}
+                label={isGardeningProduct ? "Select Unit" : "Select Size"}
+                itemLabel={isGardeningProduct ? "Unit" : "Size"}
                 onChange={(key) => {
                   const variant = findVariantByKey(variants, key);
                   if (!variant) return;
@@ -265,7 +283,7 @@ export default function ProductDetailsPage() {
             <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
               <Button
                 type="button"
-                className="h-11 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"
+                className="h-11 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
                 disabled={!canPurchaseSelectedVariant}
                 onClick={async () => {
                   const added = await addToCart();
@@ -274,11 +292,17 @@ export default function ProductDetailsPage() {
                   }
                 }}
               >
-                Buy Now
+                {isOutOfStock ? "Out of Stock" : "Buy Now"}
               </Button>
-              <Button type="button" variant="outline" className="h-11 rounded-xl border-zinc-200" disabled={!canPurchaseSelectedVariant} onClick={() => void addToCart()}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 rounded-xl border-zinc-200 disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={!canPurchaseSelectedVariant}
+                onClick={() => void addToCart()}
+              >
                 <ShoppingCart className="mr-2 h-4 w-4" />
-                Add to Cart
+                {isOutOfStock ? "Out of Stock" : "Add to Cart"}
               </Button>
               <Button
                 type="button"

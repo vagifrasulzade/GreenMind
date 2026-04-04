@@ -9,7 +9,7 @@ import { ArrowLeft } from "lucide-react";
 import Container from "@/components/layout/Container";
 import { useAuthStore } from "@/store/auth.store";
 import { useCartStore } from "@/store/cart.store";
-import { getCartApi } from "@/features/cart/api";
+import { getCartApi, getGuestCartItemsForSync, syncGuestCartToServerWithFallback } from "@/features/cart/api";
 import type { CartPayload } from "@/features/cart/types";
 import { placeOrder } from "@/features/orders/api";
 import { dispatchCartUpdated } from "@/lib/cart-events";
@@ -29,6 +29,7 @@ import { setCouponApi } from "@/features/cart/api";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck } from "lucide-react";
 import { useScopedI18n } from "@/i18n/provider";
+import { useRef } from "react";
 
 type ContactDraft = CheckoutContact;
 
@@ -75,6 +76,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   const locale = routeParams?.locale || params?.locale || "en";
   const router = useRouter();
   const clearCart = useCartStore((s) => s.clear);
+  const replaceFromServer = useCartStore((s) => s.replaceFromServer);
 
   const { user, me } = useAuthStore();
   const [authResolved, setAuthResolved] = useState(false);
@@ -104,6 +106,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   const [couponLoading, setCouponLoading] = useState(false);
 
   const [placeOrderLoading, setPlaceOrderLoading] = useState(false);
+  const hasSyncedGuestCartRef = useRef(false);
 
   const selectedShipping = useMemo(
     () => addresses.find((a) => a._id === addressSelection.shippingAddressId) ?? null,
@@ -144,9 +147,31 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
     setCartLoading(true);
     setCartError(null);
     try {
+      const guestSnapshot = getGuestCartItemsForSync();
+      const shouldMergeGuestCart = Boolean(user) && !hasSyncedGuestCartRef.current && guestSnapshot.length > 0;
+
+      if (shouldMergeGuestCart) {
+        try {
+          const mergedCart = await syncGuestCartToServerWithFallback(guestSnapshot);
+          useCartStore.getState().clear();
+          setCart(mergedCart);
+          setCouponCodeLocal(mergedCart.coupon || "");
+          replaceFromServer(mergedCart);
+          dispatchCartUpdated();
+          hasSyncedGuestCartRef.current = true;
+          return;
+        } catch {
+          toast.error("Could not merge your guest cart after login.");
+        }
+      }
+
       const nextCart = await getCartApi();
+
       setCart(nextCart);
       setCouponCodeLocal(nextCart.coupon || "");
+      replaceFromServer(nextCart);
+      dispatchCartUpdated();
+      hasSyncedGuestCartRef.current = true;
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t.t("errors.couldNotLoadCart"));
       setCartError(t.t("errors.couldNotLoadCartRetry"));
@@ -154,7 +179,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
     } finally {
       setCartLoading(false);
     }
-  }, []);
+  }, [replaceFromServer, t, user]);
 
   // Load session user once and only then gate redirects.
   useEffect(() => {
@@ -179,6 +204,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   // Prefill contact and load checkout data.
   useEffect(() => {
     if (!user) return;
+    hasSyncedGuestCartRef.current = false;
     setContact({
       fullName: user.name ?? "",
       email: user.email ?? "",
@@ -220,6 +246,13 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   }, [step, paymentSelection]);
 
   const itemsCount = cart?.items.reduce((acc, it) => acc + it.quantity, 0) ?? 0;
+  const hasUnavailableItems = Boolean(
+    cart?.items.some((item) => {
+      if (typeof item.stock !== "number") return false;
+      const available = Math.max(0, Number(item.stock || 0));
+      return available === 0 || Number(item.quantity || 0) > available;
+    })
+  );
 
   const shippingStepReady = Boolean(selectedShipping);
   const billingStepReady = addressSelection.billingSameAsShipping ? Boolean(selectedShipping) : Boolean(selectedBilling);
@@ -237,6 +270,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   }, [paymentSelection, savedCards]);
 
   const reviewStepReady = Boolean(shippingStepReady && billingStepReady && paymentStepReady && cart && cart.items.length > 0);
+  const placeOrderBlockedByStock = hasUnavailableItems;
 
   const applyCoupon = async () => {
     const normalized = couponCode.trim().toUpperCase();
@@ -254,6 +288,10 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
 
   const onPlaceOrder = async () => {
     if (!cart) return;
+    if (placeOrderBlockedByStock) {
+      toast.error("Some items are out of stock. Please update your cart.");
+      return;
+    }
     if (!selectedShipping) {
       toast.error(t.t("errors.selectShippingAddress"));
       return;
@@ -334,20 +372,21 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   };
 
   return (
-    <main className="bg-[#f7fbf9]">
+    <main className="bg-[#f2f5f1]">
       <Container>
-        <div className="py-8 sm:py-10 lg:py-12">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="py-7 sm:py-9 lg:py-10">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="space-y-2">
-              <h1 className="text-4xl font-extrabold tracking-tight text-[#163c31]">{t.t("title")}</h1>
-              <p className="text-sm text-[#5f7f74] sm:text-base">{t.t("subtitle")}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5e7b6f]">Secure Checkout</p>
+              <h1 className="text-3xl font-semibold tracking-tight text-[#1f3f33] sm:text-4xl">{t.t("title")}</h1>
+              <p className="text-sm text-[#5d776b] sm:text-base">{t.t("subtitle")}</p>
             </div>
             <div className="flex items-center justify-end gap-2">
               {step > 1 ? (
                 <Button
                   type="button"
                   variant="ghost"
-                  className="h-11 rounded-full border border-[#e8f2ee] bg-white px-4 text-[#163c31] hover:bg-[#f0faf6]"
+                  className="h-11 rounded-full border border-[#d5e2db] bg-[#f9fcfa] px-4 text-[#234739] hover:bg-[#eef5f1]"
                   onClick={() => setStep((s) => (s > 1 ? ((s - 1) as CheckoutStep) : s))}
                 >
                   <ArrowLeft className="mr-2 size-4" />
@@ -358,37 +397,37 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
           </div>
 
           {cartLoading ? (
-            <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]">
+            <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
               <div className="space-y-4">
                 <div className="h-10 w-56 animate-pulse rounded-2xl bg-white" />
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-32 animate-pulse rounded-2xl border border-[#e8f2ee] bg-white" />
+                  <div key={i} className="h-32 animate-pulse rounded-3xl border border-[#d9e5de] bg-white" />
                 ))}
               </div>
-              <div className="h-85 animate-pulse rounded-2xl border border-[#e8f2ee] bg-white" />
+              <div className="h-85 animate-pulse rounded-3xl border border-[#d9e5de] bg-white" />
             </div>
           ) : cartError ? (
-            <div className="mt-6 rounded-2xl border border-[#ead7d7] bg-white px-4 py-3 text-sm text-[#9c4343]">{cartError}</div>
+            <div className="mt-6 rounded-3xl border border-[#ead7d7] bg-white px-4 py-3 text-sm text-[#9c4343]">{cartError}</div>
           ) : (
-            <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
-              <section className="space-y-5">
-                <div className="rounded-2xl border border-[#e8f2ee] bg-white p-5 shadow-sm">
-                  <CheckoutStepper currentStep={step} />
-                </div>
+            <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start">
+              <section className="space-y-4">
+                <CheckoutStepper currentStep={step} />
 
                 {step === 1 ? (
-                  <CheckoutContactStep
-                    initialValues={contact}
-                    onContinue={(values) => {
-                      setContact(values);
-                      setStep(2);
-                    }}
-                    disabled={addressesLoading || !cart || cart.items.length === 0}
-                  />
+                  <div className="rounded-3xl border border-[#d9e5de] bg-white p-5 shadow-[0_6px_18px_rgba(28,67,52,0.06)] sm:p-6">
+                    <CheckoutContactStep
+                      initialValues={contact}
+                      onContinue={(values) => {
+                        setContact(values);
+                        setStep(2);
+                      }}
+                      disabled={addressesLoading || !cart || cart.items.length === 0}
+                    />
+                  </div>
                 ) : null}
 
                 {step === 2 ? (
-                  <div className="space-y-4">
+                  <div className="space-y-4 rounded-3xl border border-[#d9e5de] bg-white p-5 shadow-[0_6px_18px_rgba(28,67,52,0.06)] sm:p-6">
                     <AddressCardsStep
                       title={t.t("shippingAddress")}
                       description={t.t("shippingAddressDescription")}
@@ -402,7 +441,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                     <div className="flex gap-3">
                       <Button
                         type="button"
-                        className="gm-btn-primary h-14 flex-1 rounded-2xl text-[15px]"
+                        className="h-12 flex-1 rounded-2xl bg-[#1f5a45] text-[15px] font-semibold text-white hover:bg-[#184a39]"
                         disabled={!shippingStepReady || addressesLoading}
                         onClick={() => setStep(3)}
                       >
@@ -413,8 +452,8 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                 ) : null}
 
                 {step === 3 ? (
-                  <div className="space-y-4">
-                    <div className="rounded-2xl border border-[#e8f2ee] bg-white p-5">
+                  <div className="space-y-4 rounded-3xl border border-[#d9e5de] bg-white p-5 shadow-[0_6px_18px_rgba(28,67,52,0.06)] sm:p-6">
+                    <div className="rounded-2xl border border-[#d9e5de] bg-[#f8fbf8] p-5">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-0.5">
                           <p className="text-sm font-semibold text-[#163c31]">{t.t("billingAddress")}</p>
@@ -466,14 +505,14 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-14 flex-1 rounded-2xl border-[#e8f2ee] bg-white text-[#21463a] hover:bg-[#f0faf6]"
+                        className="h-12 flex-1 rounded-2xl border-[#d5e2db] bg-[#fbfdfc] text-[#234739] hover:bg-[#edf4ef]"
                         onClick={() => setStep(2)}
                       >
                         {t.t("backToShipping")}
                       </Button>
                       <Button
                         type="button"
-                        className="gm-btn-primary h-14 flex-1 rounded-2xl text-[15px]"
+                        className="h-12 flex-1 rounded-2xl bg-[#1f5a45] text-[15px] font-semibold text-white hover:bg-[#184a39]"
                         disabled={!billingStepReady || addressesLoading}
                         onClick={() => setStep(4)}
                       >
@@ -484,7 +523,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                 ) : null}
 
                 {step === 4 ? (
-                  <div className="space-y-4">
+                  <div className="space-y-4 rounded-3xl border border-[#d9e5de] bg-white p-5 shadow-[0_6px_18px_rgba(28,67,52,0.06)] sm:p-6">
                     <CheckoutPaymentStep
                       paymentSelection={paymentSelection}
                       onPaymentSelectionChange={(next) => setPaymentSelection(next)}
@@ -497,14 +536,14 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-14 flex-1 rounded-2xl border-[#e8f2ee] bg-white text-[#21463a] hover:bg-[#f0faf6]"
+                        className="h-12 flex-1 rounded-2xl border-[#d5e2db] bg-[#fbfdfc] text-[#234739] hover:bg-[#edf4ef]"
                         onClick={() => setStep(3)}
                       >
                         {t.t("backToBilling")}
                       </Button>
                       <Button
                         type="button"
-                        className="gm-btn-primary h-14 flex-1 rounded-2xl text-[15px]"
+                        className="h-12 flex-1 rounded-2xl bg-[#1f5a45] text-[15px] font-semibold text-white hover:bg-[#184a39]"
                         disabled={!paymentStepReady}
                         onClick={() => setStep(5)}
                       >
@@ -515,8 +554,8 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                 ) : null}
 
                 {step === 5 ? (
-                  <div className="space-y-4">
-                    <div className="rounded-2xl border border-[#e8f2ee] bg-white p-5">
+                  <div className="space-y-4 rounded-3xl border border-[#d9e5de] bg-white p-5 shadow-[0_6px_18px_rgba(28,67,52,0.06)] sm:p-6">
+                    <div className="rounded-2xl border border-[#d9e5de] bg-[#f8fbf8] p-5">
                       <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#6a8a7f]">{t.t("review")}</p>
                       <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#163c31]">{t.t("confirmDetails")}</h2>
                       <p className="mt-2 text-sm text-[#5f7f74]">
@@ -599,7 +638,8 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
                   couponLoading={couponLoading}
                   onCouponCodeChange={setCouponCodeLocal}
                   onApplyCoupon={applyCoupon}
-                  placeOrderDisabled={!reviewStepReady}
+                  placeOrderDisabled={!reviewStepReady || placeOrderBlockedByStock}
+                  placeOrderDisabledReason={placeOrderBlockedByStock ? "Some items are out of stock. Update your cart before placing the order." : undefined}
                   placeOrderLoading={placeOrderLoading}
                   onPlaceOrder={onPlaceOrder}
                   cartItemsCount={itemsCount}

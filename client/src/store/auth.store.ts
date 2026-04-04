@@ -1,6 +1,34 @@
 "use client";
 
 import { create } from "zustand";
+import { dispatchCartUpdated } from "@/lib/cart-events";
+import { useCartStore } from "@/store/cart.store";
+import { useCheckoutStore } from "@/store/checkout.store";
+import { useNotificationStore } from "@/store/notification.store";
+
+const CART_PERSIST_KEY = "greenshop-cart";
+const CHECKOUT_PERSIST_KEY = "greenshop-checkout-mode";
+const LAST_ORDER_SESSION_KEY = "gm:last-order";
+
+function clearPersistedSessionState() {
+  if (typeof window === "undefined") return;
+
+  window.localStorage.removeItem(CART_PERSIST_KEY);
+  window.localStorage.removeItem(CHECKOUT_PERSIST_KEY);
+  window.sessionStorage.removeItem(LAST_ORDER_SESSION_KEY);
+}
+
+function resetClientStoresAfterLogout() {
+  useCartStore.getState().clear();
+
+  const checkoutStore = useCheckoutStore.getState();
+  checkoutStore.clearInstantCheckoutItem();
+  checkoutStore.setCheckoutMode("cart");
+
+  useNotificationStore.setState({ items: [] });
+  clearPersistedSessionState();
+  dispatchCartUpdated();
+}
 
 export type UserPreferences = {
   theme: "light" | "dark" | "system";
@@ -84,8 +112,9 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ loading: true });
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-      set({ user: null });
     } finally {
+      set({ user: null });
+      resetClientStoresAfterLogout();
       set({ loading: false });
     }
   },

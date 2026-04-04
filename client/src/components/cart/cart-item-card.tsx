@@ -32,6 +32,8 @@ export function CartItemCard({
   const imageSrc = item.image || "/images/products/placeholder.png";
   const detailsHref = productPath(locale, item.slug);
   const identity: CartItemIdentity = { variantId: item.variantId, size: item.size, sku: item.sku };
+  const stockValue = typeof item.stock === "number" ? Math.max(0, item.stock) : undefined;
+  const isOutOfStock = typeof stockValue === "number" ? stockValue === 0 : false;
 
   return (
     <motion.article
@@ -58,12 +60,17 @@ export function CartItemCard({
           </Link>
           {item.size ? <p className="mt-1 text-sm text-[#55766b]">{t.t("size")}: {item.size}</p> : null}
           {item.sku ? <p className="mt-1 text-xs text-[#6f9084]">SKU: {item.sku}</p> : null}
+          {isOutOfStock ? (
+            <p className="mt-1 text-xs font-semibold text-rose-600">Out of stock</p>
+          ) : stockValue !== undefined ? (
+            <p className="mt-1 text-xs text-[#5d7b71]">Stock: {stockValue}</p>
+          ) : null}
           <p className="mt-2 text-sm font-medium text-[#2f6b59]">{t.t("unit")}: {formatFromBase(item.price)}</p>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <QuantityStepper
               value={item.quantity}
-              disabled={pending}
+              disabled={pending || isOutOfStock}
               max={typeof item.stock === "number" ? item.stock : undefined}
               onChange={(nextQty) => onQuantityChange(item.productId, nextQty, identity)}
             />

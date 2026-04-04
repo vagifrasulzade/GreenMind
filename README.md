@@ -13,11 +13,27 @@ GreenShop is a responsive ecommerce platform for online plant shopping built wit
 2. Install deps:
    - `cd client && npm install`
    - `cd server && npm install`
-3. Seed database:
-   - `cd server && npm run seed`
+3. Seed database (from `server`):
+   - Full seed: `cd server && npm run seed`
+   - Blogs only: `cd server && npm run seed:blogs`
+   - Users only: `cd server && npm run seed:users`
+   - Categories only: `cd server && npm run seed:categories`
+   - Products only: `cd server && npm run seed:products`
+   - Repair product categories: `cd server && npm run fix:product-categories`
 4. Start servers:
    - `cd server && npm run dev`
    - `cd client && npm run dev`
+
+## Seed Scripts
+
+If you are already inside the `server` folder, use:
+
+- `npm run seed`
+- `npm run seed:blogs`
+- `npm run seed:users`
+- `npm run seed:categories`
+- `npm run seed:products`
+- `npm run fix:product-categories`
 
 ## Implemented Routes (Frontend)
 

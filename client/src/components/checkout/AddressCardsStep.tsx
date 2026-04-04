@@ -27,7 +27,7 @@ function AddressLabel({ address }: { address: SavedAddress }) {
   return (
     <div className="space-y-1">
       <p className="truncate font-semibold text-[#163c31]">{address.label}</p>
-      <p className="text-sm text-[#5f7f74]">
+      <p className="text-sm text-[#5d776b]">
         {address.fullName} · {address.phone}
       </p>
     </div>
@@ -68,16 +68,16 @@ export function AddressCardsStep({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#dce8e1] pb-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h2 className="text-lg font-extrabold tracking-tight text-[#163c31]">{title}</h2>
-          {description ? <p className="text-sm text-[#5f7f74]">{description}</p> : null}
+          <h2 className="text-lg font-semibold tracking-tight text-[#163c31]">{title}</h2>
+          {description ? <p className="text-sm text-[#5d776b]">{description}</p> : null}
         </div>
 
         <div className="flex gap-3">
           <Button
             type="button"
-            className="rounded-full bg-[#163c31] font-semibold text-[#f4fbf8] hover:bg-[#0f3027] hover:text-white"
+            className="rounded-full bg-[#1f5a45] font-semibold text-white hover:bg-[#184a39]"
             onClick={() => setAddOpen(true)}
           >
             {t.t("addressStep.addNew")}
@@ -86,8 +86,8 @@ export function AddressCardsStep({
       </div>
 
       {addresses.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d6e8e3] bg-[#f9fdfb] px-6 py-14 text-center">
-          <MapPin className="mb-3 size-12 text-[#a8c9be]" strokeWidth={1.5} />
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d6e3dc] bg-[#f8fbf8] px-6 py-14 text-center">
+          <MapPin className="mb-3 size-12 text-[#9dbeb1]" strokeWidth={1.5} />
           <p className="font-medium text-[#163c31]">{t.t(tone === "billing" ? "addressStep.noSavedBilling" : "addressStep.noSavedShipping")}</p>
           <p className="mt-1 text-sm text-[#56756c]">{t.t("addressStep.addToContinue")}</p>
         </div>
@@ -101,13 +101,13 @@ export function AddressCardsStep({
               <div
                 key={a._id}
                 className={cn(
-                  "group relative rounded-2xl border bg-white p-5 shadow-sm transition-shadow",
-                  "hover:shadow-md",
-                  isSelected ? "border-[#7eb5a6] ring-4 ring-[#d4ece6]/70" : a.isDefault ? "border-[#b8e0d4]" : "border-[#e8f2ee]"
+                  "group relative rounded-2xl border bg-white p-5 shadow-[0_3px_10px_rgba(21,56,43,0.05)] transition-shadow",
+                  "hover:shadow-[0_6px_14px_rgba(21,56,43,0.07)]",
+                  isSelected ? "border-[#95b9a9] ring-4 ring-[#e3f0e9]/80" : a.isDefault ? "border-[#bfd8cb]" : "border-[#dce8e1]"
                 )}
               >
                 {a.isDefault ? (
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#e8f5f0] px-2 py-0.5 text-[11px] font-semibold text-[#21463a]">
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#e7f2eb] px-2 py-0.5 text-[11px] font-semibold text-[#24533f]">
                     <Star className="size-3" />
                     {t.t("addressStep.default")}
                   </span>
@@ -116,7 +116,7 @@ export function AddressCardsStep({
                 <div className={cn(a.isDefault ? "pt-6" : "")}>
                   <div className="flex items-start justify-between gap-4">
                     <AddressLabel address={a} />
-                    <div className={cn("mt-0.5 flex size-9 items-center justify-center rounded-xl border bg-white", isSelected ? "border-[#7eb5a6] text-[#047857]" : "border-[#e8f2ee] text-[#8aa096]")}>
+                    <div className={cn("mt-0.5 flex size-9 items-center justify-center rounded-xl border bg-white", isSelected ? "border-[#95b9a9] text-[#1f5a45]" : "border-[#dce8e1] text-[#8aa096]")}>
                       {isSelected ? <Check className="size-4" /> : <span className="text-sm font-bold"> </span>}
                     </div>
                   </div>
@@ -137,7 +137,7 @@ export function AddressCardsStep({
                       variant="outline"
                       className={cn(
                         "h-10 rounded-xl border-[#d6e8e3] text-[#21463a] hover:bg-[#f0faf6]",
-                        isSelected && "border-[#7eb5a6] bg-[#f0faf6]"
+                        isSelected && "border-[#95b9a9] bg-[#eef5f1]"
                       )}
                       onClick={() => onSelectAddressId(a._id)}
                     >
@@ -149,7 +149,7 @@ export function AddressCardsStep({
                         type="button"
                         size="icon"
                         variant="ghost"
-                        className="h-10 w-10 rounded-xl text-[#163c31] hover:bg-[#f0faf6]"
+                        className="h-10 w-10 rounded-xl text-[#163c31] hover:bg-[#eef5f1]"
                         onClick={() => setEditing(a)}
                         aria-label={t.t("addressStep.edit")}
                       >
@@ -175,7 +175,7 @@ export function AddressCardsStep({
       ) : null}
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border-[#e8f2ee] bg-white text-[#356b5a] shadow-xl sm:max-w-lg">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border-[#dce8e1] bg-white text-[#356b5a] shadow-lg sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-[#2d6b58]">{t.t("addressStep.new")}</DialogTitle>
           </DialogHeader>
@@ -189,7 +189,7 @@ export function AddressCardsStep({
       </Dialog>
 
       <Dialog open={!!editing} onOpenChange={(v) => !v && setEditing(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border-[#e8f2ee] bg-white text-[#356b5a] shadow-xl sm:max-w-lg">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border-[#dce8e1] bg-white text-[#356b5a] shadow-lg sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-[#2d6b58]">{t.t("addressStep.editAddress")}</DialogTitle>
           </DialogHeader>

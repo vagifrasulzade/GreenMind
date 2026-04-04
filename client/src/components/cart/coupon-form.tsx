@@ -15,20 +15,20 @@ export function CouponForm({ value, disabled = false, loading = false, onChange,
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#6a8a7f]">{t.t("couponCode")}</label>
+      <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#5d7d72]">{t.t("couponCode")}</label>
       <div className="flex gap-2">
         <Input
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={t.t("couponCode")}
           disabled={disabled || loading}
-          className="h-11 rounded-xl border-[#d5e8e1] bg-white"
+          className="h-11 rounded-xl border-[#cfe0d7] bg-white text-[#163c31] focus-visible:border-[#2a6a52] focus-visible:ring-[#d8ebe2]"
         />
         <Button
           type="button"
           onClick={onApply}
           disabled={disabled || loading}
-          className="h-11 rounded-xl bg-[#163c31] px-4 !text-white hover:bg-[#0f3027]"
+          className="h-11 rounded-xl bg-[#1f5a45] px-4 text-white hover:bg-[#184a39]"
         >
           {loading ? t.t("applying") : t.t("apply")}
         </Button>

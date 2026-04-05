@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import type { CartApiItem } from "@/features/cart/types";
@@ -16,7 +16,6 @@ type CartItemCardProps = {
   pending?: boolean;
   onQuantityChange: (productId: string, quantity: number, identity?: CartItemIdentity) => void;
   onRemove: (productId: string, identity?: CartItemIdentity) => void;
-  onMoveToWishlist?: (productId: string, identity?: CartItemIdentity) => void;
 };
 
 export function CartItemCard({
@@ -25,7 +24,6 @@ export function CartItemCard({
   pending = false,
   onQuantityChange,
   onRemove,
-  onMoveToWishlist,
 }: CartItemCardProps) {
   const { formatFromBase } = useCurrency();
   const t = useScopedI18n("cart");
@@ -74,18 +72,6 @@ export function CartItemCard({
               max={typeof item.stock === "number" ? item.stock : undefined}
               onChange={(nextQty) => onQuantityChange(item.productId, nextQty, identity)}
             />
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={pending}
-              className="h-8 rounded-lg px-2.5 text-[#4f7267] hover:bg-[#eef8f4]"
-              onClick={() => onMoveToWishlist?.(item.productId, identity)}
-            >
-              <Heart className="size-4" />
-              {t.t("moveToWishlist")}
-            </Button>
           </div>
         </div>
 

@@ -1,3 +1,6 @@
-export default function WishlistPage() {
-  return <div className="mx-auto max-w-7xl px-4 py-10">Wishlist page (connected to Zustand wishlist store).</div>;
+import { redirect } from "next/navigation";
+
+export default async function WishlistPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect(`/${locale}/profile/wishlist`);
 }

@@ -46,6 +46,7 @@ export default function CartPage() {
   const locale = routeParams?.locale || "en";
   const t = useScopedI18n("cart");
   const user = useAuthStore((s) => s.user);
+  const userId = user?.id || "";
   const storeItems = useCartStore((s) => s.items);
   const storeCoupon = useCartStore((s) => s.coupon);
   const setStoreCoupon = useCartStore((s) => s.setCoupon);
@@ -61,6 +62,11 @@ export default function CartPage() {
   const [couponLoading, setCouponLoading] = useState(false);
   const [pendingItemId, setPendingItemId] = useState<string | null>(null);
   const hasSyncedGuestCartRef = useRef(false);
+  const tRef = useRef(t);
+
+  useEffect(() => {
+    tRef.current = t;
+  }, [t]);
 
   const guestItems = useMemo<CartApiItem[]>(
     () =>
@@ -103,7 +109,7 @@ export default function CartPage() {
     setError(null);
     try {
       const guestSnapshot = getGuestCartItemsForSync();
-      const shouldMergeGuestCart = Boolean(user) && !hasSyncedGuestCartRef.current && guestSnapshot.length > 0;
+      const shouldMergeGuestCart = Boolean(userId) && !hasSyncedGuestCartRef.current && guestSnapshot.length > 0;
 
       if (shouldMergeGuestCart) {
         try {
@@ -117,7 +123,7 @@ export default function CartPage() {
           dispatchCartUpdated();
           return;
         } catch {
-          toast.error(t.t("syncGuestCartFailed"));
+          toast.error(tRef.current.t("syncGuestCartFailed"));
         }
       }
 
@@ -136,17 +142,20 @@ export default function CartPage() {
       } else {
         setServerMode(false);
         setServerCart(null);
-        setError(t.t("serverCartLoadError"));
+        setError(tRef.current.t("serverCartLoadError"));
       }
     } finally {
       setLoading(false);
     }
-  }, [replaceFromServer, t, user]);
+  }, [replaceFromServer, userId]);
 
   useEffect(() => {
     hasSyncedGuestCartRef.current = false;
+  }, [userId]);
+
+  useEffect(() => {
     void loadCart();
-  }, [loadCart, user?.id]);
+  }, [loadCart]);
 
   useEffect(() => {
     if (serverMode) {
@@ -268,7 +277,6 @@ export default function CartPage() {
                         pending={pendingItemId === getIdentityKey(item.productId, identity)}
                         onQuantityChange={handleQuantityChange}
                         onRemove={handleRemoveItem}
-                        onMoveToWishlist={() => toast.info(t.t("wishlistSoon"))}
                       />
                     );
                   })}

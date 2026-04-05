@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { isAxiosError } from "axios";
 import { Switch } from "@/components/ui/switch";
 import { ArrowLeft } from "lucide-react";
 
@@ -79,6 +80,9 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
   const replaceFromServer = useCartStore((s) => s.replaceFromServer);
 
   const { user, me } = useAuthStore();
+  const userKey = String(
+    user?.id || (user as { _id?: string } | null)?._id || user?.email || ""
+  ).trim();
   const [authResolved, setAuthResolved] = useState(false);
 
   const [cartLoading, setCartLoading] = useState(true);
@@ -107,6 +111,11 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
 
   const [placeOrderLoading, setPlaceOrderLoading] = useState(false);
   const hasSyncedGuestCartRef = useRef(false);
+  const tRef = useRef(t);
+
+  useEffect(() => {
+    tRef.current = t;
+  }, [t]);
 
   const selectedShipping = useMemo(
     () => addresses.find((a) => a._id === addressSelection.shippingAddressId) ?? null,
@@ -148,7 +157,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
     setCartError(null);
     try {
       const guestSnapshot = getGuestCartItemsForSync();
-      const shouldMergeGuestCart = Boolean(user) && !hasSyncedGuestCartRef.current && guestSnapshot.length > 0;
+      const shouldMergeGuestCart = Boolean(userKey) && !hasSyncedGuestCartRef.current && guestSnapshot.length > 0;
 
       if (shouldMergeGuestCart) {
         try {
@@ -173,13 +182,16 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
       dispatchCartUpdated();
       hasSyncedGuestCartRef.current = true;
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t.t("errors.couldNotLoadCart"));
-      setCartError(t.t("errors.couldNotLoadCartRetry"));
+      const axiosMessage = isAxiosError(e)
+        ? (e.response?.data as { message?: string } | undefined)?.message
+        : "";
+      toast.error(axiosMessage || (e instanceof Error ? e.message : tRef.current.t("errors.couldNotLoadCart")));
+      setCartError(tRef.current.t("errors.couldNotLoadCartRetry"));
       setCart(null);
     } finally {
       setCartLoading(false);
     }
-  }, [replaceFromServer, t, user]);
+  }, [replaceFromServer, userKey]);
 
   // Load session user once and only then gate redirects.
   useEffect(() => {
@@ -203,8 +215,7 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
 
   // Prefill contact and load checkout data.
   useEffect(() => {
-    if (!user) return;
-    hasSyncedGuestCartRef.current = false;
+    if (!userKey || !user) return;
     setContact({
       fullName: user.name ?? "",
       email: user.email ?? "",
@@ -212,7 +223,11 @@ export default function CheckoutPage({ params }: { params: { locale: string } })
     });
 
     void Promise.all([reloadCart(), reloadAddresses(), reloadCards()]);
-  }, [user, reloadCart, reloadAddresses, reloadCards]);
+  }, [userKey, reloadCart, reloadAddresses, reloadCards]);
+
+  useEffect(() => {
+    hasSyncedGuestCartRef.current = false;
+  }, [userKey]);
 
   useEffect(() => {
     if (addressSelection.billingSameAsShipping) {

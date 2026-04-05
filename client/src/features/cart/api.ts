@@ -4,6 +4,7 @@ import { useCartStore } from "@/store/cart.store";
 import type { CartItem, CartItemIdentity } from "@/store/cart.store";
 
 const CART_PERSIST_KEY = "greenshop-cart";
+const LAST_GUEST_MERGE_TOKEN_KEY = "gm:last-guest-merge-token";
 
 const buildIdentityQuery = (identity?: CartItemIdentity) => {
   const params = new URLSearchParams();
@@ -60,8 +61,11 @@ const sanitizeGuestItems = (items: unknown): CartItem[] => {
 };
 
 export const getGuestCartItemsForSync = (): CartItem[] => {
-  const storeItems = sanitizeGuestItems(useCartStore.getState().items);
-  if (storeItems.length > 0) return storeItems;
+  const storeState = useCartStore.getState() as { items?: unknown; source?: "guest" | "server" };
+  if (storeState.source !== "server") {
+    const storeItems = sanitizeGuestItems(storeState.items);
+    if (storeItems.length > 0) return storeItems;
+  }
 
   if (typeof window === "undefined") return [];
 
@@ -69,7 +73,8 @@ export const getGuestCartItemsForSync = (): CartItem[] => {
     const raw = window.localStorage.getItem(CART_PERSIST_KEY);
     if (!raw) return [];
 
-    const parsed = JSON.parse(raw) as { state?: { items?: unknown } };
+    const parsed = JSON.parse(raw) as { state?: { items?: unknown; source?: "guest" | "server" } };
+    if (parsed?.state?.source === "server") return [];
     const persistedItems = sanitizeGuestItems(parsed?.state?.items);
     return persistedItems;
   } catch {
@@ -95,6 +100,16 @@ const buildMergeToken = (guestItems: CartItem[]) => {
   return `guest-merge-v1:${JSON.stringify(normalized)}`;
 };
 
+const readLastGuestMergeToken = () => {
+  if (typeof window === "undefined") return "";
+  return String(window.sessionStorage.getItem(LAST_GUEST_MERGE_TOKEN_KEY) || "").trim();
+};
+
+const writeLastGuestMergeToken = (token: string) => {
+  if (typeof window === "undefined") return;
+  window.sessionStorage.setItem(LAST_GUEST_MERGE_TOKEN_KEY, token);
+};
+
 export const syncGuestCartToServer = async (guestItems: CartItem[]): Promise<CartPayload> => {
   if (!guestItems.length) return getCartApi();
 
@@ -117,8 +132,14 @@ export const syncGuestCartToServer = async (guestItems: CartItem[]): Promise<Car
 export const syncGuestCartToServerWithFallback = async (guestItems: CartItem[]): Promise<CartPayload> => {
   if (!guestItems.length) return getCartApi();
 
+  const mergeToken = buildMergeToken(guestItems);
+  if (readLastGuestMergeToken() === mergeToken) {
+    return getCartApi();
+  }
+
   try {
     const merged = await syncGuestCartToServer(guestItems);
+    writeLastGuestMergeToken(mergeToken);
     if (merged.items.length > 0) return merged;
 
     // Defensive path: some environments can return empty cart from merge despite valid guest items.
@@ -143,6 +164,8 @@ export const syncGuestCartToServerWithFallback = async (guestItems: CartItem[]):
   if (!hasAtLeastOneSuccess) {
     throw new Error("Could not sync guest cart with server");
   }
+
+  writeLastGuestMergeToken(mergeToken);
 
   return getCartApi();
 };

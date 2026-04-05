@@ -34,7 +34,7 @@ export function ProductCardPremium({ product, locale, index }: ProductCardPremiu
   const router = useRouter();
   const { user, loading } = useAuthStore();
   const ids = useWishlistStore((s) => s.ids);
-  const toggleWishlistLocal = useWishlistStore((s) => s.toggle);
+  const setWishlistIds = useWishlistStore((s) => s.setIds);
   const safeLocale = locale || "en";
   const { formatFromBase } = useCurrency();
   const [image, setImage] = useState(() => normalizeImageSrc(product.images?.[0], FALLBACK_PRODUCT_IMAGE));
@@ -102,10 +102,9 @@ export function ProductCardPremium({ product, locale, index }: ProductCardPremiu
               try {
                 const res = await api.post("/wishlist/toggle", { productId: product._id });
                 const nextProducts = Array.isArray(res.data?.products) ? res.data.products : [];
-                const nextIsInWishlist = nextProducts.some((p: any) => String(p?._id || p) === String(product._id));
-                if (nextIsInWishlist !== isInWishlist) {
-                  toggleWishlistLocal(product._id);
-                }
+                const nextIds = nextProducts.map((p: any) => String(p?._id || p)).filter(Boolean);
+                setWishlistIds(nextIds);
+                const nextIsInWishlist = nextIds.includes(String(product._id));
                 toast.success(nextIsInWishlist ? "Added to wishlist" : "Removed from wishlist");
               } catch (err) {
                 toast.error("Could not update wishlist");

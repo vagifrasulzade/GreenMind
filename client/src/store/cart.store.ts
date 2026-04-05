@@ -50,6 +50,7 @@ const isSameCartLine = (
 type CartState = {
   items: CartItem[];
   coupon: string;
+  source: "guest" | "server";
   setCoupon: (coupon: string) => void;
   replaceFromServer: (payload: {
     items: Array<{
@@ -77,6 +78,7 @@ export const useCartStore = create<CartState>()(
     (set) => ({
       items: [],
       coupon: "",
+      source: "guest",
       setCoupon: (coupon) => set({ coupon }),
       replaceFromServer: (payload) =>
         set({
@@ -93,6 +95,7 @@ export const useCartStore = create<CartState>()(
             stock: typeof item.stock === "number" ? item.stock : undefined,
           })),
           coupon: String(payload.coupon || ""),
+          source: "server",
         }),
       addItem: (item) =>
         set((state) => {
@@ -108,10 +111,10 @@ export const useCartStore = create<CartState>()(
               items[idx].quantity = nextQty;
             }
             if (typeof item.stock === "number") items[idx].stock = item.stock;
-            return { items };
+            return { items, source: "guest" };
           }
           const safeStock = typeof item.stock === "number" ? item.stock : undefined;
-          return { items: [...state.items, { ...item, stock: safeStock }] };
+          return { items: [...state.items, { ...item, stock: safeStock }], source: "guest" };
         }),
       updateQty: (productId, quantity, identity) =>
         set((state) => ({
@@ -124,12 +127,14 @@ export const useCartStore = create<CartState>()(
             }
             return { ...i, quantity: requested };
           }),
+          source: "guest",
         })),
       removeItem: (productId, identity) =>
         set((state) => ({
           items: state.items.filter((i) => !isSameCartLine(i, productId, identity)),
+          source: "guest",
         })),
-      clear: () => set({ items: [], coupon: "" }),
+      clear: () => set({ items: [], coupon: "", source: "guest" }),
     }),
     { name: "greenshop-cart" }
   )

@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { productPath, productsPath } from "@/lib/routes";
 import { useCurrency } from "@/hooks/useCurrency";
 import { useScopedI18n } from "@/i18n/provider";
+import { useWishlistStore } from "@/store/wishlist.store";
 
 type Product = {
   _id: string;
@@ -30,11 +31,15 @@ type WishlistGridProps = {
 export function WishlistGrid({ locale, products, onRemoved, onCartUpdated }: WishlistGridProps) {
   const { formatFromBase } = useCurrency();
   const t = useScopedI18n("dashboard");
+  const setWishlistIds = useWishlistStore((s) => s.setIds);
   const fallbackProductsHref = productsPath(locale);
 
   const remove = async (id: string) => {
     try {
-      await api.post("/wishlist/toggle", { productId: id });
+      const res = await api.post("/wishlist/toggle", { productId: id });
+      const nextProducts = Array.isArray(res.data?.products) ? res.data.products : [];
+      const nextIds = nextProducts.map((p: any) => String(p?._id || p)).filter(Boolean);
+      setWishlistIds(nextIds);
       onRemoved?.(id);
       toast.success(t.t("wishlistSection.removedSuccess"));
     } catch {
@@ -45,7 +50,10 @@ export function WishlistGrid({ locale, products, onRemoved, onCartUpdated }: Wis
   const moveToCart = async (id: string) => {
     try {
       await api.post("/cart/items", { productId: id, quantity: 1 });
-      await api.post("/wishlist/toggle", { productId: id });
+      const res = await api.post("/wishlist/toggle", { productId: id });
+      const nextProducts = Array.isArray(res.data?.products) ? res.data.products : [];
+      const nextIds = nextProducts.map((p: any) => String(p?._id || p)).filter(Boolean);
+      setWishlistIds(nextIds);
       onRemoved?.(id);
       onCartUpdated?.();
       toast.success(t.t("wishlistSection.addedToCart"));

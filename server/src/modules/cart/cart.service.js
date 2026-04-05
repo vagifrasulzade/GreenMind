@@ -44,7 +44,9 @@ const calculateSummary = (items, coupon) => {
   return { subtotal, shipping, discount, total };
 };
 
-const resolveVariant = (product, variantId, fallbackSize) => {
+const isVariantInStock = (variant) => Math.max(0, Number(variant?.stock || 0)) > 0;
+
+const resolveVariant = (product, variantId, fallbackSize, { preferAvailable = false } = {}) => {
   if (!product || !Array.isArray(product.variants) || product.variants.length === 0) return null;
   if (variantId) {
     const byId = product.variants.find((v) => String(v?._id || "") === String(variantId));
@@ -54,7 +56,10 @@ const resolveVariant = (product, variantId, fallbackSize) => {
     const bySize = product.variants.find((v) => String(v?.size || "") === String(fallbackSize));
     if (bySize) return bySize;
   }
-  return product.variants.find((v) => v?.isDefault) || product.variants[0] || null;
+  const preferred = product.variants.find((v) => v?.isDefault) || product.variants[0] || null;
+  if (!preferAvailable || !preferred) return preferred;
+  if (isVariantInStock(preferred)) return preferred;
+  return product.variants.find(isVariantInStock) || preferred;
 };
 
 const isSameCartLine = (item, productId, { variantId = "", size = "", sku = "" } = {}) => {
@@ -136,7 +141,10 @@ const upsertItem = async (userId, { productId, variantId = "", size = "", sku = 
     throw new ApiError(404, "Product not found");
   }
 
-  const selectedVariant = resolveVariant(product, variantId, size);
+  const hasExplicitIdentity = Boolean(
+    normalizeIdentityPart(variantId) || normalizeIdentityPart(size) || normalizeIdentityPart(sku)
+  );
+  const selectedVariant = resolveVariant(product, variantId, size, { preferAvailable: !hasExplicitIdentity });
   const effectiveVariantId = variantId || (selectedVariant?._id ? String(selectedVariant._id) : "");
   const effectiveSize = size || selectedVariant?.size || product.size || "";
   const effectiveSku = sku || selectedVariant?.sku || "";
@@ -252,7 +260,12 @@ const mergeGuestCart = async (userId, { items = [], mergeToken = "" } = {}) => {
     const product = await Product.findById(guestItem.productId).select("stock name size price variants").lean();
     if (!product) continue;
 
-    const selectedVariant = resolveVariant(product, guestItem.variantId, guestItem.size);
+    const hasExplicitIdentity = Boolean(
+      normalizeIdentityPart(guestItem.variantId) || normalizeIdentityPart(guestItem.size) || normalizeIdentityPart(guestItem.sku)
+    );
+    const selectedVariant = resolveVariant(product, guestItem.variantId, guestItem.size, {
+      preferAvailable: !hasExplicitIdentity,
+    });
     const effectiveVariantId = guestItem.variantId || (selectedVariant?._id ? String(selectedVariant._id) : "");
     const effectiveSize = guestItem.size || selectedVariant?.size || product.size || "";
     const effectiveSku = guestItem.sku || selectedVariant?.sku || "";

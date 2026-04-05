@@ -26,7 +26,7 @@ export function RelatedProductsSection({ locale, products }: RelatedProductsSect
   const { user, loading } = useAuthStore();
   const safeLocale = locale || "en";
   const ids = useWishlistStore((s) => s.ids);
-  const toggleWishlistLocal = useWishlistStore((s) => s.toggle);
+  const setWishlistIds = useWishlistStore((s) => s.setIds);
   const { formatFromBase } = useCurrency();
 
   const toggleWishlist = async (productId: string, redirectTo?: string) => {
@@ -42,11 +42,9 @@ export function RelatedProductsSection({ locale, products }: RelatedProductsSect
     try {
       const res = await api.post("/wishlist/toggle", { productId });
       const nextProducts = Array.isArray(res.data?.products) ? res.data.products : [];
-      const isInWishlist = nextProducts.some((p: any) => String(p?._id || p) === String(productId));
-      const currentIsInWishlist = ids.includes(productId);
-      if (isInWishlist !== currentIsInWishlist) {
-        toggleWishlistLocal(productId);
-      }
+      const nextIds = nextProducts.map((p: any) => String(p?._id || p)).filter(Boolean);
+      setWishlistIds(nextIds);
+      const isInWishlist = nextIds.includes(String(productId));
       toast.success(isInWishlist ? "Added to wishlist" : "Removed from wishlist");
     } catch {
       toast.error("Could not update wishlist");

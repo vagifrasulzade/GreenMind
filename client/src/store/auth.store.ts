@@ -5,6 +5,7 @@ import { dispatchCartUpdated } from "@/lib/cart-events";
 import { useCartStore } from "@/store/cart.store";
 import { useCheckoutStore } from "@/store/checkout.store";
 import { useNotificationStore } from "@/store/notification.store";
+import { useWishlistStore } from "@/store/wishlist.store";
 
 const CART_PERSIST_KEY = "greenshop-cart";
 const CHECKOUT_PERSIST_KEY = "greenshop-checkout-mode";
@@ -26,6 +27,7 @@ function resetClientStoresAfterLogout() {
   checkoutStore.setCheckoutMode("cart");
 
   useNotificationStore.setState({ items: [] });
+  useWishlistStore.getState().clear();
   clearPersistedSessionState();
   dispatchCartUpdated();
 }
@@ -52,6 +54,29 @@ export type User = {
   address?: string | null;
   preferences?: UserPreferences | null;
 };
+
+function normalizeUser(raw: unknown): User | null {
+  if (!raw || typeof raw !== "object") return null;
+  const candidate = raw as Partial<User> & { _id?: string };
+  const id = String(candidate.id || candidate._id || "").trim();
+  const email = String(candidate.email || "").trim();
+  if (!id || !email) return null;
+
+  return {
+    id,
+    name: String(candidate.name || ""),
+    email,
+    role: candidate.role === "admin" ? "admin" : "user",
+    avatarUrl: candidate.avatarUrl ?? null,
+    phone: candidate.phone ?? null,
+    bio: candidate.bio ?? null,
+    dateOfBirth: candidate.dateOfBirth ?? null,
+    country: candidate.country ?? null,
+    city: candidate.city ?? null,
+    address: candidate.address ?? null,
+    preferences: candidate.preferences ?? null,
+  };
+}
 
 async function readAuthJson(res: Response): Promise<{ user?: User; message?: string }> {
   return (await res.json().catch(() => ({}))) as { user?: User; message?: string };
@@ -80,7 +105,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         body: JSON.stringify({ email, password })
       });
       const data = await readAuthJson(res);
-      set({ user: res.ok && data.user ? data.user : null });
+      set({ user: res.ok ? normalizeUser(data.user) : null });
     } finally {
       set({ loading: false });
     }
@@ -103,7 +128,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         })
       });
       const data = await readAuthJson(res);
-      set({ user: res.ok && data.user ? data.user : null });
+      set({ user: res.ok ? normalizeUser(data.user) : null });
     } finally {
       set({ loading: false });
     }
@@ -127,7 +152,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         return;
       }
       const data = await readAuthJson(res);
-      set({ user: data.user ?? null });
+      set({ user: normalizeUser(data.user) });
     } catch {
       set({ user: null });
     } finally {

@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import GithubProvider from "next-auth/providers/github";
 import EmailProvider from "next-auth/providers/email";
+import CredentialsProvider from "next-auth/providers/credentials";
 
 function readEnv(...keys: string[]): string {
 	for (const key of keys) {
@@ -48,6 +49,18 @@ if (mailServer && mailFrom) {
 			server: mailServer,
 			from: mailFrom,
 			maxAge: 24 * 60 * 60,
+		})
+	);
+}
+
+if (providers.length === 0) {
+	providers.push(
+		CredentialsProvider({
+			name: "dev-fallback",
+			credentials: {},
+			async authorize() {
+				return null;
+			},
 		})
 	);
 }
